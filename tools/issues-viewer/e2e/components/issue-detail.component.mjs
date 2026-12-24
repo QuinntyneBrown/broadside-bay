@@ -13,10 +13,21 @@ export class IssueDetailComponent {
     this.emptyMessage = page.locator('#viewer .document__empty');
     this.dangerNotice = page.locator('#viewer .notice--danger');
     this.taskCheckboxes = page.locator('#viewer .markdown__task input[type="checkbox"]');
+    this.depsRegion = page.locator('#viewer .deps');
+    this.dependsOnGroup = page.locator('#viewer .deps__group[data-deps-kind="depends-on"]');
+    this.blocksGroup = page.locator('#viewer .deps__group[data-deps-kind="blocks"]');
   }
 
   docLinkByText(label) {
     return this.markdownArticle.locator('a[data-doc-link]', { hasText: label });
+  }
+
+  depChip(number) {
+    return this.dependsOnGroup.locator(`[data-dep-number="${number}"]`);
+  }
+
+  blocksChip(number) {
+    return this.blocksGroup.locator(`[data-dep-number="${number}"]`);
   }
 
   async switchToRaw() {
@@ -33,5 +44,13 @@ export class IssueDetailComponent {
 
   async clickDocLink(label) {
     await this.docLinkByText(label).click();
+  }
+
+  async clickDependency(number) {
+    await this.depChip(number).click();
+  }
+
+  async clickBlockedIssue(number) {
+    await this.blocksChip(number).click();
   }
 }

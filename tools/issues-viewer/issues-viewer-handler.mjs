@@ -96,6 +96,7 @@ export function parseIssueMeta(filename, content) {
   const typeText = (field('Type') || '').toLowerCase();
   const journeyText = field('Journey');
   const effortText = field('Effort');
+  const dependsText = field('Depends on') || field('Dependencies');
 
   let status;
   if (isReadme || !number) status = 'overview';
@@ -115,6 +116,8 @@ export function parseIssueMeta(filename, content) {
   let journey = null;
   if (journeyText && !/^(n\/?a|none|-+)$/i.test(journeyText)) journey = journeyText;
 
+  const dependsOn = parseDependencies(lines, number, dependsText);
+
   return {
     filename,
     number,
@@ -124,12 +127,66 @@ export function parseIssueMeta(filename, content) {
     isReadme,
     effortDays,
     journey,
+    dependsOn,
     checkedCount,
     uncheckedCount,
     totalChecks: checkedCount + uncheckedCount,
     metaLine,
     content: text,
   };
+}
+
+function normalizeIssueNum(raw) {
+  const n = Number(raw);
+  if (!Number.isInteger(n) || n <= 0) return null;
+  return String(n).padStart(3, '0');
+}
+
+function extractIssueRefs(text, out) {
+  if (!text || /^\s*(?:none|n\/?a|-+)\s*$/i.test(text)) return;
+  for (const m of text.matchAll(/(?:^|[\s,([/#])#?(\d{1,4})(?=[-_./\s,)\]]|$)/g)) {
+    const num = normalizeIssueNum(m[1]);
+    if (num) out.add(num);
+  }
+}
+
+function parseDependencies(lines, selfNumber, dependsText) {
+  const refs = new Set();
+  const selfNorm = selfNumber ? normalizeIssueNum(selfNumber) : null;
+
+  if (dependsText) extractIssueRefs(dependsText, refs);
+
+  let inFence = false;
+  let inDepsSection = false;
+  let depsHeadingLevel = 0;
+
+  for (const line of lines) {
+    if (/^\s*(```|~~~)/.test(line)) {
+      inFence = !inFence;
+      continue;
+    }
+    if (inFence) continue;
+    const h = /^(#{1,6})\s+(.+?)\s*#*\s*$/.exec(line);
+    if (h) {
+      const level = h[1].length;
+      if (/^dependencies$/i.test(h[2].trim())) {
+        inDepsSection = true;
+        depsHeadingLevel = level;
+      } else if (inDepsSection && level <= depsHeadingLevel) {
+        inDepsSection = false;
+      }
+      continue;
+    }
+    if (inDepsSection) {
+      for (const m of line.matchAll(/(?:\b0*(\d{1,4})-[a-z0-9-]+\.md\b|#(\d{1,4})\b|\[\s*0*(\d{1,4})\s*[—–:.-])/gi)) {
+        const num = normalizeIssueNum(m[1] || m[2] || m[3]);
+        if (num) refs.add(num);
+      }
+    }
+  }
+
+  if (selfNorm) refs.delete(selfNorm);
+  return [...refs].sort((a, b) => Number(a) - Number(b));
 }
 
 function compareIssues(a, b) {
@@ -334,6 +391,20 @@ export function createIssuesViewerHandler(siteRoot, defaults = {}) {
         return;
       }
 
+      if (pathname === '/tokens.css') {
+        const file = path.join(viewerDir, 'tokens.css');
+        try {
+          send(200, 'text/css; charset=utf-8', await fs.readFile(file));
+        } catch (err) {
+          if (err.code === 'ENOENT') {
+            sendError(404, 'Not Found');
+            return;
+          }
+          throw err;
+        }
+        return;
+      }
+
       if (pathname.startsWith('/docs/design-system/')) {
         const rel = pathname.slice('/docs/design-system/'.length);
         if (!/\.css$/i.test(rel)) {
@@ -342,6 +413,14 @@ export function createIssuesViewerHandler(siteRoot, defaults = {}) {
         }
         const file = await resolveContained(designSystemDir, rel);
         if (!file) {
+          if (rel === 'tokens/tokens.css') {
+            send(
+              200,
+              'text/css; charset=utf-8',
+              '/* Repository design-system tokens not yet extracted; using viewer tokens.css defaults. */\n',
+            );
+            return;
+          }
           sendError(404, 'Not Found');
           return;
         }

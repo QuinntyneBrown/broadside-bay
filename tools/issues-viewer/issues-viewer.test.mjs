@@ -180,3 +180,65 @@ test('repository includes docs/issues/TEMPLATE.md, docs/issues/README.md with lo
   assert.equal(issues.some((i) => i.filename === 'TEMPLATE.md'), false);
   assert.equal(issues.some((i) => i.filename === 'README.md'), true);
 });
+
+test('parseIssueMeta extracts normalized dependsOn numbers from meta line and Dependencies section while ignoring fences and self-references', () => {
+  const issue = parseIssueMeta(
+    '005-salvo-vfx.md',
+    [
+      '# 005 — Salvo VFX',
+      '',
+      '**Status:** Open · **Type:** Slice · **Journey:** J03 · **Effort:** 2 days · **Depends on:** #002, 5, 001',
+      '',
+      '## Dependencies',
+      '',
+      '- [003 — Ocean Shaders](003-ocean-shaders.md)',
+      '- [002 — Duplicate Ref](002-auth.md)',
+      '',
+      '```markdown',
+      '- [099 — Ignored In Fence](099-ignored.md)',
+      '```',
+      '',
+      '## Notes',
+      '',
+      'References #088 in notes should not count as a dependency.',
+    ].join('\n'),
+  );
+
+  assert.deepEqual(issue.dependsOn, ['001', '002', '003']);
+
+  const noDeps = parseIssueMeta(
+    '001-bootstrap.md',
+    '# 001 — Bootstrap\n\n**Status:** Open · **Type:** Slice · **Depends on:** None\n\n## Dependencies\n\n- None\n',
+  );
+  assert.deepEqual(noDeps.dependsOn, []);
+});
+
+test('HTTP handler serves viewer tokens.css cleanly without 404 when docs/design-system is absent while rejecting traversal', async (t) => {
+  const rootDir = makeTempSite(t, {
+    'docs/issues/README.md': '# Issues\n',
+  });
+  const baseUrl = await startTempHttp(t, rootDir);
+
+  const localTokens = await fetch(`${baseUrl}/tokens.css`);
+  assert.equal(localTokens.status, 200);
+  assert.match(localTokens.headers.get('content-type') || '', /text\/css/);
+  assert.match(await localTokens.text(), /--color-bg-canvas/);
+
+  const dsTokens = await fetch(`${baseUrl}/docs/design-system/tokens/tokens.css`);
+  assert.equal(dsTokens.status, 200);
+  assert.match(dsTokens.headers.get('content-type') || '', /text\/css/);
+
+  const unknownCss = await fetch(`${baseUrl}/docs/design-system/unknown.css`);
+  assert.equal(unknownCss.status, 404);
+
+  const traversalCss = await fetch(`${baseUrl}/docs/design-system/../../package.json`);
+  assert.equal(traversalCss.status, 404);
+});
+
+test('TEMPLATE.md and docs/issues/README.md document Dependencies convention', () => {
+  const template = readFileSync(path.join(repoRoot, 'docs', 'issues', 'TEMPLATE.md'), 'utf8');
+  const readme = readFileSync(path.join(repoRoot, 'docs', 'issues', 'README.md'), 'utf8');
+  assert.match(template, /\*\*Depends on:\*\*/);
+  assert.match(template, /^## Dependencies$/m);
+  assert.match(readme, /Depends on/i);
+});

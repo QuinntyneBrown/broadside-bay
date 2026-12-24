@@ -276,3 +276,195 @@ test.describe('Issues Viewer — Slice 1 Core Behavior', () => {
     }
   });
 });
+
+test.describe('Issues Viewer — Slice 2 Dependencies, Tokens, Accessibility & Responsive Craft', () => {
+  test('displays blocked/ready dependency indicators, interactive Depends on & Blocks navigation, missing dependency warning, and live SSE unblock', async ({ page }) => {
+    const fixture = await startFixtureServer({
+      'docs/issues/README.md': '# Broadside Bay Issues\n',
+      'docs/issues/001-harbor-epic.md': [
+        '# 001 — Harbor Foundation Epic',
+        '',
+        '**Status:** Open · **Type:** Epic · **Journey:** n/a · **Effort:** 5 days',
+        '',
+        '## Child Issues',
+        '',
+        '- [x] [002 — Auth Accounts](002-auth-accounts.md)',
+        '- [ ] [003 — Harbor Room Lobby](003-harbor-room-lobby.md)',
+        '- [ ] [004 — SignalR Battle Hub](004-signalr-battle-hub.md)',
+      ].join('\n'),
+      'docs/issues/002-auth-accounts.md': [
+        '# 002 — Auth Accounts',
+        '',
+        '**Status:** Completed · **Type:** Slice · **Journey:** J01 · **Effort:** 2 days · **Depends on:** None',
+        '',
+        '- [x] Password hashing',
+      ].join('\n'),
+      'docs/issues/003-harbor-room-lobby.md': [
+        '# 003 — Harbor Room Lobby',
+        '',
+        '**Status:** Open · **Type:** Slice · **Journey:** J01 · **Effort:** 1 day · **Depends on:** #002',
+        '',
+        '## Dependencies',
+        '',
+        '- [002 — Auth Accounts](002-auth-accounts.md)',
+        '',
+        '- [ ] Create 6-char room code',
+      ].join('\n'),
+      'docs/issues/004-signalr-battle-hub.md': [
+        '# 004 — SignalR Battle Hub',
+        '',
+        '**Status:** Open · **Type:** Slice · **Journey:** J02 · **Effort:** 2 days · **Depends on:** #002, #003',
+        '',
+        '## Dependencies',
+        '',
+        '- [002 — Auth Accounts](002-auth-accounts.md)',
+        '- [003 — Harbor Room Lobby](003-harbor-room-lobby.md)',
+        '',
+        '- [ ] Broadcast shot outcome',
+      ].join('\n'),
+      'docs/issues/005-broken-dep.md': [
+        '# 005 — Broken Dep Check',
+        '',
+        '**Status:** Open · **Type:** Slice · **Journey:** J02 · **Effort:** 1 day · **Depends on:** #999',
+        '',
+        '- [ ] Verify missing dep handling',
+      ].join('\n'),
+    });
+
+    try {
+      const viewer = new IssuesViewerPage(page);
+      await viewer.goto(fixture.baseUrl);
+
+      // Rail badges reflect dependency readiness accurately
+      await expect(viewer.rail.rowReadyTag('003-harbor-room-lobby.md')).toContainText('Deps met');
+      await expect(viewer.rail.rowBlockedTag('004-signalr-battle-hub.md')).toContainText('Blocked by #003');
+      await expect(viewer.rail.rowBlockedTag('005-broken-dep.md')).toContainText('Blocked by #999');
+
+      // Clicking an issue link inside an epic navigates to the child issue with Back recovery
+      await viewer.rail.selectIssue('001-harbor-epic.md');
+      await viewer.detail.clickDocLink('004 — SignalR Battle Hub');
+      await expect(viewer.detail.toolbarPath).toHaveText('docs/issues/004-signalr-battle-hub.md');
+      await expect(viewer.detail.backButton).toBeVisible();
+
+      // Detail dependency bar displays both satisfied (#002) and open (#003) dependencies
+      await expect(viewer.detail.depsRegion).toBeVisible();
+      await expect(viewer.detail.depChip('002')).toContainText('#002');
+      await expect(viewer.detail.depChip('002')).toContainText('Completed');
+      await expect(viewer.detail.depChip('003')).toContainText('#003');
+      await expect(viewer.detail.depChip('003')).toContainText('Open');
+
+      // Clicking dependency chip #003 navigates directly to #003, showing both Depends on (#002) and Blocks (#004)
+      await viewer.detail.clickDependency('003');
+      await expect(viewer.detail.toolbarPath).toHaveText('docs/issues/003-harbor-room-lobby.md');
+      await expect(viewer.detail.depChip('002')).toContainText('Completed');
+      await expect(viewer.detail.blocksChip('004')).toContainText('#004');
+      await expect(viewer.detail.blocksChip('004')).toContainText('SignalR Battle Hub');
+
+      // Clicking Back returns to #004
+      await viewer.detail.goBack();
+      await expect(viewer.detail.toolbarPath).toHaveText('docs/issues/004-signalr-battle-hub.md');
+
+      // Live SSE unblock: completing #003 on disk unblocks #004 automatically
+      fixture.writeFixture(
+        'docs/issues/003-harbor-room-lobby.md',
+        [
+          '# 003 — Harbor Room Lobby',
+          '',
+          '**Status:** Completed · **Type:** Slice · **Journey:** J01 · **Effort:** 1 day · **Depends on:** #002',
+          '',
+          '- [x] Create 6-char room code',
+        ].join('\n'),
+      );
+
+      await expect(viewer.rail.rowBlockedTag('004-signalr-battle-hub.md')).toHaveCount(0);
+      await expect(viewer.rail.rowReadyTag('004-signalr-battle-hub.md')).toContainText('Deps met');
+      await expect(viewer.detail.depChip('003')).toContainText('Completed');
+
+      // Missing dependency renders a clear non-crashing warning chip
+      await viewer.rail.selectIssue('005-broken-dep.md');
+      await expect(viewer.detail.depChip('999')).toContainText('#999');
+      await expect(viewer.detail.depChip('999')).toContainText('Missing');
+    } finally {
+      await fixture.close();
+    }
+  });
+
+  test('loads with zero console/network errors, applies Broadside Bay tokens and branding, supports keyboard/theme persistence, and has zero overflow at 360px and 1280px', async ({ page }) => {
+    const fixture = await startFixtureServer({
+      'docs/issues/README.md': '# Broadside Bay Issues\n\nLaunch with `npm run issues`.\n',
+      'docs/issues/001-ocean.md': '# 001 — Ocean Surface\n\n**Status:** Open · **Type:** Slice · **Journey:** J01 · **Effort:** 2 days\n\n- [ ] Gerstner waves\n',
+    });
+    const consoleErrors = [];
+    const pageErrors = [];
+    const failedResponses = [];
+
+    page.on('console', (msg) => {
+      if (msg.type() === 'error') consoleErrors.push(msg.text());
+    });
+    page.on('pageerror', (err) => pageErrors.push(String(err)));
+    page.on('response', (res) => {
+      if (res.status() >= 400) failedResponses.push(`${res.status()} ${res.url()}`);
+    });
+
+    try {
+      const viewer = new IssuesViewerPage(page);
+      await page.setViewportSize({ width: 1280, height: 800 });
+      await viewer.goto(fixture.baseUrl);
+
+      await expect(page).toHaveTitle(/Broadside Bay Issues/);
+      await expect(page).not.toHaveTitle(/Tutti/i);
+      await expect(viewer.brand).toContainText('Broadside Bay');
+
+      await viewer.rail.selectIssue('001-ocean.md');
+      await expect(page).toHaveTitle('Ocean Surface · Broadside Bay Issues');
+
+      // Zero console errors, zero page errors, zero 4xx/5xx responses (including tokens CSS)
+      expect(consoleErrors).toEqual([]);
+      expect(pageErrors).toEqual([]);
+      expect(failedResponses).toEqual([]);
+
+      // Design tokens are actively loaded and applied
+      const tokenCheck = await page.evaluate(() => {
+        const root = getComputedStyle(document.documentElement);
+        return {
+          canvas: root.getPropertyValue('--color-bg-canvas').trim(),
+          surface: root.getPropertyValue('--color-bg-surface').trim(),
+          brand: root.getPropertyValue('--color-brand').trim(),
+          topbar: root.getPropertyValue('--layout-topbar-height').trim(),
+          overflowX: document.documentElement.scrollWidth > document.documentElement.clientWidth,
+        };
+      });
+      expect(tokenCheck.canvas).not.toBe('');
+      expect(tokenCheck.surface).not.toBe('');
+      expect(tokenCheck.brand).not.toBe('');
+      expect(tokenCheck.topbar).not.toBe('');
+      expect(tokenCheck.overflowX).toBe(false);
+
+      // Keyboard shortcut '/' focuses search and Escape blurs it
+      await viewer.pressKey('/');
+      await expect(viewer.rail.searchInput).toBeFocused();
+      await viewer.pressKey('Escape');
+      await expect(viewer.rail.searchInput).not.toBeFocused();
+
+      // Theme toggle updates data-theme and persists across reload
+      const initialTheme = await page.evaluate(() => document.documentElement.getAttribute('data-theme') || 'auto');
+      await viewer.toggleTheme();
+      const toggledTheme = await page.evaluate(() => document.documentElement.getAttribute('data-theme'));
+      expect(['light', 'dark']).toContain(toggledTheme);
+      expect(toggledTheme).not.toBe(initialTheme);
+
+      await page.reload();
+      await expect(page.locator('html')).toHaveAttribute('data-theme', toggledTheme);
+
+      // Responsive 360px phone layout: zero horizontal overflow and visible rail + viewer
+      await page.setViewportSize({ width: 360, height: 780 });
+      await expect(viewer.rail.issueRow('001-ocean.md')).toBeVisible();
+      const mobileOverflow = await page.evaluate(
+        () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
+      );
+      expect(mobileOverflow).toBe(false);
+    } finally {
+      await fixture.close();
+    }
+  });
+});

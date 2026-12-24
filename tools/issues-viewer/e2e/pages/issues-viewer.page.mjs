@@ -6,6 +6,7 @@ export class IssuesViewerPage {
   constructor(page) {
     this.page = page;
     this.header = page.locator('header.app-header');
+    this.brand = page.locator('.app-header__brand');
     this.headerTitle = page.locator('.app-header__title');
     this.themeToggleButton = page.locator('#theme-toggle');
     this.rail = new IssueRailComponent(page);
@@ -18,5 +19,9 @@ export class IssuesViewerPage {
 
   async toggleTheme() {
     await this.themeToggleButton.click();
+  }
+
+  async pressKey(key) {
+    await this.page.keyboard.press(key);
   }
 }

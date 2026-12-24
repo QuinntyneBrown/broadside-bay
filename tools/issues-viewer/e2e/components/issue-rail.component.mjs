@@ -32,6 +32,14 @@ export class IssueRailComponent {
     return this.issueRow(filename).locator('.issue-row__fact');
   }
 
+  rowBlockedTag(filename) {
+    return this.issueRow(filename).locator('.tag--blocked');
+  }
+
+  rowReadyTag(filename) {
+    return this.issueRow(filename).locator('.tag--ready');
+  }
+
   async search(query) {
     await this.searchInput.fill(query);
   }

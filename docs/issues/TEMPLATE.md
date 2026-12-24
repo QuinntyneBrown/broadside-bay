@@ -1,10 +1,14 @@
 # NNN — Title
 
-**Status:** Open · **Type:** Slice · **Journey:** J01 · **Effort:** 1 day
+**Status:** Open · **Type:** Slice · **Journey:** J01 · **Effort:** 1 day · **Depends on:** None
 
 ## Goal
 
 One or two sentences on the user-visible outcome of this slice.
+
+## Dependencies
+
+- None (or list prerequisite issues, e.g. `- [001 — Prerequisite Title](001-prerequisite-title.md)`)
 
 ## Requirements
 
