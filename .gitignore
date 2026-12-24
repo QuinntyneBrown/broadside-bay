@@ -1,0 +1,53 @@
+# Tutti handoff files and local configuration
+/.tutti-output
+/.tutti-artifacts-*/
+.env
+.env.*
+!.env.example
+
+# Dependencies, build outputs and caches
+node_modules/
+dist/
+build/
+out/
+bin/
+obj/
+.angular/
+**/.angular/cache/
+.vite/
+.cache/
+**/.cache/
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+__pycache__/
+*.pyc
+*.pyo
+
+# .NET local runtime and IDE artifacts
+*.user
+*.suo
+*.db-shm
+*.db-wal
+*.sqlite-shm
+*.sqlite-wal
+TestResults/
+
+# Generated test outputs and temporary captures
+coverage/
+playwright-report/
+blob-report/
+test-results/
+**/playwright/.auth/
+**/playwright/.cache/
+tmp/
+*.tmp
+*.tmp.png
+**/tmp-captures/
+**/captures/tmp/
+
+# Keep source 3D assets, curated evidence and docs/research receipts trackable
+*.blend[0-9]*
+.DS_Store
+Thumbs.db
