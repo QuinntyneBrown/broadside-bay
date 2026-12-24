@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="290" height="88" viewBox="0 0 290 88" role="img" aria-labelledby="title">
+  <title id="title">Bozza</title>
+  <g transform="translate(9 8) rotate(-7 34 36)">
+    <rect x="2" y="4" width="57" height="67" rx="7" fill="#eb593c"/>
+    <path d="M16 0H51L68 17V57Q68 64 61 64H16Q9 64 9 57V7Q9 0 16 0Z" fill="#ffcd70"/>
+    <path d="M51 0V12Q51 17 56 17H68Z" fill="#eb593c"/>
+    <path d="M26 17H38C52 17 52 32 38 32H26M38 32C55 32 55 49 38 49H26V17" fill="none" stroke="#192940" stroke-width="6" stroke-linejoin="round"/>
+  </g>
+  <text x="93" y="67" font-family="Georgia, 'Times New Roman', serif" font-size="71" font-weight="bold" letter-spacing="-2" fill="#192940">Bozza</text>
+</svg>
