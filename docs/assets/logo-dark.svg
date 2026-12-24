@@ -1,10 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="290" height="88" viewBox="0 0 290 88" role="img" aria-labelledby="title">
-  <title id="title">Bozza</title>
-  <g transform="translate(9 8) rotate(-7 34 36)">
-    <rect x="2" y="4" width="57" height="67" rx="7" fill="#eb593c"/>
-    <path d="M16 0H51L68 17V57Q68 64 61 64H16Q9 64 9 57V7Q9 0 16 0Z" fill="#ffcd70"/>
-    <path d="M51 0V12Q51 17 56 17H68Z" fill="#eb593c"/>
-    <path d="M26 17H38C52 17 52 32 38 32H26M38 32C55 32 55 49 38 49H26V17" fill="none" stroke="#192940" stroke-width="6" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="96" viewBox="0 0 420 96" role="img" aria-labelledby="title">
+  <title id="title">Broadside Bay</title>
+  <defs>
+    <clipPath id="harbor-clip">
+      <circle cx="40" cy="40" r="37"/>
+    </clipPath>
+  </defs>
+  <g transform="translate(8 8)">
+    <g clip-path="url(#harbor-clip)">
+      <!-- Golden-hour sky & turquoise harbor background -->
+      <rect x="0" y="0" width="80" height="80" fill="#0d7c8d"/>
+      <circle cx="40" cy="36" r="24" fill="#ffcf6e"/>
+      <!-- Lighthouse beacon beams -->
+      <polygon points="40,18 82,8 82,25" fill="#fff5d1" opacity="0.86"/>
+      <polygon points="40,18 -2,8 -2,25" fill="#fff5d1" opacity="0.86"/>
+      <!-- Striped harbor lighthouse -->
+      <path d="M31 58 L34 25 H46 L49 58 Z" fill="#fff6e6"/>
+      <path d="M33.1 33 H46.9 L47.7 41 H32.3 Z" fill="#e8553a"/>
+      <path d="M31.6 48 H48.4 L49 56 H31 Z" fill="#e8553a"/>
+      <rect x="33" y="21" width="14" height="4" rx="1.5" fill="#152a45"/>
+      <rect x="35" y="15" width="10" height="6" rx="1" fill="#ffd166"/>
+      <path d="M33 15 L40 9 L47 15 Z" fill="#e8553a"/>
+      <!-- Stylized turquoise harbor waves -->
+      <path d="M0 55 Q13 48 26 55 T52 55 T80 55 L80 80 L0 80 Z" fill="#23d3cf"/>
+      <path d="M0 64 Q14 58 28 64 T56 64 T80 64 L80 80 L0 80 Z" fill="#0b2239"/>
+    </g>
+    <circle cx="40" cy="40" r="37" fill="none" stroke="#ffcf6e" stroke-width="2.5"/>
   </g>
-  <text x="93" y="67" font-family="Georgia, 'Times New Roman', serif" font-size="71" font-weight="bold" letter-spacing="-2" fill="#fff6e6">Bozza</text>
+  <!-- Wordmark (dark mode) -->
+  <text x="104" y="54" font-family="Georgia, 'Times New Roman', serif" font-size="40" font-weight="bold" letter-spacing="-0.5" fill="#fff6e6">Broadside Bay</text>
+  <text x="106" y="75" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600" letter-spacing="2.1" fill="#4ce3df">2-PLAYER 3D NAVAL BATTLE</text>
 </svg>
