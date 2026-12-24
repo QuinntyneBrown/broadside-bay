@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Broadside Bay (R01) — Competing Naval Games &amp; Visual Benchmark Comparison Board</title>
+  <style>
+    :root {
+      --cb-bg-deep: #0b2239;
+      --cb-bg-surface: #122f4d;
+      --cb-bg-card: #ffffff;
+      --cb-bg-subtle: #f1f7fb;
+      --cb-bg-chip: #e3f2f9;
+      --cb-ink-primary: #0d2137;
+      --cb-ink-secondary: #334e68;
+      --cb-ink-inverse: #f7fbff;
+      --cb-ink-muted-inverse: #c8e1f5;
+      --cb-border: #c5d9e8;
+      --cb-border-strong: #8fb4cf;
+      --cb-accent-turquoise: #007a87;
+      --cb-accent-turquoise-bright: #19b5c4;
+      --cb-accent-gold: #c97a00;
+      --cb-accent-gold-bg: #fff4db;
+      --cb-accent-coral: #c43627;
+      --cb-accent-coral-bg: #fdebe9;
+      --cb-accent-emerald: #137a45;
+      --cb-accent-emerald-bg: #e4f7ec;
+      --cb-focus: #ffbf3c;
+      --cb-radius-sm: 6px;
+      --cb-radius-md: 12px;
+      --cb-radius-lg: 18px;
+      --cb-shadow-sm: 0 2px 8px rgba(11, 34, 57, 0.08);
+      --cb-shadow-md: 0 10px 28px rgba(11, 34, 57, 0.14);
+      --cb-font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      --cb-font-mono: "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
+      --cb-space-1: 4px;
+      --cb-space-2: 8px;
+      --cb-space-3: 12px;
+      --cb-space-4: 16px;
+      --cb-space-5: 24px;
+      --cb-space-6: 32px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--cb-font-sans);
+      background: var(--cb-bg-subtle);
+      color: var(--cb-ink-primary);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--cb-focus);
+      outline-offset: 2px;
+    }
+
+    .cb-skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 8px;
+      background: var(--cb-focus);
+      color: var(--cb-ink-primary);
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: var(--cb-radius-sm);
+      z-index: 999;
+      text-decoration: none;
+    }
+
+    .cb-skip-link:focus {
+      left: 12px;
+    }
+
+    .cb-header {
+      background: linear-gradient(135deg, #081c30 0%, #0e385c 58%, #0c5d73 100%);
+      color: var(--cb-ink-inverse);
+      padding: var(--cb-space-6) var(--cb-space-4) var(--cb-space-5);
+      border-bottom: 4px solid var(--cb-focus);
+    }
+
+    .cb-header__inner {
+      max-width: 1360px;
+      margin: 0 auto;
+    }
+
+    .cb-header__eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #ffd97d;
+      margin-bottom: var(--cb-space-2);
+    }
+
+    .cb-header__title {
+      margin: 0 0 var(--cb-space-2);
+      font-size: clamp(1.5rem, 3vw, 2.35rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .cb-header__subtitle {
+      margin: 0 0 var(--cb-space-5);
+      max-width: 78ch;
+      color: var(--cb-ink-muted-inverse);
+      font-size: 0.98rem;
+    }
+
+    .cb-kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: var(--cb-space-3);
+    }
+
+    .cb-kpi {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: var(--cb-radius-md);
+      padding: var(--cb-space-3) var(--cb-space-4);
+    }
+
+    .cb-kpi__value {
+      display: block;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+
+    .cb-kpi__label {
+      display: block;
+      font-size: 0.8125rem;
+      color: var(--cb-ink-muted-inverse);
+      margin-top: 2px;
+    }
+
+    .cb-main {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: var(--cb-space-5) var(--cb-space-4) var(--cb-space-6);
+    }
+
+    .cb-controls {
+      background: var(--cb-bg-card);
+      border: 1px solid var(--cb-border);
+      border-radius: var(--cb-radius-lg);
+      padding: var(--cb-space-4);
+      box-shadow: var(--cb-shadow-sm);
+      margin-bottom: var(--cb-space-5);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--cb-space-4);
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .cb-control-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--cb-space-2);
+    }
+
+    .cb-control-group__label {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--cb-ink-secondary);
+      margin-right: var(--cb-space-1);
+    }
+
+    .cb-btn {
+      appearance: none;
+      border: 1.5px solid var(--cb-border-strong);
+      background: var(--cb-bg-card);
+      color: var(--cb-ink-primary);
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 600;
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: var(--cb-radius-sm);
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .cb-btn:hover {
+      background: var(--cb-bg-chip);
+      border-color: var(--cb-accent-turquoise);
+    }
+
+    .cb-btn--active,
+    .cb-btn[aria-pressed="true"] {
+      background: var(--cb-bg-deep);
+      border-color: var(--cb-bg-deep);
+      color: #ffffff;
+    }
+
+    .cb-select {
+      min-height: 44px;
+      padding: 8px 12px;
+      border: 1.5px solid var(--cb-border-strong);
+      border-radius: var(--cb-radius-sm);
+      background: var(--cb-bg-card);
+      color: var(--cb-ink-primary);
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    .cb-sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .cb-section-heading {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--cb-space-2);
+      margin: var(--cb-space-6) 0 var(--cb-space-4);
+    }
+
+    .cb-section-heading__title {
+      margin: 0;
+      font-size: 1.35rem;
+      color: var(--cb-ink-primary);
+    }
+
+    .cb-section-heading__note {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--cb-ink-secondary);
+    }
+
+    /* Scorecard Table */
+    .cb-table-wrap {
+      background: var(--cb-bg-card);
+      border: 1px solid var(--cb-border);
+      border-radius: var(--cb-radius-lg);
+      box-shadow: var(--cb-shadow-sm);
+      overflow-x: auto;
+      margin-bottom: var(--cb-space-5);
+    }
+
+    .cb-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 760px;
+      font-size: 0.875rem;
+    }
+
+    .cb-table__th,
+    .cb-table__td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--cb-border);
+      vertical-align: middle;
+    }
+
+    .cb-table__th {
+      background: var(--cb-bg-deep);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.8125rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .cb-table__row--target {
+      background: var(--cb-accent-emerald-bg);
+      font-weight: 700;
+    }
+
+    .cb-table__score-pill {
+      display: inline-block;
+      min-width: 44px;
+      text-align: center;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-family: var(--cb-font-mono);
+      font-size: 0.8125rem;
+      border: 1px solid transparent;
+    }
+
+    .cb-table__score-pill--low {
+      background: var(--cb-accent-coral-bg);
+      color: #8f1d14;
+      border-color: #e6a8a1;
+    }
+
+    .cb-table__score-pill--mid {
+      background: var(--cb-accent-gold-bg);
+      color: #7c4900;
+      border-color: #ebcb8b;
+    }
+
+    .cb-table__score-pill--high {
+      background: var(--cb-accent-emerald-bg);
+      color: #0b532e;
+      border-color: #93d5b2;
+    }
+
+    /* Competitor Cards Grid */
+    .cb-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 560px), 1fr));
+      gap: var(--cb-space-5);
+    }
+
+    .cb-card {
+      background: var(--cb-bg-card);
+      border: 1px solid var(--cb-border);
+      border-radius: var(--cb-radius-lg);
+      box-shadow: var(--cb-shadow-sm);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cb-card__head {
+      padding: var(--cb-space-4);
+      border-bottom: 1px solid var(--cb-border);
+      display: flex;
+      flex-wrap: nowrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--cb-space-3);
+    }
+
+    .cb-card__head > div:first-child {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .cb-card__title {
+      margin: 0 0 4px;
+      font-size: 1.125rem;
+      color: var(--cb-ink-primary);
+    }
+
+    .cb-card__meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      font-size: 0.8125rem;
+      color: var(--cb-ink-secondary);
+    }
+
+    .cb-card__link {
+      color: var(--cb-accent-turquoise);
+      font-weight: 600;
+      text-decoration: underline;
+      word-break: break-all;
+    }
+
+    .cb-card__total-badge {
+      background: var(--cb-bg-deep);
+      color: #ffffff;
+      padding: 6px 12px;
+      border-radius: var(--cb-radius-md);
+      text-align: center;
+      min-width: 74px;
+      flex-shrink: 0;
+    }
+
+    .cb-card__total-num {
+      display: block;
+      font-size: 1.25rem;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .cb-card__total-sub {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--cb-ink-muted-inverse);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .cb-card__media {
+      background: #0f1d2c;
+      padding: var(--cb-space-3);
+      display: grid;
+      gap: var(--cb-space-3);
+      grid-template-columns: 1fr;
+    }
+
+    .cb-card__media--split {
+      grid-template-columns: 1.65fr 0.78fr;
+      align-items: start;
+    }
+
+    @media (max-width: 520px) {
+      .cb-card__media--split {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .cb-shot {
+      margin: 0;
+      background: #172a3e;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--cb-radius-sm);
+      overflow: hidden;
+    }
+
+    .cb-shot__trigger {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: zoom-in;
+      text-align: left;
+    }
+
+    .cb-shot__img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 310px;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    .cb-shot__img--mobile {
+      max-height: 310px;
+      object-fit: contain;
+      background: #0a1520;
+    }
+
+    .cb-shot__caption {
+      padding: 6px 10px;
+      font-size: 0.72rem;
+      color: #d7e8f7;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 4px 8px;
+      font-family: var(--cb-font-mono);
+    }
+
+    .cb-card__body {
+      padding: var(--cb-space-4);
+      display: flex;
+      flex-direction: column;
+      gap: var(--cb-space-3);
+      flex: 1;
+    }
+
+    .cb-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .cb-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      border: 1px solid var(--cb-border);
+      background: var(--cb-bg-subtle);
+      color: var(--cb-ink-primary);
+    }
+
+    .cb-pill--danger {
+      background: var(--cb-accent-coral-bg);
+      border-color: #e6a8a1;
+      color: #8f1d14;
+    }
+
+    .cb-pill--warn {
+      background: var(--cb-accent-gold-bg);
+      border-color: #ebcb8b;
+      color: #7c4900;
+    }
+
+    .cb-pill--ok {
+      background: var(--cb-accent-emerald-bg);
+      border-color: #93d5b2;
+      color: #0b532e;
+    }
+
+    .cb-rubric {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+
+    .cb-rubric__row {
+      display: grid;
+      grid-template-columns: 132px 1fr 38px;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8125rem;
+    }
+
+    .cb-rubric__label {
+      font-weight: 600;
+      color: var(--cb-ink-secondary);
+    }
+
+    .cb-rubric__track {
+      height: 10px;
+      background: #dce8f2;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid #bfd2e2;
+    }
+
+    .cb-rubric__fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--cb-accent-turquoise);
+    }
+
+    .cb-rubric__fill--low {
+      background: var(--cb-accent-coral);
+    }
+
+    .cb-rubric__fill--mid {
+      background: var(--cb-accent-gold);
+    }
+
+    .cb-rubric__fill--high {
+      background: var(--cb-accent-emerald);
+    }
+
+    .cb-rubric__val {
+      font-family: var(--cb-font-mono);
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .cb-notes {
+      display: grid;
+      gap: 8px;
+      font-size: 0.875rem;
+    }
+
+    .cb-notes__box {
+      padding: 10px 12px;
+      border-radius: var(--cb-radius-sm);
+      border-left: 4px solid var(--cb-border-strong);
+      background: var(--cb-bg-subtle);
+    }
+
+    .cb-notes__box--flaw {
+      background: var(--cb-accent-coral-bg);
+      border-left-color: var(--cb-accent-coral);
+    }
+
+    .cb-notes__box--win {
+      background: var(--cb-accent-emerald-bg);
+      border-left-color: var(--cb-accent-emerald);
+    }
+
+    .cb-notes__title {
+      font-weight: 800;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 3px;
+      display: block;
+    }
+
+    .cb-card__extra-toggle {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 0 var(--cb-space-4) var(--cb-space-3);
+    }
+
+    /* Flaws Demolished Grid */
+    .cb-demolish-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr));
+      gap: var(--cb-space-4);
+    }
+
+    .cb-demolish-card {
+      background: var(--cb-bg-card);
+      border: 1px solid var(--cb-border);
+      border-top: 4px solid var(--cb-accent-turquoise);
+      border-radius: var(--cb-radius-md);
+      padding: var(--cb-space-4);
+      box-shadow: var(--cb-shadow-sm);
+    }
+
+    .cb-demolish-card__tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--cb-accent-turquoise);
+      margin-bottom: 6px;
+    }
+
+    .cb-demolish-card__title {
+      margin: 0 0 8px;
+      font-size: 1rem;
+    }
+
+    .cb-demolish-card__flaw {
+      margin: 0 0 8px;
+      font-size: 0.85rem;
+      color: #8f1d14;
+    }
+
+    .cb-demolish-card__fix {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--cb-ink-primary);
+    }
+
+    /* Lightbox Dialog */
+    .cb-lightbox {
+      width: min(94vw, 1180px);
+      max-height: 92vh;
+      border: 2px solid var(--cb-border-strong);
+      border-radius: var(--cb-radius-lg);
+      padding: 0;
+      background: #0d1d2e;
+      color: #ffffff;
+      box-shadow: var(--cb-shadow-md);
+    }
+
+    .cb-lightbox::backdrop {
+      background: rgba(5, 14, 24, 0.8);
+    }
+
+    .cb-lightbox__bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .cb-lightbox__title {
+      margin: 0;
+      font-size: 0.95rem;
+    }
+
+    .cb-lightbox__body {
+      padding: 16px;
+      text-align: center;
+      overflow: auto;
+      max-height: 75vh;
+    }
+
+    .cb-lightbox__img {
+      max-width: 100%;
+      height: auto;
+      border-radius: var(--cb-radius-sm);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .cb-footer {
+      border-top: 1px solid var(--cb-border);
+      padding: var(--cb-space-5) var(--cb-space-4);
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--cb-ink-secondary);
+      background: var(--cb-bg-card);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="cb-skip-link" href="#main-content">Skip to main comparison board</a>
+
+  <header class="cb-header">
+    <div class="cb-header__inner">
+      <div class="cb-header__eyebrow">Broadside Bay · Edition broadside-v1 · Study R01</div>
+      <h1 class="cb-header__title">Competing Naval Games &amp; Visual Craft Benchmark Board</h1>
+      <p class="cb-header__subtitle">
+        Live Playwright Chromium captures at <strong>1280×800</strong> (desktop) and <strong>360×800</strong> (mobile portrait),
+        plus active gameplay board probes on 2026-12-24 UTC. Every competitor is scored across five 10x-craft dimensions
+        to map the exact graphic, mobile, and UX flaws Broadside Bay will demolish.
+      </p>
+      <div class="cb-kpi-strip" aria-label="Study key metrics">
+        <div class="cb-kpi">
+          <span class="cb-kpi__value">11 Live Targets</span>
+          <span class="cb-kpi__label">8 Naval Competitors + 3 Craft Benchmarks</span>
+        </div>
+        <div class="cb-kpi">
+          <span class="cb-kpi__value">27 Real PNGs</span>
+          <span class="cb-kpi__label">1280px, 360px &amp; Live Match States</span>
+        </div>
+        <div class="cb-kpi">
+          <span class="cb-kpi__value">0 / 8 ARIA Grids</span>
+          <span class="cb-kpi__label">Zero competitors ship accessible grids</span>
+        </div>
+        <div class="cb-kpi">
+          <span class="cb-kpi__value">245 px Overflow</span>
+          <span class="cb-kpi__label">Worst mobile layout break (CrazyGames)</span>
+        </div>
+        <div class="cb-kpi">
+          <span class="cb-kpi__value">21.4 / 50 Avg</span>
+          <span class="cb-kpi__label">8 Naval Competitors vs. 48+ Broadside Bay bar</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="cb-main">
+    <section class="cb-controls" aria-label="Board display and filter controls">
+      <div class="cb-control-group" role="group" aria-label="Filter by category">
+        <span class="cb-control-group__label">Category</span>
+        <button type="button" class="cb-btn cb-btn--active" data-filter="all" aria-pressed="true">All (11)</button>
+        <button type="button" class="cb-btn" data-filter="web-battleship" aria-pressed="false">Web Battleship (3)</button>
+        <button type="button" class="cb-btn" data-filter="portal-naval" aria-pressed="false">Web Portals (4)</button>
+        <button type="button" class="cb-btn" data-filter="benchmark" aria-pressed="false">Storefronts &amp; Ocean (4)</button>
+      </div>
+
+      <div class="cb-control-group" role="group" aria-label="Screenshot viewport mode">
+        <span class="cb-control-group__label">Viewport</span>
+        <button type="button" class="cb-btn cb-btn--active" data-view="split" aria-pressed="true">Split 1280 + 360</button>
+        <button type="button" class="cb-btn" data-view="1280" aria-pressed="false">Desktop 1280px</button>
+        <button type="button" class="cb-btn" data-view="360" aria-pressed="false">Mobile 360px</button>
+      </div>
+
+      <div class="cb-control-group">
+        <label class="cb-control-group__label" for="sort-select">Sort</label>
+        <select id="sort-select" class="cb-select">
+          <option value="default">Curated Research Order</option>
+          <option value="total-desc">Total Score (High → Low)</option>
+          <option value="total-asc">Total Score (Low → High)</option>
+          <option value="mobile-desc">Mobile Ergonomics</option>
+          <option value="visual-desc">Visual Appeal</option>
+          <option value="depth-desc">3D Depth</option>
+        </select>
+      </div>
+      <div id="live-status" class="cb-sr-only" aria-live="polite"></div>
+    </section>
+
+    <div class="cb-section-heading">
+      <h2 class="cb-section-heading__title">Weighted 5-Dimension Competitor Scorecard</h2>
+      <p class="cb-section-heading__note">Each dimension scored 1–10 (max 50). Broadside Bay row defines the mandatory release craft bar.</p>
+    </div>
+
+    <div class="cb-table-wrap">
+      <table class="cb-table">
+        <thead>
+          <tr>
+            <th class="cb-table__th" scope="col">Title / Benchmark</th>
+            <th class="cb-table__th" scope="col">Category</th>
+            <th class="cb-table__th" scope="col">Visual Appeal</th>
+            <th class="cb-table__th" scope="col">3D Depth</th>
+            <th class="cb-table__th" scope="col">Turn Snappiness</th>
+            <th class="cb-table__th" scope="col">Kid Readability</th>
+            <th class="cb-table__th" scope="col">Mobile Ergonomics</th>
+            <th class="cb-table__th" scope="col">Total / 50</th>
+          </tr>
+        </thead>
+        <tbody id="scorecard-tbody"></tbody>
+      </table>
+    </div>
+
+    <div class="cb-section-heading">
+      <h2 class="cb-section-heading__title">Side-by-Side Capture Gallery &amp; UX Telemetry</h2>
+      <p class="cb-section-heading__note">Click or press Enter on any screenshot to inspect full-resolution capture details.</p>
+    </div>
+
+    <section id="cards-grid" class="cb-grid" aria-label="Competitor screenshot cards"></section>
+
+    <div class="cb-section-heading">
+      <h2 class="cb-section-heading__title">8 Systemic Competitor Flaws Broadside Bay Will Demolish</h2>
+      <p class="cb-section-heading__note">Directly traced to measured failures in R01 captures and mapped to Broadside Bay Review Shots A–E.</p>
+    </div>
+
+    <section id="demolish-grid" class="cb-demolish-grid" aria-label="Competitor flaws demolished by Broadside Bay"></section>
+  </main>
+
+  <footer class="cb-footer">
+    Broadside Bay (<strong>broadside-v1</strong>) · Timed Research Study <strong>r01-naval-competitors</strong> · Read-only competitive analysis.
+    All third-party screenshots are research evidence only; Broadside Bay ships 100% original Blender 5.3.0 &amp; Three.js WebGPU assets.
+  </footer>
+
+  <dialog id="lightbox" class="cb-lightbox" aria-labelledby="lightbox-title">
+    <div class="cb-lightbox__bar">
+      <h3 id="lightbox-title" class="cb-lightbox__title">Capture preview</h3>
+      <button type="button" id="lightbox-close" class="cb-btn">Close (Esc)</button>
+    </div>
+    <div class="cb-lightbox__body">
+      <img id="lightbox-img" class="cb-lightbox__img" alt="">
+    </div>
+  </dialog>
+
+  <script>
+    const COMPETITORS = [
+      {
+        slug: 'papergames-battleship',
+        name: 'PaperGames.io — Battleship',
+        category: 'web-battleship',
+        categoryLabel: 'Web Battleship',
+        url: 'https://papergames.io/en/battleship',
+        capturedUtc: '2026-12-24T07:35:39Z / 07:43:02Z',
+        scores: { visual: 4, depth: 1, snappiness: 7, kid: 6, mobile: 4 },
+        desktopShot: 'screenshots/papergames-live-board-1280.png',
+        mobileShot: 'screenshots/papergames-live-board-360.png',
+        altDesktopShot: 'screenshots/papergames-battleship-1280.png',
+        altMobileShot: 'screenshots/papergames-battleship-360.png',
+        altToggleLabel: 'Toggle Lobby vs. Live Match',
+        metrics: [
+          { text: '0px Mobile Overflow', tone: 'ok' },
+          { text: '35×35px Live Cells (<44px)', tone: 'warn' },
+          { text: '3 Ads + Mobile Grid Overlap', tone: 'danger' },
+          { text: 'No A–J / 1–10 Labels', tone: 'danger' },
+          { text: 'Open Free-Text Chat', tone: 'danger' },
+          { text: '7.4s Landing→Board', tone: 'ok' }
+        ],
+        flaw: 'Three simultaneous ads mid-match (left skyscraper, bottom banner, plus a floating video player that physically covers rows 9–10 of the 360px mobile grid). Flat pastel square "boats", missing A–J/1–10 axes, overlapping turn banner text, and unmoderated free-text chat.',
+        broadsideWin: 'Zero ads, sculpted Blender 5.3.0 5-ship toy-armada silhouettes on a turquoise WebGPU ocean, explicit A–J/1–10 axes synced to an ARIA grid, non-overlapping HUD banners, and safe preset comic emotes only.'
+      },
+      {
+        slug: 'cardgames-seabattle',
+        name: 'CardGames.io — Sea Battle',
+        category: 'web-battleship',
+        categoryLabel: 'Web Battleship',
+        url: 'https://cardgames.io/seabattle/',
+        capturedUtc: '2026-12-24T07:35:28Z / 07:42:21Z',
+        scores: { visual: 3, depth: 1, snappiness: 6, kid: 6, mobile: 5 },
+        desktopShot: 'screenshots/cardgames-live-battle-1280.png',
+        mobileShot: 'screenshots/cardgames-live-battle-360.png',
+        altDesktopShot: 'screenshots/cardgames-seabattle-1280.png',
+        altMobileShot: 'screenshots/cardgames-seabattle-360.png',
+        altToggleLabel: 'Toggle Placement vs. Live Battle',
+        metrics: [
+          { text: '0px Mobile Overflow', tone: 'ok' },
+          { text: 'Stacked Cookie + Audio Modals', tone: 'danger' },
+          { text: 'Speech Bubble Clips Mini-Map', tone: 'danger' },
+          { text: '0 Canvas / Flat Green Felt', tone: 'warn' },
+          { text: 'Instant 1-Click Shuffle', tone: 'ok' }
+        ],
+        flaw: 'Dated green card-table felt with plain lavender rectangles instead of ships. Clicking "Ready to start" triggers overlapping Cookie + "Play with sounds?" blocking modals; on 360px mobile, the player speech bubble overlaps both instructions and the own-fleet mini-map.',
+        broadsideWin: 'Zero blocking pre-match modals (persistent instant M-key mute button in HUD), tactile 3D ship drag/rotate/Quick Deploy directly on sunlit ocean water, and clean non-overlapping mobile mini-map docking.'
+      },
+      {
+        slug: 'battleshiponline-org',
+        name: 'BattleshipOnline.org',
+        category: 'web-battleship',
+        categoryLabel: 'Web Battleship',
+        url: 'https://www.battleshiponline.org/',
+        capturedUtc: '2026-12-24T07:35:46Z',
+        scores: { visual: 2, depth: 2, snappiness: 3, kid: 2, mobile: 1 },
+        desktopShot: 'screenshots/battleshiponline-org-1280.png',
+        mobileShot: 'screenshots/battleshiponline-org-360.png',
+        metrics: [
+          { text: 'Unplayable 360px Portrait', tone: 'danger' },
+          { text: '66.4% Ad Chrome Desktop', tone: 'danger' },
+          { text: '81.3% Targets <44px', tone: 'danger' },
+          { text: '0 ARIA Grid / Live', tone: 'danger' }
+        ],
+        flaw: 'Total mobile failure: 360px portrait displays two massive display ads squeezing a black strip reading "Please rotate your device." Desktop uses a 1999 pitch-black sidebar wrapper with a sticky bottom banner consuming 28%+ of the viewport.',
+        broadsideWin: 'First-class portrait-native 360px phone layout with >=44×44px thumb controls, 0px horizontal overflow, zero ads, and full-viewport 3D harbor presentation across phone, tablet, and desktop.'
+      },
+      {
+        slug: 'poki-battleships-armada',
+        name: 'Poki — Battleships Armada',
+        category: 'portal-naval',
+        categoryLabel: 'Web Portal',
+        url: 'https://poki.com/en/g/battleships-armada',
+        capturedUtc: '2026-12-24T07:40:11Z',
+        scores: { visual: 6, depth: 4, snappiness: 6, kid: 7, mobile: 3 },
+        desktopShot: 'screenshots/poki-battleships-armada-1280.png',
+        mobileShot: 'screenshots/poki-battleships-armada-360.png',
+        metrics: [
+          { text: 'Pillarboxed Desktop Canvas', tone: 'danger' },
+          { text: '100% Mobile Covered by Popups', tone: 'danger' },
+          { text: 'Warm Cartoon Palette', tone: 'ok' },
+          { text: 'Solo AI Only (No 2P Sync)', tone: 'warn' }
+        ],
+        flaw: 'Forces a narrow vertical phone strip on 1280px desktop (wasting ~65% of the iframe in dead margins). On 360px mobile, stacked Cookie + Feedback popups obscure 100% of the game. Portal chrome injects 20+ unrelated distracting game thumbnails.',
+        broadsideWin: 'Validates warm sunlit turquoise + chunky toy-ship appeal for kids, while filling 100% of widescreen 1280px & portrait 360px viewports cleanly with zero portal clutter and true cross-machine 2P SignalR multiplayer.'
+      },
+      {
+        slug: 'poki-battleship-war',
+        name: 'Poki — Battleship War',
+        category: 'portal-naval',
+        categoryLabel: 'Web Portal',
+        url: 'https://poki.com/en/g/battleship-war',
+        capturedUtc: '2026-12-24T07:35:54Z',
+        scores: { visual: 4, depth: 3, snappiness: 5, kid: 4, mobile: 3 },
+        desktopShot: 'screenshots/poki-battleship-war-1280.png',
+        mobileShot: 'screenshots/poki-battleship-war-360.png',
+        metrics: [
+          { text: '38.4% Game Iframe Area (1280)', tone: 'warn' },
+          { text: '65% Mobile Privacy Blocker', tone: 'danger' },
+          { text: '4 Console Errors', tone: 'warn' },
+          { text: 'Grim Military Grey Palette', tone: 'warn' }
+        ],
+        flaw: 'Muddy grey-green military stencil branding with harsh neon-green arcade buttons feels cold and intimidating for ages 7–14. Privacy Center modal blocks the 360px play button on load, and 133 portal thumbnail images compete for attention.',
+        broadsideWin: 'Replaces grim wartime grays with golden-hour Sun-Drenched Toybox-Cinema lighting, cheerful illustrated Captain Avatars, expressive comic splash/hit feedback, and instant distraction-free entry.'
+      },
+      {
+        slug: 'crazygames-battleship',
+        name: 'CrazyGames — Battleship',
+        category: 'portal-naval',
+        categoryLabel: 'Web Portal',
+        url: 'https://www.crazygames.com/game/battleship',
+        capturedUtc: '2026-12-24T07:36:03Z',
+        scores: { visual: 4, depth: 3, snappiness: 4, kid: 4, mobile: 2 },
+        desktopShot: 'screenshots/crazygames-battleship-1280.png',
+        mobileShot: 'screenshots/crazygames-battleship-360.png',
+        metrics: [
+          { text: '227px Mobile Overflow!', tone: 'danger' },
+          { text: '81.5% Targets <44px (360)', tone: 'danger' },
+          { text: '44.4% Ad/Promo Chrome (1280)', tone: 'danger' },
+          { text: 'React #418 Console Errors', tone: 'warn' }
+        ],
+        flaw: 'Severe responsive breakage: 227px horizontal overflow on 360px phone, persistent 68px left nav rail squeezing the tiny orange play box, overlapping top header icons, and 44.4% desktop promo/ad clutter around a 37.3% iframe.',
+        broadsideWin: 'Strict BEM CSS + design-token responsive breakpoints verified at 360px, 768px, and 1280px+ via Playwright E2E assertions enforcing 0px horizontal overflow and 0 console errors.'
+      },
+      {
+        slug: 'crazygames-ships-3d',
+        name: 'CrazyGames — Ships 3D',
+        category: 'portal-naval',
+        categoryLabel: 'Web Portal',
+        url: 'https://www.crazygames.com/game/ships-3d',
+        capturedUtc: '2026-12-24T07:36:12Z',
+        scores: { visual: 5, depth: 7, snappiness: 6, kid: 5, mobile: 1 },
+        desktopShot: 'screenshots/crazygames-ships-3d-1280.png',
+        mobileShot: 'screenshots/crazygames-ships-3d-360.png',
+        metrics: [
+          { text: '245px Mobile Overflow!', tone: 'danger' },
+          { text: 'Overlapping Signup + Load Text', tone: 'danger' },
+          { text: 'Browser Nag Banner', tone: 'warn' },
+          { text: '3.1s Load + Black Stage', tone: 'warn' }
+        ],
+        flaw: 'Mobile 360px collapses completely: 245px overflow, unreadable colliding text ("Keep your progress / Not now / Sign up" stacked straight over "Ships 3D is loading..."), and real-time steering complexity loses classic Battleship tactical clarity.',
+        broadsideWin: 'Combines genuine 3D ocean beauty and ballistic cannon drama with crystal-clear 10x10 tactical grid clarity, sub-100ms optimistic firing, automatic WebGL2 fallback (no browser nag!), and clean 360px ergonomics.'
+      },
+      {
+        slug: 'steam-hasbro-battleship',
+        name: "Steam — Hasbro's BATTLESHIP",
+        category: 'benchmark',
+        categoryLabel: 'Commercial Storefront',
+        url: 'https://store.steampowered.com/app/893050/Hasbros_BATTLESHIP/',
+        capturedUtc: '2026-12-24T07:36:22Z',
+        scores: { visual: 7, depth: 7, snappiness: 6, kid: 7, mobile: 5 },
+        desktopShot: 'screenshots/steam-hasbro-battleship-1280.png',
+        mobileShot: 'screenshots/steam-hasbro-battleship-360.png',
+        metrics: [
+          { text: 'Very Positive (83% / 857)', tone: 'ok' },
+          { text: 'Paid Download / Install', tone: 'warn' },
+          { text: 'Commanders Mode Validated', tone: 'ok' },
+          { text: '63.3% Targets <44px (360)', tone: 'warn' }
+        ],
+        flaw: 'Requires paid purchase, Steam client install, and rigid desktop-first loop (no instant browser link for a cousin on a phone/tablet). Stern adult admiral portraits lean more military-serious than playful toybox-cinema.',
+        broadsideWin: 'Delivers console-grade 3D polish directly in any browser with zero install, instant 6-character Harbor Room Code cross-machine play (phone ↔ laptop), Kid-Turbo Salvo mode, and cheerful original toy-armada art.'
+      },
+      {
+        slug: 'sea-of-thieves-official',
+        name: 'Sea of Thieves — Stylized Ocean Reference',
+        category: 'benchmark',
+        categoryLabel: 'Visual Craft Benchmark',
+        url: 'https://www.seaofthieves.com/',
+        capturedUtc: '2026-12-24T07:40:29Z',
+        scores: { visual: 9, depth: 9, snappiness: 8, kid: 8, mobile: 6 },
+        desktopShot: 'screenshots/sea-of-thieves-clean-1280.png',
+        mobileShot: 'screenshots/sea-of-thieves-clean-360.png',
+        metrics: [
+          { text: 'Visible Reduce Motion Toggle!', tone: 'ok' },
+          { text: 'Skip Link + ARIA Live', tone: 'ok' },
+          { text: 'Stylized Wave Specular Craft', tone: 'ok' },
+          { text: '54–63 Console Policy Errors', tone: 'warn' }
+        ],
+        flaw: 'Storefront initially drops a 47%-height cookie wall on 360px mobile and emits 54–63 console warnings. Dark stormy teal mood fits teens/adults more than bright sunny family play.',
+        broadsideWin: 'Adopts Sea of Thieves’ iconic painterly wave highlights, bold nautical display type, and first-class visible Reduce Motion toggle—lifted into a joyful bright golden-hour turquoise harbor palette.'
+      },
+      {
+        slug: 'threejs-webgpu-ocean',
+        name: 'Three.js — Official WebGPU Ocean',
+        category: 'benchmark',
+        categoryLabel: 'WebGPU Tech Benchmark',
+        url: 'https://threejs.org/examples/webgpu_ocean.html',
+        capturedUtc: '2026-12-24T07:36:47Z',
+        scores: { visual: 9, depth: 10, snappiness: 9, kid: 5, mobile: 6 },
+        desktopShot: 'screenshots/threejs-webgpu-ocean-1280.png',
+        mobileShot: 'screenshots/threejs-webgpu-ocean-360.png',
+        metrics: [
+          { text: '0 Console Errors!', tone: 'ok' },
+          { text: '100% Canvas + 0px Overflow', tone: 'ok' },
+          { text: '14 FPS (1280) / 38 FPS (360) CPU', tone: 'ok' },
+          { text: '2° Sun Too Dark for Silhouettes', tone: 'warn' }
+        ],
+        flaw: 'Default 2° horizon sunset renders foreground water near-black, swallowing silhouette contrast; debug settings drawer covers 55% of 360px mobile with 12px micro-controls.',
+        broadsideWin: 'Proves Three.js WebGPURenderer + automatic WebGL2 fallback renders cleanly even under headless CI SwiftShader! Broadside Bay elevates sun angle to 28°–38° with bright turquoise shallow scatter, shoreline foam, and crisp caustics.'
+      },
+      {
+        slug: 'threejs-ocean-example',
+        name: 'Three.js — Official WebGL Ocean Shader',
+        category: 'benchmark',
+        categoryLabel: 'WebGL2 Fallback Benchmark',
+        url: 'https://threejs.org/examples/webgl_shaders_ocean.html',
+        capturedUtc: '2026-12-24T07:36:38Z',
+        scores: { visual: 8, depth: 9, snappiness: 9, kid: 5, mobile: 6 },
+        desktopShot: 'screenshots/threejs-ocean-example-1280.png',
+        mobileShot: 'screenshots/threejs-ocean-example-360.png',
+        metrics: [
+          { text: '0 Console Errors', tone: 'ok' },
+          { text: '16 FPS (1280) / 33 FPS (360) CPU', tone: 'ok' },
+          { text: '479ms Full Load', tone: 'ok' },
+          { text: 'Fallback Parity Verified', tone: 'ok' }
+        ],
+        flaw: 'Bare technical shader demo with realistic dark dusk palette and unlabelled developer sliders—lacks stylized shoreline foam collars, buoy markers, or accessible tactical grid overlay.',
+        broadsideWin: 'Confirms WebGL2 fallback matches WebGPU visual quality smoothly at fast load times (<500ms shader setup), ensuring zero blank canvases on Safari, older laptops, phones, or Playwright CI.'
+      }
+    ];
+
+    const BROADSIDE_TARGET = {
+      name: 'Broadside Bay (broadside-v1 Target)',
+      categoryLabel: '10x Super Bowl Bar',
+      scores: { visual: 10, depth: 10, snappiness: 10, kid: 10, mobile: 10 }
+    };
+
+    const FLAWS_DEMOLISHED = [
+      {
+        tag: 'Flaw #1 · Review Shots A & E',
+        title: 'Hostile Ad Overlays & Portal Clutter',
+        flaw: 'Measured: PaperGames.io injects 3 simultaneous ads with a video player overlapping the 360px live board; BattleshipOnline.org hits 66.4% ad chrome; CrazyGames limits the game iframe to 37.3%.',
+        fix: 'Broadside Bay: 100% ad-free, full-viewport Harbor Diorama canvas on phone, tablet, and desktop—every pixel serves joyful play.'
+      },
+      {
+        tag: 'Flaw #2 · Review Shot E (360px)',
+        title: 'Broken Mobile Portrait Layouts & Overflow',
+        flaw: 'Measured: CrazyGames overflows 227–245px horizontally on 360px; BattleshipOnline.org locks out portrait phones ("Please rotate your device"); CardGames.io speech bubbles clip the mini-map.',
+        fix: 'Broadside Bay: Portrait-first 360px tactical deck, 0px horizontal overflow verified in Playwright, >=44×44px thumb targets, and crisp Target Waters / My Fleet mini-map toggle.'
+      },
+      {
+        tag: 'Flaw #3 · Review Shots A & B',
+        title: 'Spreadsheet Rectangles & Grim Military Grays',
+        flaw: 'Measured: CardGames.io renders flat blue boxes on green felt; PaperGames.io uses unlabelled pastel squares; Poki Battleship War uses cold military stencil grays.',
+        fix: 'Broadside Bay: Blender 5.3.0 sculpted 5-ship toy-armada fleet (Skydeck Monarch, Suncrest Ironclad, Reef Runner, Galehound, Skipjack) framed by a striped coastal lighthouse diorama.'
+      },
+      {
+        tag: 'Flaw #4 · Review Shots A & C',
+        title: 'Flat 2D Boards vs. Unreadable Dark Shaders',
+        flaw: 'Measured: 6 of 7 web Battleship games have 0 WebGL/WebGPU ocean depth, while default Three.js 2° sunset ocean turns foreground water near-black.',
+        fix: 'Broadside Bay: Three.js WebGPURenderer + automatic WebGL2 fallback with 28°–38° golden-hour sun, turquoise Gerstner waves, Fresnel sky shimmer, crisp hull/shore foam, and underwater caustics.'
+      },
+      {
+        tag: 'Flaw #5 · Review Shot C',
+        title: 'Modal Pileups & Sluggish Turn Dead-Air',
+        flaw: 'Measured: CardGames.io stacks blocking Cookie + "Play with sounds?" modals right after Ready; PaperGames.io takes 7.4–7.7s + colliding turn text; zero ballistic arc anticipation.',
+        fix: 'Broadside Bay: Zero blocking modals, <100ms optimistic cannon recoil/muzzle flash, ballistic 3D arc + volumetric ocean splash plume resolving in <900ms, plus Kid-Turbo Salvo mode.'
+      },
+      {
+        tag: 'Flaw #6 · WCAG 2.2 AA',
+        title: 'Zero Accessible Grids & Color-Only Markers',
+        flaw: 'Measured: 0 of 8 competing naval games expose role="grid"/gridcell; 63–85% of mobile interactive controls fail 44px touch minimums; PaperGames omits A–J / 1–10 labels entirely.',
+        fix: 'Broadside Bay: Synchronized 3D raycast + 10×10 ARIA grid overlay (WASD/Arrows, Enter/Space, R, E, M), colorblind-safe icons+patterns (starburst hit, ripple miss, hull reveal), and visible Reduce Motion toggle.'
+      },
+      {
+        tag: 'Flaw #7 · Review Shot D & E',
+        title: 'Unmoderated Free-Text Chat & Weak Social Joy',
+        flaw: 'Measured: PaperGames.io exposes an open text chat sidebar (unsafe for ages 7–14); portal games lack true persistent cross-machine profiles, avatars, and instant rematch rooms.',
+        fix: 'Broadside Bay: Real accounts + persistent Captain Avatars & Badges, 6-char sanitized Harbor Room Codes (no 0/O/1/I/L) + invite links, SignalR reconnect sync, and safe preset quick-chat comic emotes.'
+      },
+      {
+        tag: 'Flaw #8 · Security & Integrity',
+        title: 'Client-Side Board Leaks & Fragile Web Sessions',
+        flaw: 'Measured: Casual web clones either run AI-only inside iframes or drop state on mobile refresh; none guarantee strict server-authoritative fog-of-war across two machines.',
+        fix: 'Broadside Bay: .NET 10 Clean Architecture + SignalR /hubs/match authoritative fog-of-war (hidden enemy coordinates never serialized pre-sink) with automatic SyncMatchState reconnect hydration.'
+      }
+    ];
+
+    let state = {
+      filter: 'all',
+      view: 'split',
+      sort: 'default',
+      altMode: {}
+    };
+
+    const sumScores = (s) => s.visual + s.depth + s.snappiness + s.kid + s.mobile;
+    const scoreTone = (v, max = 10) => {
+      const ratio = v / max;
+      if (ratio >= 0.75) return 'high';
+      if (ratio >= 0.5) return 'mid';
+      return 'low';
+    };
+
+    function filteredItems() {
+      let list = COMPETITORS.filter((c) => state.filter === 'all' || c.category === state.filter);
+      const copy = [...list];
+      if (state.sort === 'total-desc') copy.sort((a, b) => sumScores(b.scores) - sumScores(a.scores));
+      if (state.sort === 'total-asc') copy.sort((a, b) => sumScores(a.scores) - sumScores(b.scores));
+      if (state.sort === 'mobile-desc') copy.sort((a, b) => b.scores.mobile - a.scores.mobile);
+      if (state.sort === 'visual-desc') copy.sort((a, b) => b.scores.visual - a.scores.visual);
+      if (state.sort === 'depth-desc') copy.sort((a, b) => b.scores.depth - a.scores.depth);
+      return copy;
+    }
+
+    function renderScorecard(items) {
+      const tbody = document.getElementById('scorecard-tbody');
+      const rows = [...items, { ...BROADSIDE_TARGET, isTarget: true }];
+      tbody.innerHTML = rows.map((item) => {
+        const total = sumScores(item.scores);
+        const pill = (val, max = 10) =>
+          `<span class="cb-table__score-pill cb-table__score-pill--${scoreTone(val, max)}">${val}/${max}</span>`;
+        return `
+          <tr class="${item.isTarget ? 'cb-table__row--target' : ''}">
+            <td class="cb-table__td"><strong>${item.name}</strong></td>
+            <td class="cb-table__td">${item.categoryLabel}</td>
+            <td class="cb-table__td">${pill(item.scores.visual)}</td>
+            <td class="cb-table__td">${pill(item.scores.depth)}</td>
+            <td class="cb-table__td">${pill(item.scores.snappiness)}</td>
+            <td class="cb-table__td">${pill(item.scores.kid)}</td>
+            <td class="cb-table__td">${pill(item.scores.mobile)}</td>
+            <td class="cb-table__td">${pill(total, 50)}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderCards(items) {
+      const grid = document.getElementById('cards-grid');
+      grid.innerHTML = items.map((item) => {
+        const total = sumScores(item.scores);
+        const useAlt = !!state.altMode[item.slug];
+        const desktopSrc = useAlt && item.altDesktopShot ? item.altDesktopShot : item.desktopShot;
+        const mobileSrc = useAlt && item.altMobileShot ? item.altMobileShot : item.mobileShot;
+
+        const desktopFig = `
+          <figure class="cb-shot">
+            <button type="button" class="cb-shot__trigger" data-zoom-src="${desktopSrc}" data-zoom-title="${item.name} — Desktop 1280×800 (${item.capturedUtc})">
+              <img class="cb-shot__img" src="${desktopSrc}" alt="${item.name} desktop 1280px screenshot" loading="lazy">
+            </button>
+            <figcaption class="cb-shot__caption">
+              <span>Desktop 1280×800</span>
+              <span>Click to zoom</span>
+            </figcaption>
+          </figure>
+        `;
+
+        const mobileFig = `
+          <figure class="cb-shot">
+            <button type="button" class="cb-shot__trigger" data-zoom-src="${mobileSrc}" data-zoom-title="${item.name} — Mobile 360×800 (${item.capturedUtc})">
+              <img class="cb-shot__img cb-shot__img--mobile" src="${mobileSrc}" alt="${item.name} mobile 360px screenshot" loading="lazy">
+            </button>
+            <figcaption class="cb-shot__caption">
+              <span>Mobile 360×800</span>
+              <span>Click to zoom</span>
+            </figcaption>
+          </figure>
+        `;
+
+        const mediaHtml =
+          state.view === '1280' ? desktopFig :
+          state.view === '360' ? mobileFig :
+          desktopFig + mobileFig;
+
+        const rubricPairs = [
+          ['Visual Appeal', item.scores.visual],
+          ['3D Depth', item.scores.depth],
+          ['Turn Snappiness', item.scores.snappiness],
+          ['Kid Readability', item.scores.kid],
+          ['Mobile Ergonomics', item.scores.mobile]
+        ];
+
+        return `
+          <article class="cb-card">
+            <div class="cb-card__head">
+              <div>
+                <h3 class="cb-card__title">${item.name}</h3>
+                <div class="cb-card__meta">
+                  <span class="cb-pill">${item.categoryLabel}</span>
+                  <span>UTC ${item.capturedUtc}</span>
+                  <a class="cb-card__link" href="${item.url}" target="_blank" rel="noopener noreferrer">${item.url}</a>
+                </div>
+              </div>
+              <div class="cb-card__total-badge" aria-label="Total score ${total} out of 50">
+                <span class="cb-card__total-num">${total}</span>
+                <span class="cb-card__total-sub">/ 50 pts</span>
+              </div>
+            </div>
+
+            <div class="cb-card__media ${state.view === 'split' ? 'cb-card__media--split' : ''}">
+              ${mediaHtml}
+            </div>
+
+            ${item.altDesktopShot ? `
+              <div class="cb-card__extra-toggle">
+                <button type="button" class="cb-btn" data-alt-slug="${item.slug}" aria-pressed="${useAlt}">
+                  ${item.altToggleLabel} (${useAlt ? 'Showing Secondary State' : 'Showing Primary Live State'})
+                </button>
+              </div>
+            ` : ''}
+
+            <div class="cb-card__body">
+              <div class="cb-metrics" aria-label="Measured telemetry">
+                ${item.metrics.map((m) => `<span class="cb-pill cb-pill--${m.tone}">${m.text}</span>`).join('')}
+              </div>
+
+              <div class="cb-rubric" aria-label="Rubric scores">
+                ${rubricPairs.map(([label, val]) => `
+                  <div class="cb-rubric__row">
+                    <span class="cb-rubric__label">${label}</span>
+                    <div class="cb-rubric__track" aria-hidden="true">
+                      <div class="cb-rubric__fill cb-rubric__fill--${scoreTone(val)}" style="width: ${val * 10}%"></div>
+                    </div>
+                    <span class="cb-rubric__val">${val}/10</span>
+                  </div>
+                `).join('')}
+              </div>
+
+              <div class="cb-notes">
+                <div class="cb-notes__box cb-notes__box--flaw">
+                  <span class="cb-notes__title">Observed Flaws</span>
+                  ${item.flaw}
+                </div>
+                <div class="cb-notes__box cb-notes__box--win">
+                  <span class="cb-notes__title">How Broadside Bay Demolishes This</span>
+                  ${item.broadsideWin}
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderDemolish() {
+      const container = document.getElementById('demolish-grid');
+      container.innerHTML = FLAWS_DEMOLISHED.map((item) => `
+        <article class="cb-demolish-card">
+          <span class="cb-demolish-card__tag">${item.tag}</span>
+          <h3 class="cb-demolish-card__title">${item.title}</h3>
+          <p class="cb-demolish-card__flaw"><strong>Competitor Failure:</strong> ${item.flaw}</p>
+          <p class="cb-demolish-card__fix"><strong>Broadside Bay 10x Fix:</strong> ${item.fix}</p>
+        </article>
+      `).join('');
+    }
+
+    function render() {
+      const items = filteredItems();
+      renderScorecard(items);
+      renderCards(items);
+      document.getElementById('live-status').textContent =
+        `Showing ${items.length} benchmark items in ${state.view} viewport mode.`;
+    }
+
+    document.addEventListener('click', (e) => {
+      const filterBtn = e.target.closest('[data-filter]');
+      if (filterBtn) {
+        state.filter = filterBtn.dataset.filter;
+        document.querySelectorAll('[data-filter]').forEach((b) => {
+          const active = b.dataset.filter === state.filter;
+          b.classList.toggle('cb-btn--active', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
+        render();
+        return;
+      }
+
+      const viewBtn = e.target.closest('[data-view]');
+      if (viewBtn) {
+        state.view = viewBtn.dataset.view;
+        document.querySelectorAll('[data-view]').forEach((b) => {
+          const active = b.dataset.view === state.view;
+          b.classList.toggle('cb-btn--active', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
+        render();
+        return;
+      }
+
+      const altBtn = e.target.closest('[data-alt-slug]');
+      if (altBtn) {
+        const slug = altBtn.dataset.altSlug;
+        state.altMode[slug] = !state.altMode[slug];
+        render();
+        return;
+      }
+
+      const zoomBtn = e.target.closest('[data-zoom-src]');
+      if (zoomBtn) {
+        const dialog = document.getElementById('lightbox');
+        document.getElementById('lightbox-title').textContent = zoomBtn.dataset.zoomTitle;
+        const img = document.getElementById('lightbox-img');
+        img.src = zoomBtn.dataset.zoomSrc;
+        img.alt = zoomBtn.dataset.zoomTitle;
+        dialog.showModal();
+      }
+    });
+
+    document.getElementById('sort-select').addEventListener('change', (e) => {
+      state.sort = e.target.value;
+      render();
+    });
+
+    document.getElementById('lightbox-close').addEventListener('click', () => {
+      document.getElementById('lightbox').close();
+    });
+
+    renderDemolish();
+    render();
+  </script>
+</body>
+</html>

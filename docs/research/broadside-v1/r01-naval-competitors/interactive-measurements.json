@@ -1,0 +1,160 @@
+{
+  "generatedAtUtc": "2026-12-24T07:38:50.957Z",
+  "cardGamesBattle": {
+    "slug": "cardgames-seabattle",
+    "interactiveFindings": {
+      "360": {
+        "startFound": true,
+        "shotsFired": 0,
+        "shotTimingsMs": [],
+        "cellSizePx": null
+      },
+      "1280": {
+        "startFound": true,
+        "shotsFired": 0,
+        "shotTimingsMs": [],
+        "cellSizePx": null
+      }
+    }
+  },
+  "paperGamesLive": {
+    "slug": "papergames-battleship",
+    "interactiveFindings": {
+      "360": {
+        "elapsedMs": 33760,
+        "steps": [
+          "clicked-play-vs-robot",
+          "filled-guest-nickname",
+          "err:locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('butt"
+        ],
+        "boardMetrics": {
+          "url": "https://papergames.io/en/battleship",
+          "gridCells": 72,
+          "canvases": 0,
+          "overflowPx": 0,
+          "sampleText": "Login Home Shop Gruppo Create tournament My tournaments Pricing Games Battleship Tic Tac Toe Connect 4 Gomoku Chess Checkers Backgammon Reversi Dots and Boxes Gin Rummy Mancala Cribbage Sudoku Game guides Pricing API Resources Changelog Developers RANKA Battleship Online First to sink all opponent ships wins Play with a friend Play vs robot Create tournament Play online with a random player 1."
+        }
+      },
+      "1280": {
+        "elapsedMs": 33785,
+        "steps": [
+          "clicked-play-vs-robot",
+          "filled-guest-nickname",
+          "err:locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('butt"
+        ],
+        "boardMetrics": {
+          "url": "https://papergames.io/en/battleship",
+          "gridCells": 72,
+          "canvases": 0,
+          "overflowPx": 0,
+          "sampleText": "Login Home Shop Gruppo Create tournament My tournaments Pricing Games Battleship Tic Tac Toe Connect 4 Gomoku Chess Checkers Backgammon Reversi Dots and Boxes Gin Rummy Mancala Cribbage Sudoku Game guides Pricing API Resources Changelog Developers RANKA Battleship Online First to sink all opponent ships wins Play with a friend Play vs robot Create tournament Play online with a random player 1."
+        }
+      }
+    }
+  },
+  "pokiCaptures": [
+    {
+      "slug": "poki-battleships-armada",
+      "url": "https://poki.com/en/g/battleships-armada",
+      "viewports": {
+        "360": {
+          "capturedAtUtc": "2026-12-24T07:40:15.377Z",
+          "httpStatus": 200,
+          "overlayBefore": {
+            "width": 360,
+            "height": 0,
+            "viewportCoveragePct": 0
+          },
+          "closedOverlay": true,
+          "metrics": {
+            "title": "Battleships Armada - Play Online for Free! | Poki",
+            "h1": "Battleships Armada",
+            "overflowPx": 0,
+            "iframeCount": 1
+          }
+        },
+        "1280": {
+          "capturedAtUtc": "2026-12-24T07:40:11.011Z",
+          "httpStatus": 200,
+          "overlayBefore": {
+            "width": 1280,
+            "height": 0,
+            "viewportCoveragePct": 0
+          },
+          "closedOverlay": true,
+          "metrics": {
+            "title": "Battleships Armada - Play Online for Free! | Poki",
+            "h1": "Battleships Armada",
+            "overflowPx": 0,
+            "iframeCount": 1
+          }
+        }
+      }
+    },
+    {
+      "slug": "poki-battleship-war-clean",
+      "url": "https://poki.com/en/g/battleship-war",
+      "viewports": {
+        "360": {
+          "capturedAtUtc": "2026-12-24T07:40:23.332Z",
+          "httpStatus": 200,
+          "overlayBefore": {
+            "width": 360,
+            "height": 0,
+            "viewportCoveragePct": 0
+          },
+          "closedOverlay": true,
+          "metrics": {
+            "title": "Battleship War - Play Online for Free! | Poki",
+            "h1": "Battleship War",
+            "overflowPx": 0,
+            "iframeCount": 1
+          }
+        },
+        "1280": {
+          "capturedAtUtc": "2026-12-24T07:40:19.399Z",
+          "httpStatus": 200,
+          "overlayBefore": {
+            "width": 1280,
+            "height": 0,
+            "viewportCoveragePct": 0
+          },
+          "closedOverlay": true,
+          "metrics": {
+            "title": "Battleship War - Play Online for Free! | Poki",
+            "h1": "Battleship War",
+            "overflowPx": 0,
+            "iframeCount": 1
+          }
+        }
+      }
+    }
+  ],
+  "steamGameplay": {
+    "slug": "steam-hasbro-battleship",
+    "clickedThumb": false,
+    "details": {
+      "reviewSummary": "Very Positive",
+      "priceText": "CDN$ 2.47",
+      "tags": [
+        "Board Game",
+        "Multiplayer",
+        "Family Friendly",
+        "Tabletop",
+        "Strategy",
+        "Casual"
+      ]
+    },
+    "capturedAtUtc": "2026-12-24T07:40:26.243Z"
+  },
+  "seaOfThievesClean": {
+    "360": {
+      "cookieDismissed": true,
+      "capturedAtUtc": "2026-12-24T07:40:32.836Z"
+    },
+    "1280": {
+      "cookieDismissed": true,
+      "capturedAtUtc": "2026-12-24T07:40:29.536Z"
+    }
+  }
+}

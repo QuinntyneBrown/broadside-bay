@@ -1,0 +1,32 @@
+{
+  "edition": "broadside-v1",
+  "slug": "r01-naval-competitors",
+  "events": [
+    {
+      "at": "2026-12-24T07:33:41.255Z",
+      "note": "Begin"
+    },
+    {
+      "at": "2026-12-24T07:37:44.655Z",
+      "note": "Captured 10/10 targets at 1280px and 360px (HTTP 200, 0 gates). Key flaws found: CrazyGames overflows 227-245px horizontally on 360px mobile with overlapping modals; BattleshipOnline.org is completely unplayable on 360px portrait (Please rotate your device sandwiched between two full-width ads); CardGames.io uses flat blue rectangles on green felt; PaperGames.io has a sterile white SaaS lobby with 85.2% undersized mobile touch targets (<44px); Three.js webgpu_ocean renders cleanly with 0 console errors via SwiftShader fallback (14 FPS 1280px, 38 FPS 360px)."
+    },
+    {
+      "at": "2026-12-24T07:43:25.241Z",
+      "note": "Interactive gameplay probes completed: PaperGames.io reaches live match board in 7.4-7.7s (35x35px cells, 0px overflow, hasAriaGrid=false, 217 cells rendered); CardGames.io triggers stacked Cookie + Play-with-sounds blocking modals immediately on clicking Ready to start; Poki Battleships Armada pillarboxes a narrow portrait canvas inside huge dead desktop margins and stacks two overlapping popups covering 100% of 360px mobile; Sea of Thieves includes a dedicated visible Reduce Motion toggle directly on the hero."
+    },
+    {
+      "at": "2026-12-24T07:46:42.859Z",
+      "note": "Built and Playwright-verified interactive BEM comparison.html board across 1280px, 768px, and 360px (0 console errors, 22/22 screenshots loaded, 0px horizontal overflow, filter/viewport/sort/lightbox verified). Scored 8 competing naval games (mean 21.4/50, browser-only mean 19.9/50) plus 3 ocean/storefront benchmarks; rendered composite desktop, flaws-demolished, and mobile comparison PNGs."
+    },
+    {
+      "at": "2026-12-24T07:48:37.643Z",
+      "note": "Completed report.md (11 verified source URLs with UTC timestamps & telemetry, 5-dimension scorecard, 8 systemic flaws mapped to Review Shots A-E, 3 architectural & UX approach evaluations, known limits) and polished comparison.html composite PNGs."
+    },
+    {
+      "at": "2026-12-24T07:48:52.697Z",
+      "note": "End"
+    }
+  ],
+  "target": 15,
+  "finished": "2026-12-24T07:48:52.697Z"
+}

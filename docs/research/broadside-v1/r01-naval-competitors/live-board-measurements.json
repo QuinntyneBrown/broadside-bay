@@ -1,0 +1,75 @@
+{
+  "generatedAtUtc": "2026-12-24T07:41:45.733Z",
+  "cardGamesLive": {
+    "360": {
+      "capturedAtUtc": "2026-12-24T07:42:55.088Z",
+      "soundModalShown": true,
+      "boardsDetected": [],
+      "shotLatenciesMs": []
+    },
+    "1280": {
+      "capturedAtUtc": "2026-12-24T07:42:21.042Z",
+      "soundModalShown": true,
+      "boardsDetected": [],
+      "shotLatenciesMs": []
+    }
+  },
+  "paperGamesLiveBoard": {
+    "360": {
+      "capturedAtUtc": "2026-12-24T07:43:10.257Z",
+      "elapsedToBoardMs": 7411,
+      "trace": [
+        "clicked-bot@2097ms",
+        "submitted-name@3851ms"
+      ],
+      "metrics": {
+        "url": "https://papergames.io/en/r/HS4TBeQuI",
+        "overflowPx": 0,
+        "detectedCellCount": 217,
+        "sampleCellPx": {
+          "w": 35,
+          "h": 35
+        },
+        "hasAriaGrid": false,
+        "buttonsVisible": [
+          "2",
+          "0",
+          "0",
+          "Abort game"
+        ]
+      }
+    },
+    "1280": {
+      "capturedAtUtc": "2026-12-24T07:43:02.809Z",
+      "elapsedToBoardMs": 7686,
+      "trace": [
+        "clicked-bot@2320ms",
+        "submitted-name@4079ms"
+      ],
+      "metrics": {
+        "url": "https://papergames.io/en/r/F0wL5x3rL",
+        "overflowPx": 0,
+        "detectedCellCount": 217,
+        "sampleCellPx": {
+          "w": 35,
+          "h": 35
+        },
+        "hasAriaGrid": false,
+        "buttonsVisible": [
+          "Remove ads",
+          "2",
+          "0",
+          "0",
+          "Abort game"
+        ]
+      }
+    }
+  },
+  "steamHasbroGallery": {
+    "clicked": {
+      "total": 0,
+      "clickedId": null
+    },
+    "capturedAtUtc": "2026-12-24T07:43:14.345Z"
+  }
+}
