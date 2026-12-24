@@ -1,0 +1,16 @@
+{
+  "name": "broadside-bay",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Broadside Bay — 2-player online naval battle game and engineering tooling",
+  "scripts": {
+    "issues": "node tools/issues-viewer/server.mjs",
+    "test:workflow": "node --test tools/workflow/study.test.mjs",
+    "test:issues:unit": "node --test tools/issues-viewer/issues-viewer.test.mjs",
+    "test:issues:e2e": "playwright test --config=tools/issues-viewer/playwright.config.mjs",
+    "test": "npm run test:workflow && npm run test:issues:unit && npm run test:issues:e2e"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1"
+  }
+}
