@@ -1,0 +1,1096 @@
+{
+  "generatedAt": "2026-12-24T08:49:25Z",
+  "blenderVersion": "5.3.0",
+  "iteration": "v3-raked-mast-disk-studio-pure-ktx2",
+  "bakeSeconds": 0.6,
+  "totalSeconds": 11.39,
+  "blendFile": {
+    "file": "patrol-boat-proof.blend",
+    "kb": 556.52
+  },
+  "meshAuditLOD0": {
+    "name": "Skipjack_PatrolBoat",
+    "vertices": 4216,
+    "edges": 8234,
+    "faces": 4138,
+    "triangles": 8192,
+    "material_slots": 11,
+    "non_manifold_edges": 0,
+    "loose_verts": 0,
+    "zero_area_faces": 0,
+    "nan_normals": 0,
+    "bbox_blender_xyz_m": {
+      "min": [
+        -0.73,
+        -1.6025,
+        -0.4009
+      ],
+      "max": [
+        0.73,
+        1.6025,
+        1.8303
+      ],
+      "size": [
+        1.46,
+        3.205,
+        2.2312
+      ],
+      "center": [
+        0.0,
+        0.0,
+        0.7147
+      ]
+    },
+    "pivot_centered_xy_ok": true,
+    "waterline_z0_spanned_ok": true,
+    "fits_2x1_cells_ok": true
+  },
+  "meshAuditLOD1": {
+    "name": "Skipjack_LOD1_Battle",
+    "vertices": 2168,
+    "edges": 6144,
+    "faces": 4096,
+    "triangles": 4096,
+    "material_slots": 1,
+    "non_manifold_edges": 0,
+    "loose_verts": 0,
+    "zero_area_faces": 0,
+    "nan_normals": 0,
+    "bbox_blender_xyz_m": {
+      "min": [
+        -0.7288,
+        -1.5993,
+        -0.4026
+      ],
+      "max": [
+        0.7288,
+        1.5993,
+        1.8303
+      ],
+      "size": [
+        1.4575,
+        3.1985,
+        2.2329
+      ],
+      "center": [
+        0.0,
+        0.0,
+        0.7139
+      ]
+    },
+    "pivot_centered_xy_ok": true,
+    "waterline_z0_spanned_ok": true,
+    "fits_2x1_cells_ok": true
+  },
+  "meshAuditLOD2": {
+    "name": "Skipjack_LOD2_Mobile",
+    "vertices": 1144,
+    "edges": 3072,
+    "faces": 2048,
+    "triangles": 2048,
+    "material_slots": 1,
+    "non_manifold_edges": 0,
+    "loose_verts": 0,
+    "zero_area_faces": 0,
+    "nan_normals": 0,
+    "bbox_blender_xyz_m": {
+      "min": [
+        -0.7364,
+        -1.5993,
+        -0.4028
+      ],
+      "max": [
+        0.7364,
+        1.5993,
+        1.8268
+      ],
+      "size": [
+        1.4727,
+        3.1985,
+        2.2296
+      ],
+      "center": [
+        0.0,
+        0.0,
+        0.712
+      ]
+    },
+    "pivot_centered_xy_ok": true,
+    "waterline_z0_spanned_ok": true,
+    "fits_2x1_cells_ok": true
+  },
+  "lodCounts": {
+    "LOD0_Hero": 8192,
+    "LOD1_Battle": 4096,
+    "LOD2_Mobile": 2048
+  },
+  "glbBenchmarks": {
+    "A_multimat_raw": {
+      "file": "skipjack-multimat-raw.glb",
+      "bytes": 331980,
+      "kb": 324.2,
+      "under_250kb": false,
+      "meshes": 1,
+      "primitives_draw_calls": 11,
+      "materials": 11,
+      "images": [],
+      "image_kb_by_mime": {},
+      "materials_detail": [
+        {
+          "name": "SJ_HullCoral",
+          "hasOcclusion": false,
+          "hasMetalRoughTex": false,
+          "hasBaseColorTex": false,
+          "hasEmissiveTex": false,
+          "extensions": [
+            "KHR_materials_clearcoat"
+          ]
+        },
+        {
+          "name": "SJ_HullNavy",
+          "hasOcclusion": false,
+          "hasMetalRoughTex": false,
+          "hasBaseColorTex": false,
+          "hasEmissiveTex": false,
+          "extensions": [
+            "KHR_materials_clearcoat"
+          ]
+        },
+        {
+          "name": "SJ_HullCream",
+          "hasOcclusion": false,
+          "hasMetalRoughTex": false,
+          "hasBaseColorTex": false,
+          "hasEmissiveTex": false,
+          "extensions": [
+            "KHR_materials_clearcoat"
+          ]
+        },
+        {
+          "name": "SJ_DeckTeak",
+          "hasOcclusion": false,
+          "hasMetalRoughTex": false,
+          "hasBaseColorTex": false,
+          "hasEmissiveTex": false,
+          "extensions": [
+            "KHR_materials_clearcoat"
+          ]
+        },
+        {
+          "name": "SJ_BridgeGlass",
+          "hasOcclusion": false,
+          "hasMetalRoughTex": false,
+          "hasBaseColorTex": false,
+          "hasEmissiveTex": false,
+          "extensions": [
+            "KHR_materials_clearcoat"
+          ]
+        },
+        {
+          "name": "SJ_WarmBrass",
+          "hasOcclusion": false,
+          "hasMetalRoughTex": false,
+          "hasBaseColorTex": false,
+          "hasEmissiveTex": false,
+          "extensions": [
+            "KHR_materials_clearcoat"
+          ]
+        },
+        {
+          "name": "SJ_HullTeal",
+          "hasOcclusion": false,
+          "hasMetalRoughTex": false,
+          "hasBaseColorTex": false,
+          "hasEmissiveTex": false,
+          "extensions": [
+            "KHR_materials_clearcoat"
+          ]
+        },
+        {
+          "name": "SJ_LanternGold",
+          "hasOcclusion": false,
+          "hasMetalRoughTex": false,
+          "hasBaseColorTex": false,
+          "hasEmissiveTex": false,
+          "extensions": [
+            "KHR_materials_clearcoat",
+            "KHR_materials_emissive_strength"
+          ]
+        },
+        {
+          "name": "SJ_NavPort",
+          "hasOcclusion": false,
+          "hasMetalRoughTex": false,
+          "hasBaseColorTex": false,
+          "hasEmissiveTex": false,
+          "extensions": [
+            "KHR_materials_clearcoat",
+            "KHR_materials_emissive_strength"
+          ]
+        },
+        {
+          "name": "SJ_NavStbd",
+          "hasOcclusion": false,
+          "hasMetalRoughTex": false,
+          "hasBaseColorTex": false,
+          "hasEmissiveTex": false,
+          "extensions": [
+            "KHR_materials_clearcoat",
+            "KHR_materials_emissive_strength"
+          ]
+        },
+        {
+          "name": "SJ_HullAmber",
+          "hasOcclusion": false,
+          "hasMetalRoughTex": false,
+          "hasBaseColorTex": false,
+          "hasEmissiveTex": false,
+          "extensions": [
+            "KHR_materials_clearcoat"
+          ]
+        }
+      ],
+      "extensionsUsed": [
+        "KHR_materials_clearcoat",
+        "KHR_materials_emissive_strength"
+      ],
+      "extensionsRequired": [],
+      "gltf_bbox_yup_min": [
+        -0.73,
+        -0.4009,
+        -1.6025
+      ],
+      "gltf_bbox_yup_max": [
+        0.73,
+        1.8303,
+        1.6025
+      ],
+      "gltf_bbox_yup_size": [
+        1.46,
+        2.2312,
+        3.205
+      ],
+      "gltf_pivot_xz_centered_ok": true,
+      "gltf_waterline_y0_ok": true
+    },
+    "B1_multimat_draco": {
+      "file": "skipjack-multimat-draco.glb",
+      "bytes": 74304,
+      "kb": 72.56,
+      "under_250kb": true,
+      "meshes": 1,
+      "primitives_draw_calls": 11,
+      "materials": 11,
+      "images": [],
+      "image_kb_by_mime": {},
+      "materials_detail": [
+        {
+          "name": "SJ_HullCoral",
+          "hasOcclusion": false,
+          "hasMetalRoughTex": false,
+          "hasBaseColorTex": false,
+          "hasEmissiveTex": false,
+          "extensions": [
+            "KHR_materials_clearcoat"
+          ]
+        },
+        {
+          "name": "SJ_HullNavy",
+          "hasOcclusion": false,
+          "hasMetalRoughTex": false,
+          "hasBaseColorTex": false,
+          "hasEmissiveTex": false,
+          "extensions": [
+            "KHR_materials_clearcoat"
+          ]
+        },
+        {
+          "name": "SJ_HullCream",
+          "hasOcclusion": false,
+          "hasMetalRoughTex": false,
+          "hasBaseColorTex": false,
+          "hasEmissiveTex": false,
+          "extensions": [
+            "KHR_materials_clearcoat"
+          ]
+        },
+        {
+          "name": "SJ_DeckTeak",
+          "hasOcclusion": false,
+          "hasMetalRoughTex": false,
+          "hasBaseColorTex": false,
+          "hasEmissiveTex": false,
+          "extensions": [
+            "KHR_materials_clearcoat"
+          ]
+        },
+        {
+          "name": "SJ_BridgeGlass",
+          "hasOcclusion": false,
+          "hasMetalRoughTex": false,
+          "hasBaseColorTex": false,
+          "hasEmissiveTex": false,
+          "extensions": [
+            "KHR_materials_clearcoat"
+          ]
+        },
+        {
+          "name": "SJ_WarmBrass",
+          "hasOcclusion": false,
+          "hasMetalRoughTex": false,
+          "hasBaseColorTex": false,
+          "hasEmissiveTex": false,
+          "extensions": [
+            "KHR_materials_clearcoat"
+          ]
+        },
+        {
+          "name": "SJ_HullTeal",
+          "hasOcclusion": false,
+          "hasMetalRoughTex": false,
+          "hasBaseColorTex": false,
+          "hasEmissiveTex": false,
+          "extensions": [
+            "KHR_materials_clearcoat"
+          ]
+        },
+        {
+          "name": "SJ_LanternGold",
+          "hasOcclusion": false,
+          "hasMetalRoughTex": false,
+          "hasBaseColorTex": false,
+          "hasEmissiveTex": false,
+          "extensions": [
+            "KHR_materials_clearcoat",
+            "KHR_materials_emissive_strength"
+          ]
+        },
+        {
+          "name": "SJ_NavPort",
+          "hasOcclusion": false,
+          "hasMetalRoughTex": false,
+          "hasBaseColorTex": false,
+          "hasEmissiveTex": false,
+          "extensions": [
+            "KHR_materials_clearcoat",
+            "KHR_materials_emissive_strength"
+          ]
+        },
+        {
+          "name": "SJ_NavStbd",
+          "hasOcclusion": false,
+          "hasMetalRoughTex": false,
+          "hasBaseColorTex": false,
+          "hasEmissiveTex": false,
+          "extensions": [
+            "KHR_materials_clearcoat",
+            "KHR_materials_emissive_strength"
+          ]
+        },
+        {
+          "name": "SJ_HullAmber",
+          "hasOcclusion": false,
+          "hasMetalRoughTex": false,
+          "hasBaseColorTex": false,
+          "hasEmissiveTex": false,
+          "extensions": [
+            "KHR_materials_clearcoat"
+          ]
+        }
+      ],
+      "extensionsUsed": [
+        "KHR_draco_mesh_compression",
+        "KHR_materials_clearcoat",
+        "KHR_materials_emissive_strength"
+      ],
+      "extensionsRequired": [
+        "KHR_draco_mesh_compression"
+      ],
+      "gltf_bbox_yup_min": [
+        -0.73,
+        -0.4009,
+        -1.6025
+      ],
+      "gltf_bbox_yup_max": [
+        0.73,
+        1.8303,
+        1.6025
+      ],
+      "gltf_bbox_yup_size": [
+        1.46,
+        2.2312,
+        3.205
+      ],
+      "gltf_pivot_xz_centered_ok": true,
+      "gltf_waterline_y0_ok": true
+    },
+    "B2_multimat_meshopt": {
+      "file": "skipjack-multimat-meshopt.glb",
+      "bytes": 160568,
+      "kb": 156.8,
+      "under_250kb": true,
+      "meshes": 1,
+      "primitives_draw_calls": 11,
+      "materials": 11,
+      "images": [],
+      "image_kb_by_mime": {},
+      "materials_detail": [
+        {
+          "name": "SJ_HullCoral",
+          "hasOcclusion": false,
+          "hasMetalRoughTex": false,
+          "hasBaseColorTex": false,
+          "hasEmissiveTex": false,
+          "extensions": [
+            "KHR_materials_clearcoat"
+          ]
+        },
+        {
+          "name": "SJ_HullNavy",
+          "hasOcclusion": false,
+          "hasMetalRoughTex": false,
+          "hasBaseColorTex": false,
+          "hasEmissiveTex": false,
+          "extensions": [
+            "KHR_materials_clearcoat"
+          ]
+        },
+        {
+          "name": "SJ_HullCream",
+          "hasOcclusion": false,
+          "hasMetalRoughTex": false,
+          "hasBaseColorTex": false,
+          "hasEmissiveTex": false,
+          "extensions": [
+            "KHR_materials_clearcoat"
+          ]
+        },
+        {
+          "name": "SJ_DeckTeak",
+          "hasOcclusion": false,
+          "hasMetalRoughTex": false,
+          "hasBaseColorTex": false,
+          "hasEmissiveTex": false,
+          "extensions": [
+            "KHR_materials_clearcoat"
+          ]
+        },
+        {
+          "name": "SJ_BridgeGlass",
+          "hasOcclusion": false,
+          "hasMetalRoughTex": false,
+          "hasBaseColorTex": false,
+          "hasEmissiveTex": false,
+          "extensions": [
+            "KHR_materials_clearcoat"
+          ]
+        },
+        {
+          "name": "SJ_WarmBrass",
+          "hasOcclusion": false,
+          "hasMetalRoughTex": false,
+          "hasBaseColorTex": false,
+          "hasEmissiveTex": false,
+          "extensions": [
+            "KHR_materials_clearcoat"
+          ]
+        },
+        {
+          "name": "SJ_HullTeal",
+          "hasOcclusion": false,
+          "hasMetalRoughTex": false,
+          "hasBaseColorTex": false,
+          "hasEmissiveTex": false,
+          "extensions": [
+            "KHR_materials_clearcoat"
+          ]
+        },
+        {
+          "name": "SJ_LanternGold",
+          "hasOcclusion": false,
+          "hasMetalRoughTex": false,
+          "hasBaseColorTex": false,
+          "hasEmissiveTex": false,
+          "extensions": [
+            "KHR_materials_clearcoat",
+            "KHR_materials_emissive_strength"
+          ]
+        },
+        {
+          "name": "SJ_NavPort",
+          "hasOcclusion": false,
+          "hasMetalRoughTex": false,
+          "hasBaseColorTex": false,
+          "hasEmissiveTex": false,
+          "extensions": [
+            "KHR_materials_clearcoat",
+            "KHR_materials_emissive_strength"
+          ]
+        },
+        {
+          "name": "SJ_NavStbd",
+          "hasOcclusion": false,
+          "hasMetalRoughTex": false,
+          "hasBaseColorTex": false,
+          "hasEmissiveTex": false,
+          "extensions": [
+            "KHR_materials_clearcoat",
+            "KHR_materials_emissive_strength"
+          ]
+        },
+        {
+          "name": "SJ_HullAmber",
+          "hasOcclusion": false,
+          "hasMetalRoughTex": false,
+          "hasBaseColorTex": false,
+          "hasEmissiveTex": false,
+          "extensions": [
+            "KHR_materials_clearcoat"
+          ]
+        }
+      ],
+      "extensionsUsed": [
+        "EXT_meshopt_compression",
+        "KHR_materials_clearcoat",
+        "KHR_materials_emissive_strength"
+      ],
+      "extensionsRequired": [
+        "EXT_meshopt_compression"
+      ],
+      "gltf_bbox_yup_min": [
+        -0.73,
+        -0.4009,
+        -1.6025
+      ],
+      "gltf_bbox_yup_max": [
+        0.73,
+        1.8303,
+        1.6025
+      ],
+      "gltf_bbox_yup_size": [
+        1.46,
+        2.2312,
+        3.205
+      ],
+      "gltf_pivot_xz_centered_ok": true,
+      "gltf_waterline_y0_ok": true
+    },
+    "C_baked_png_raw": {
+      "file": "skipjack-baked-png-raw.glb",
+      "bytes": 613560,
+      "kb": 599.18,
+      "under_250kb": false,
+      "meshes": 1,
+      "primitives_draw_calls": 1,
+      "materials": 1,
+      "images": [
+        {
+          "mimeType": "image/png",
+          "name": "bake-skipjack-emission",
+          "bytes": 8432,
+          "kb": 8.23
+        },
+        {
+          "mimeType": "image/png",
+          "name": "bake-skipjack-orm",
+          "bytes": 212497,
+          "kb": 207.52
+        },
+        {
+          "mimeType": "image/png",
+          "name": "bake-skipjack-basecolor",
+          "bytes": 71112,
+          "kb": 69.45
+        }
+      ],
+      "image_kb_by_mime": {
+        "image/png": 285.2
+      },
+      "materials_detail": [
+        {
+          "name": "Skipjack_BakedPBR_Mat",
+          "hasOcclusion": true,
+          "hasMetalRoughTex": true,
+          "hasBaseColorTex": true,
+          "hasEmissiveTex": true,
+          "extensions": [
+            "KHR_materials_clearcoat",
+            "KHR_materials_emissive_strength"
+          ]
+        }
+      ],
+      "extensionsUsed": [
+        "KHR_materials_clearcoat",
+        "KHR_materials_emissive_strength"
+      ],
+      "extensionsRequired": [],
+      "gltf_bbox_yup_min": [
+        -0.73,
+        -0.4009,
+        -1.6025
+      ],
+      "gltf_bbox_yup_max": [
+        0.73,
+        1.8303,
+        1.6025
+      ],
+      "gltf_bbox_yup_size": [
+        1.46,
+        2.2312,
+        3.205
+      ],
+      "gltf_pivot_xz_centered_ok": true,
+      "gltf_waterline_y0_ok": true
+    },
+    "D1_baked_webp_draco_PRIMARY": {
+      "file": "patrol-boat-proof.glb",
+      "bytes": 158308,
+      "kb": 154.6,
+      "under_250kb": true,
+      "meshes": 1,
+      "primitives_draw_calls": 1,
+      "materials": 1,
+      "images": [
+        {
+          "mimeType": "image/webp",
+          "name": "bake-skipjack-emission",
+          "bytes": 3938,
+          "kb": 3.85
+        },
+        {
+          "mimeType": "image/webp",
+          "name": "bake-skipjack-orm",
+          "bytes": 45186,
+          "kb": 44.13
+        },
+        {
+          "mimeType": "image/webp",
+          "name": "bake-skipjack-basecolor",
+          "bytes": 49264,
+          "kb": 48.11
+        }
+      ],
+      "image_kb_by_mime": {
+        "image/webp": 96.08
+      },
+      "materials_detail": [
+        {
+          "name": "Skipjack_BakedPBR_Mat",
+          "hasOcclusion": true,
+          "hasMetalRoughTex": true,
+          "hasBaseColorTex": true,
+          "hasEmissiveTex": true,
+          "extensions": [
+            "KHR_materials_clearcoat",
+            "KHR_materials_emissive_strength"
+          ]
+        }
+      ],
+      "extensionsUsed": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp",
+        "KHR_materials_clearcoat",
+        "KHR_materials_emissive_strength"
+      ],
+      "extensionsRequired": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ],
+      "gltf_bbox_yup_min": [
+        -0.73,
+        -0.4009,
+        -1.6025
+      ],
+      "gltf_bbox_yup_max": [
+        0.73,
+        1.8303,
+        1.6025
+      ],
+      "gltf_bbox_yup_size": [
+        1.46,
+        2.2312,
+        3.205
+      ],
+      "gltf_pivot_xz_centered_ok": true,
+      "gltf_waterline_y0_ok": true
+    },
+    "D2_baked_webp_meshopt": {
+      "file": "skipjack-webp-meshopt.glb",
+      "bytes": 241200,
+      "kb": 235.55,
+      "under_250kb": true,
+      "meshes": 1,
+      "primitives_draw_calls": 1,
+      "materials": 1,
+      "images": [
+        {
+          "mimeType": "image/webp",
+          "name": "bake-skipjack-emission",
+          "bytes": 3938,
+          "kb": 3.85
+        },
+        {
+          "mimeType": "image/webp",
+          "name": "bake-skipjack-orm",
+          "bytes": 45186,
+          "kb": 44.13
+        },
+        {
+          "mimeType": "image/webp",
+          "name": "bake-skipjack-basecolor",
+          "bytes": 49264,
+          "kb": 48.11
+        }
+      ],
+      "image_kb_by_mime": {
+        "image/webp": 96.08
+      },
+      "materials_detail": [
+        {
+          "name": "Skipjack_BakedPBR_Mat",
+          "hasOcclusion": true,
+          "hasMetalRoughTex": true,
+          "hasBaseColorTex": true,
+          "hasEmissiveTex": true,
+          "extensions": [
+            "KHR_materials_clearcoat",
+            "KHR_materials_emissive_strength"
+          ]
+        }
+      ],
+      "extensionsUsed": [
+        "EXT_meshopt_compression",
+        "EXT_texture_webp",
+        "KHR_materials_clearcoat",
+        "KHR_materials_emissive_strength"
+      ],
+      "extensionsRequired": [
+        "EXT_meshopt_compression",
+        "EXT_texture_webp"
+      ],
+      "gltf_bbox_yup_min": [
+        -0.73,
+        -0.4009,
+        -1.6025
+      ],
+      "gltf_bbox_yup_max": [
+        0.73,
+        1.8303,
+        1.6025
+      ],
+      "gltf_bbox_yup_size": [
+        1.46,
+        2.2312,
+        3.205
+      ],
+      "gltf_pivot_xz_centered_ok": true,
+      "gltf_waterline_y0_ok": true
+    },
+    "E1_blender_ktx2_with_png_fallback": {
+      "file": "skipjack-ktx2-png-fallback-draco.glb",
+      "bytes": 527896,
+      "kb": 515.52,
+      "under_250kb": false,
+      "meshes": 1,
+      "primitives_draw_calls": 1,
+      "materials": 1,
+      "images": [
+        {
+          "mimeType": "image/ktx2",
+          "name": "bake-skipjack-emission",
+          "bytes": 1988,
+          "kb": 1.94
+        },
+        {
+          "mimeType": "image/png",
+          "name": "bake-skipjack-emission",
+          "bytes": 8432,
+          "kb": 8.23
+        },
+        {
+          "mimeType": "image/ktx2",
+          "name": "bake-skipjack-orm",
+          "bytes": 151004,
+          "kb": 147.46
+        },
+        {
+          "mimeType": "image/png",
+          "name": "bake-skipjack-orm",
+          "bytes": 212497,
+          "kb": 207.52
+        },
+        {
+          "mimeType": "image/ktx2",
+          "name": "bake-skipjack-basecolor",
+          "bytes": 22549,
+          "kb": 22.02
+        },
+        {
+          "mimeType": "image/png",
+          "name": "bake-skipjack-basecolor",
+          "bytes": 71112,
+          "kb": 69.45
+        }
+      ],
+      "image_kb_by_mime": {
+        "image/ktx2": 171.43,
+        "image/png": 285.2
+      },
+      "materials_detail": [
+        {
+          "name": "Skipjack_BakedPBR_Mat",
+          "hasOcclusion": true,
+          "hasMetalRoughTex": true,
+          "hasBaseColorTex": true,
+          "hasEmissiveTex": true,
+          "extensions": [
+            "KHR_materials_clearcoat",
+            "KHR_materials_emissive_strength"
+          ]
+        }
+      ],
+      "extensionsUsed": [
+        "KHR_draco_mesh_compression",
+        "KHR_texture_basisu",
+        "KHR_materials_clearcoat",
+        "KHR_materials_emissive_strength"
+      ],
+      "extensionsRequired": [
+        "KHR_draco_mesh_compression"
+      ],
+      "gltf_bbox_yup_min": [
+        -0.73,
+        -0.4009,
+        -1.6025
+      ],
+      "gltf_bbox_yup_max": [
+        0.73,
+        1.8303,
+        1.6025
+      ],
+      "gltf_bbox_yup_size": [
+        1.46,
+        2.2312,
+        3.205
+      ],
+      "gltf_pivot_xz_centered_ok": true,
+      "gltf_waterline_y0_ok": true
+    },
+    "E2_pure_ktx2_draco": {
+      "file": "skipjack-ktx2-draco.glb",
+      "bytes": 235472,
+      "kb": 229.95,
+      "under_250kb": true,
+      "meshes": 1,
+      "primitives_draw_calls": 1,
+      "materials": 1,
+      "images": [
+        {
+          "mimeType": "image/ktx2",
+          "name": "bake-skipjack-emission",
+          "bytes": 1988,
+          "kb": 1.94
+        },
+        {
+          "mimeType": "image/ktx2",
+          "name": "bake-skipjack-orm",
+          "bytes": 151004,
+          "kb": 147.46
+        },
+        {
+          "mimeType": "image/ktx2",
+          "name": "bake-skipjack-basecolor",
+          "bytes": 22549,
+          "kb": 22.02
+        }
+      ],
+      "image_kb_by_mime": {
+        "image/ktx2": 171.43
+      },
+      "materials_detail": [
+        {
+          "name": "Skipjack_BakedPBR_Mat",
+          "hasOcclusion": true,
+          "hasMetalRoughTex": true,
+          "hasBaseColorTex": true,
+          "hasEmissiveTex": true,
+          "extensions": [
+            "KHR_materials_clearcoat",
+            "KHR_materials_emissive_strength"
+          ]
+        }
+      ],
+      "extensionsUsed": [
+        "KHR_draco_mesh_compression",
+        "KHR_texture_basisu",
+        "KHR_materials_clearcoat",
+        "KHR_materials_emissive_strength"
+      ],
+      "extensionsRequired": [
+        "KHR_draco_mesh_compression",
+        "KHR_texture_basisu"
+      ],
+      "gltf_bbox_yup_min": [
+        -0.73,
+        -0.4009,
+        -1.6025
+      ],
+      "gltf_bbox_yup_max": [
+        0.73,
+        1.8303,
+        1.6025
+      ],
+      "gltf_bbox_yup_size": [
+        1.46,
+        2.2312,
+        3.205
+      ],
+      "gltf_pivot_xz_centered_ok": true,
+      "gltf_waterline_y0_ok": true
+    },
+    "LOD1_battle_webp_draco": {
+      "file": "skipjack-lod1.glb",
+      "bytes": 128488,
+      "kb": 125.48,
+      "under_250kb": true,
+      "meshes": 1,
+      "primitives_draw_calls": 1,
+      "materials": 1,
+      "images": [
+        {
+          "mimeType": "image/webp",
+          "name": "bake-skipjack-emission",
+          "bytes": 3552,
+          "kb": 3.47
+        },
+        {
+          "mimeType": "image/webp",
+          "name": "bake-skipjack-orm",
+          "bytes": 37610,
+          "kb": 36.73
+        },
+        {
+          "mimeType": "image/webp",
+          "name": "bake-skipjack-basecolor",
+          "bytes": 43414,
+          "kb": 42.4
+        }
+      ],
+      "image_kb_by_mime": {
+        "image/webp": 82.59
+      },
+      "materials_detail": [
+        {
+          "name": "Skipjack_BakedPBR_Mat",
+          "hasOcclusion": true,
+          "hasMetalRoughTex": true,
+          "hasBaseColorTex": true,
+          "hasEmissiveTex": true,
+          "extensions": [
+            "KHR_materials_clearcoat",
+            "KHR_materials_emissive_strength"
+          ]
+        }
+      ],
+      "extensionsUsed": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp",
+        "KHR_materials_clearcoat",
+        "KHR_materials_emissive_strength"
+      ],
+      "extensionsRequired": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ],
+      "gltf_bbox_yup_min": [
+        -0.7288,
+        -0.4026,
+        -1.5993
+      ],
+      "gltf_bbox_yup_max": [
+        0.7288,
+        1.8303,
+        1.5993
+      ],
+      "gltf_bbox_yup_size": [
+        1.4575,
+        2.2329,
+        3.1985
+      ],
+      "gltf_pivot_xz_centered_ok": true,
+      "gltf_waterline_y0_ok": true
+    },
+    "LOD2_mobile_webp_draco": {
+      "file": "skipjack-lod2.glb",
+      "bytes": 102308,
+      "kb": 99.91,
+      "under_250kb": true,
+      "meshes": 1,
+      "primitives_draw_calls": 1,
+      "materials": 1,
+      "images": [
+        {
+          "mimeType": "image/webp",
+          "name": "bake-skipjack-emission",
+          "bytes": 3194,
+          "kb": 3.12
+        },
+        {
+          "mimeType": "image/webp",
+          "name": "bake-skipjack-orm",
+          "bytes": 32168,
+          "kb": 31.41
+        },
+        {
+          "mimeType": "image/webp",
+          "name": "bake-skipjack-basecolor",
+          "bytes": 38632,
+          "kb": 37.73
+        }
+      ],
+      "image_kb_by_mime": {
+        "image/webp": 72.26
+      },
+      "materials_detail": [
+        {
+          "name": "Skipjack_BakedPBR_Mat",
+          "hasOcclusion": true,
+          "hasMetalRoughTex": true,
+          "hasBaseColorTex": true,
+          "hasEmissiveTex": true,
+          "extensions": [
+            "KHR_materials_clearcoat",
+            "KHR_materials_emissive_strength"
+          ]
+        }
+      ],
+      "extensionsUsed": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp",
+        "KHR_materials_clearcoat",
+        "KHR_materials_emissive_strength"
+      ],
+      "extensionsRequired": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ],
+      "gltf_bbox_yup_min": [
+        -0.7364,
+        -0.4028,
+        -1.5993
+      ],
+      "gltf_bbox_yup_max": [
+        0.7364,
+        1.8268,
+        1.5993
+      ],
+      "gltf_bbox_yup_size": [
+        1.4727,
+        2.2296,
+        3.1985
+      ],
+      "gltf_pivot_xz_centered_ok": true,
+      "gltf_waterline_y0_ok": true
+    }
+  }
+}

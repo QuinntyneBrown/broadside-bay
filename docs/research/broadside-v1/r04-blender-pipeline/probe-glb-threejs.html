@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="en" data-theme="day">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Broadside Bay — R04 Blender 5.3.0 GLB → Three.js WebGPU &amp; WebGL2 Verification Probe</title>
+  <link rel="stylesheet" href="../r02-stylized-3d-art/atmosphere-tokens.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: var(--font-family-sans, ui-sans-serif, system-ui, -apple-system, sans-serif);
+      background: #0b648f;
+      color: var(--color-fg-default, #0e2439);
+    }
+    .glb-probe {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+    }
+    .glb-probe__stage {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .glb-probe__stage canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .glb-probe__bar {
+      position: absolute;
+      top: 0.75rem;
+      left: 0.75rem;
+      right: 0.75rem;
+      z-index: 10;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.55rem 0.85rem;
+      border-radius: 0.85rem;
+      background: rgb(255 255 255 / 0.91);
+      border: 1px solid rgb(14 36 57 / 0.16);
+      box-shadow: 0 10px 26px rgb(10 42 74 / 0.22);
+      backdrop-filter: blur(8px);
+    }
+    .glb-probe__title {
+      margin: 0;
+      font-family: var(--font-family-display, Georgia, serif);
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #0e2439;
+    }
+    .glb-probe__sub {
+      margin: 0;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #355068;
+    }
+    .glb-probe__chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+    .glb-probe__chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.24rem 0.55rem;
+      border-radius: 999px;
+      background: #e7f3f9;
+      border: 1px solid rgb(14 36 57 / 0.14);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #0e2439;
+      white-space: nowrap;
+    }
+    .glb-probe__chip--accent {
+      background: #0b6e7d;
+      color: #ffffff;
+      border-color: #085561;
+    }
+    .glb-probe__card {
+      position: absolute;
+      bottom: 0.75rem;
+      left: 0.75rem;
+      z-index: 10;
+      max-width: min(26rem, calc(100vw - 1.5rem));
+      padding: 0.65rem 0.85rem;
+      border-radius: 0.85rem;
+      background: rgb(14 36 57 / 0.88);
+      color: #f4fbff;
+      border: 1px solid rgb(255 207 110 / 0.35);
+      box-shadow: 0 10px 26px rgb(4 16 28 / 0.38);
+      font-size: 0.74rem;
+      line-height: 1.45;
+    }
+    .glb-probe__card-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .glb-probe__card-key { color: #b7d9eb; font-weight: 600; }
+    .glb-probe__card-val { color: #ffdf8c; font-weight: 700; text-align: right; }
+    @media (max-width: 480px) {
+      .glb-probe__bar { padding: 0.45rem 0.6rem; }
+      .glb-probe__title { font-size: 0.82rem; }
+      .glb-probe__chip { font-size: 0.65rem; padding: 0.2rem 0.44rem; }
+      .glb-probe__card { font-size: 0.68rem; padding: 0.5rem 0.65rem; }
+    }
+  </style>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.webgpu.js",
+        "three/webgpu": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.webgpu.js",
+        "three/tsl": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.tsl.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <main class="glb-probe" aria-label="Broadside Bay R04 Blender 5.3.0 GLB Verification Stage">
+    <div id="stage" class="glb-probe__stage"></div>
+
+    <header class="glb-probe__bar">
+      <div>
+        <h1 class="glb-probe__title">Broadside Bay · Blender 5.3.0 GLB Proof</h1>
+        <p id="lbl-mode" class="glb-probe__sub">Loading Skipjack Patrol Boat GLB…</p>
+      </div>
+      <div class="glb-probe__chips">
+        <span id="chip-backend" class="glb-probe__chip glb-probe__chip--accent">--</span>
+        <span id="chip-variant" class="glb-probe__chip">--</span>
+        <span id="chip-draws" class="glb-probe__chip">--</span>
+        <span id="chip-tris" class="glb-probe__chip">--</span>
+        <span id="chip-decode" class="glb-probe__chip">--</span>
+      </div>
+    </header>
+
+    <aside class="glb-probe__card" aria-label="GLB Runtime Inspection Metrics">
+      <div class="glb-probe__card-row">
+        <span class="glb-probe__card-key">World BBox (W×H×L)</span>
+        <span id="val-bbox" class="glb-probe__card-val">--</span>
+      </div>
+      <div class="glb-probe__card-row">
+        <span class="glb-probe__card-key">Pivot XZ / Waterline Y=0</span>
+        <span id="val-pivot" class="glb-probe__card-val">--</span>
+      </div>
+      <div class="glb-probe__card-row">
+        <span class="glb-probe__card-key">PBR ORM + Clearcoat + Emissive</span>
+        <span id="val-pbr" class="glb-probe__card-val">--</span>
+      </div>
+      <div class="glb-probe__card-row">
+        <span class="glb-probe__card-key">Asset File Size</span>
+        <span id="val-size" class="glb-probe__card-val">--</span>
+      </div>
+    </aside>
+  </main>
+
+  <script type="module">
+    import * as THREE from 'three/webgpu';
+    import {
+      uniform, float, vec2, vec3, color, positionLocal, positionWorld, cameraPosition,
+      sin, cos, dot, normalize, pow, max, clamp, mix, smoothstep, step, fract, abs, length,
+      mx_noise_float, transformNormalToView,
+    } from 'three/tsl';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+    import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+    import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
+    import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+    const params = new URLSearchParams(window.location.search);
+    const mode = params.get('mode') || 'hero';          // 'hero' | 'lod-lineup' | 'fleet-5'
+    const variant = params.get('variant') || 'primary'; // 'primary' | 'ktx2' | 'meshopt' | 'lod1' | 'lod2' | 'raw'
+    const requestedBackend = params.get('backend') || 'auto'; // 'auto' | 'webgl2'
+    const theme = params.get('theme') || 'day';         // 'day' | 'golden-hour'
+
+    const VARIANT_URLS = {
+      primary: { url: './patrol-boat-proof.glb', label: 'LOD0 WebP+Draco (154.6 KB)' },
+      ktx2:    { url: './skipjack-ktx2-draco.glb', label: 'LOD0 Pure KTX2+Draco (230.0 KB)' },
+      meshopt: { url: '/__bench/skipjack-webp-meshopt.glb', label: 'LOD0 WebP+Meshopt (235.6 KB)' },
+      lod1:    { url: '/__bench/skipjack-lod1.glb', label: 'LOD1 Battle WebP+Draco (125.5 KB)' },
+      lod2:    { url: '/__bench/skipjack-lod2.glb', label: 'LOD2 Mobile WebP+Draco (99.9 KB)' },
+      raw:     { url: '/__bench/skipjack-multimat-raw.glb', label: 'LOD0 Multi-Mat Raw (324.2 KB)' },
+    };
+
+    const stage = document.getElementById('stage');
+    const renderer = new THREE.WebGPURenderer({
+      antialias: true,
+      forceWebGL: requestedBackend === 'webgl2',
+    });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = theme === 'golden-hour' ? 1.02 : 0.96;
+    renderer.shadowMap.enabled = true;
+    stage.appendChild(renderer.domElement);
+
+    let readyResolve;
+    const readyPromise = new Promise((r) => { readyResolve = r; });
+
+    const scene = new THREE.Scene();
+    const isGolden = theme === 'golden-hour';
+    scene.background = new THREE.Color(isGolden ? 0x1e4369 : 0x56bddb);
+    scene.fog = new THREE.Fog(isGolden ? 0x4b6e8c : 0x7fd8eb, 18, 48);
+
+    const aspect = window.innerWidth / window.innerHeight;
+    const isNarrow = window.innerWidth <= 480;
+    const camera = new THREE.PerspectiveCamera(isNarrow ? 44 : 36, aspect, 0.1, 100);
+    if (mode === 'lod-lineup') {
+      camera.position.set(0.0, 3.7, 7.8);
+      camera.lookAt(0, 0.55, 0);
+    } else if (mode === 'fleet-5') {
+      camera.position.set(6.8, 6.4, 8.8);
+      camera.lookAt(0, 0.35, 0.15);
+    } else if (isNarrow) {
+      camera.position.set(-4.65, 3.45, 5.55);
+      camera.lookAt(0, 0.45, 0);
+    } else {
+      camera.position.set(-3.45, 2.35, 4.05);
+      camera.lookAt(0, 0.55, 0);
+    }
+
+    // Lighting matching R02/R03 Broadside Bay Sun-Drenched Toybox-Cinema rig
+    const hemi = new THREE.HemisphereLight(isGolden ? 0xffd7a3 : 0xd8f8ff, 0x0b7b8f, 1.15);
+    scene.add(hemi);
+
+    const sun = new THREE.DirectionalLight(isGolden ? 0xffcb78 : 0xfff6e0, isGolden ? 2.9 : 2.6);
+    sun.position.set(isGolden ? 8.5 : 6.0, isGolden ? 5.2 : 9.0, 5.5);
+    sun.castShadow = true;
+    sun.shadow.mapSize.set(1024, 1024);
+    sun.shadow.camera.near = 1;
+    sun.shadow.camera.far = 26;
+    const sBound = mode === 'hero' ? 4.5 : 9.0;
+    sun.shadow.camera.left = -sBound;
+    sun.shadow.camera.right = sBound;
+    sun.shadow.camera.top = sBound;
+    sun.shadow.camera.bottom = -sBound;
+    sun.shadow.bias = -0.0005;
+    scene.add(sun);
+
+    const rim = new THREE.DirectionalLight(0x88f5f8, 0.85);
+    rim.position.set(-6.0, 3.8, -5.0);
+    scene.add(rim);
+
+    // Stylized TSL Gerstner Ocean Plane at Y = 0.000 (shared WGSL + GLSL2 parity, rich jewel turquoise)
+    const uTime = uniform(0.0);
+    const oceanGeo = new THREE.PlaneGeometry(42, 42, 96, 96);
+    oceanGeo.rotateX(-Math.PI / 2);
+
+    const posW = positionLocal;
+    const p1 = posW.x.mul(0.85).add(posW.z.mul(0.65)).add(uTime.mul(1.5));
+    const p2 = posW.x.mul(-0.55).add(posW.z.mul(1.15)).add(uTime.mul(1.9));
+    const wY = sin(p1).mul(0.045).add(cos(p2).mul(0.028));
+    const oceanPos = vec3(posW.x, wY, posW.z);
+
+    const oceanMat = new THREE.MeshStandardNodeMaterial({ roughness: 0.24, metalness: 0.02, envMapIntensity: 0.24 });
+    oceanMat.positionNode = oceanPos;
+    const radial = clamp(length(vec2(positionWorld.x, positionWorld.z)).div(13.0), 0.0, 1.0);
+    const shallowCol = color(isGolden ? 0x0f7585 : 0x0b96aa);
+    const deepCol = color(isGolden ? 0x072c54 : 0x074678);
+    const caustics = pow(max(0.0, sin(positionWorld.x.mul(2.3).add(uTime)).mul(cos(positionWorld.z.mul(2.1).sub(uTime.mul(0.8))))), 3.0).mul(0.16);
+    const viewDir = normalize(cameraPosition.sub(positionWorld));
+    const fresnel = pow(clamp(float(1.0).sub(max(0.0, viewDir.y)), 0.0, 1.0), 3.2).mul(0.28);
+    const skyTint = color(isGolden ? 0xffcb85 : 0x8be4f5);
+    // Etched 1.80m tactical grid lines on water
+    const gx = abs(fract(positionWorld.x.div(1.8).add(0.5)).sub(0.5));
+    const gz = abs(fract(positionWorld.z.div(1.8).add(0.5)).sub(0.5));
+    const gridLine = max(step(0.486, gx), step(0.486, gz)).mul(step(abs(positionWorld.x), 5.45)).mul(step(abs(positionWorld.z), 5.45));
+    const waterBase = mix(shallowCol, deepCol, radial).add(vec3(caustics));
+    const waterWithGrid = mix(waterBase, color(0xffe08a), gridLine.mul(0.45));
+    oceanMat.colorNode = mix(waterWithGrid, skyTint, fresnel);
+
+    const oceanMesh = new THREE.Mesh(oceanGeo, oceanMat);
+    oceanMesh.receiveShadow = true;
+    scene.add(oceanMesh);
+
+    // 2x1 Tactical Cell Brass Ring Frame on Waterline Y = 0.012 (for Hero mode)
+    if (mode === 'hero') {
+      const frameGeo = new THREE.EdgesGeometry(new THREE.BoxGeometry(1.80, 0.02, 3.60));
+      const frameMat = new THREE.LineBasicMaterial({ color: 0xffdf80 });
+      const frame = new THREE.LineSegments(frameGeo, frameMat);
+      frame.position.y = 0.04;
+      scene.add(frame);
+    }
+
+    const stats = {
+      mode,
+      variant,
+      activeBackend: null,
+      isWebGPUBackend: false,
+      loadedBoats: [],
+      drawCalls: 0,
+      triangles: 0,
+    };
+
+    const boats = [];
+    let animRunning = true;
+
+    async function init() {
+      await renderer.init();
+      stats.isWebGPUBackend = Boolean(renderer.backend?.isWebGPUBackend);
+      stats.activeBackend = stats.isWebGPUBackend ? 'WebGPU · WGSL' : 'WebGL2 · GLSL';
+
+      // Procedural PMREM environment for gleaming metallic brass & clearcoat sheen!
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      const envRT = pmrem.fromScene(new RoomEnvironment(), 0.04);
+      scene.environment = envRT.texture;
+      scene.environmentIntensity = isGolden ? 1.05 : 0.95;
+      pmrem.dispose();
+
+      // Configure Three.js v0.188.0 GLTFLoader with Draco + KTX2 + Meshopt decoders
+      const loader = new GLTFLoader();
+      const dracoLoader = new DRACOLoader();
+      dracoLoader.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/libs/draco/gltf/');
+      loader.setDRACOLoader(dracoLoader);
+
+      const ktx2Loader = new KTX2Loader();
+      ktx2Loader.setTranscoderPath('https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/libs/basis/');
+      ktx2Loader.detectSupport(renderer);
+      loader.setKTX2Loader(ktx2Loader);
+
+      loader.setMeshoptDecoder(MeshoptDecoder);
+
+      async function loadOneBoat(vKey, posX = 0, posZ = 0, rotY = 0) {
+        const entry = VARIANT_URLS[vKey] || VARIANT_URLS.primary;
+        const headResp = await fetch(entry.url, { method: 'HEAD' });
+        const contentBytes = Number(headResp.headers.get('content-length') || 0);
+        const t0 = performance.now();
+        const gltf = await loader.loadAsync(entry.url);
+        const decodeMs = Number((performance.now() - t0).toFixed(2));
+
+        const root = gltf.scene;
+        root.position.set(0, 0, 0);
+        root.updateMatrixWorld(true);
+
+        const box = new THREE.Box3().setFromObject(root);
+        const size = new THREE.Vector3();
+        const center = new THREE.Vector3();
+        box.getSize(size);
+        box.getCenter(center);
+
+        let meshCount = 0;
+        let triCount = 0;
+        const matAudit = [];
+        root.traverse((obj) => {
+          if (obj.isMesh) {
+            meshCount += 1;
+            obj.castShadow = true;
+            obj.receiveShadow = true;
+            const geo = obj.geometry;
+            triCount += geo.index ? Math.round(geo.index.count / 3) : Math.round(geo.attributes.position.count / 3);
+            const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+            for (const m of mats) {
+              matAudit.push({
+                name: m.name,
+                type: m.type,
+                hasBaseColorMap: Boolean(m.map),
+                hasAoMap: Boolean(m.aoMap),
+                aoChannel: m.aoMap ? m.aoMap.channel : null,
+                hasRoughnessMap: Boolean(m.roughnessMap),
+                hasMetalnessMap: Boolean(m.metalnessMap),
+                ormSharedTexture: Boolean(m.aoMap && m.roughnessMap && m.metalnessMap && m.aoMap.source === m.roughnessMap.source && m.roughnessMap.source === m.metalnessMap.source),
+                hasEmissiveMap: Boolean(m.emissiveMap),
+                clearcoat: Number((m.clearcoat ?? 0).toFixed(2)),
+              });
+            }
+          }
+        });
+
+        root.position.set(posX, 0, posZ);
+        root.rotation.y = rotY;
+        scene.add(root);
+        boats.push({ root, phase: posX * 0.7 + posZ * 0.4 });
+
+        const info = {
+          variant: vKey,
+          label: entry.label,
+          bytes: contentBytes,
+          kb: Number((contentBytes / 1024).toFixed(2)),
+          decodeMs,
+          meshPrimitives: meshCount,
+          triangles: triCount,
+          bboxSize: [Number(size.x.toFixed(4)), Number(size.y.toFixed(4)), Number(size.z.toFixed(4))],
+          bboxMin: [Number(box.min.x.toFixed(4)), Number(box.min.y.toFixed(4)), Number(box.min.z.toFixed(4))],
+          bboxMax: [Number(box.max.x.toFixed(4)), Number(box.max.y.toFixed(4)), Number(box.max.z.toFixed(4))],
+          pivotCenteredXZ: Math.abs(center.x) <= 0.005 && Math.abs(center.z) <= 0.005,
+          waterlineSpannedY0: box.min.y < -0.2 && box.max.y > 1.4,
+          materials: matAudit,
+        };
+        stats.loadedBoats.push(info);
+        return info;
+      }
+
+      if (mode === 'lod-lineup') {
+        await loadOneBoat('primary', -2.4, 0.0, 0.35);
+        await loadOneBoat('lod1',     0.0, 0.0, 0.35);
+        await loadOneBoat('lod2',     2.4, 0.0, 0.35);
+      } else if (mode === 'fleet-5') {
+        await loadOneBoat('primary', -3.6, -1.8,  0.0);
+        await loadOneBoat('primary', -1.8,  1.8,  Math.PI * 0.5);
+        await loadOneBoat('primary',  0.0,  0.0,  0.0);
+        await loadOneBoat('primary',  1.8, -1.8, -Math.PI * 0.5);
+        await loadOneBoat('primary',  3.6,  1.8,  0.0);
+      } else {
+        await loadOneBoat(variant, 0, 0, 0);
+      }
+
+      const first = stats.loadedBoats[0];
+      document.getElementById('chip-backend').textContent = stats.activeBackend;
+      document.getElementById('chip-variant').textContent = mode === 'lod-lineup' ? 'LOD0 · LOD1 · LOD2' : mode === 'fleet-5' ? '5× Skipjack Fleet' : first.label;
+      document.getElementById('chip-decode').textContent = `${first.decodeMs} ms decode`;
+      document.getElementById('lbl-mode').textContent = mode === 'lod-lineup'
+        ? 'Side-by-Side LOD Comparison: LOD0 (8,192) · LOD1 (4,096) · LOD2 (2,048)'
+        : mode === 'fleet-5'
+          ? '5-Ship Fleet Stress Proof (5 Single-Draw Baked GLBs on TSL Ocean)'
+          : `Verified GLB Runtime Audit · ${first.label}`;
+
+      document.getElementById('val-bbox').textContent = `${first.bboxSize[0]}m × ${first.bboxSize[1]}m × ${first.bboxSize[2]}m`;
+      document.getElementById('val-pivot').textContent = `${first.pivotCenteredXZ ? 'XZ=0 ✓' : 'DRIFT ✗'} · ${first.waterlineSpannedY0 ? 'Y=0 ✓' : 'FAIL ✗'}`;
+      const m0 = first.materials[0];
+      document.getElementById('val-pbr').textContent = m0
+        ? `ORM:${m0.ormSharedTexture ? '1-Tex✓' : 'Multi'} · CC:${m0.clearcoat} · Em:${m0.hasEmissiveMap ? '✓' : '—'}`
+        : '--';
+      document.getElementById('val-size').textContent = `${first.kb} KB (${first.meshPrimitives} draw${first.meshPrimitives === 1 ? '' : 's'})`;
+
+      let startT = performance.now();
+      renderer.setAnimationLoop(() => {
+        if (!animRunning) return;
+        const t = (performance.now() - startT) * 0.001;
+        uTime.value = t;
+        for (const b of boats) {
+          b.root.position.y = Math.sin(t * 1.5 + b.phase) * 0.032;
+          b.root.rotation.z = Math.sin(t * 1.2 + b.phase) * 0.025;
+          b.root.rotation.x = Math.cos(t * 1.0 + b.phase) * 0.018;
+        }
+        renderer.render(scene, camera);
+        const rInfo = renderer.info?.render ?? {};
+        stats.drawCalls = rInfo.drawCalls ?? rInfo.calls ?? 0;
+        stats.triangles = rInfo.triangles ?? 0;
+        document.getElementById('chip-draws').textContent = `${stats.drawCalls} draws`;
+        document.getElementById('chip-tris').textContent = `${stats.triangles.toLocaleString()} tris`;
+      });
+
+      window.__r04GlbProbe = {
+        readyPromise,
+        getTelemetry: () => ({ ...stats }),
+        dispose: () => {
+          animRunning = false;
+          renderer.setAnimationLoop(null);
+          dracoLoader.dispose();
+          ktx2Loader.dispose();
+          scene.traverse((o) => {
+            if (o.isMesh) {
+              o.geometry?.dispose();
+              const ms = Array.isArray(o.material) ? o.material : [o.material];
+              ms.forEach((m) => m?.dispose());
+            }
+          });
+          renderer.dispose();
+          renderer.domElement.remove();
+          return true;
+        },
+      };
+
+      readyResolve(stats);
+    }
+
+    init().catch((err) => {
+      console.error('R04 GLB probe init error:', err);
+      readyResolve({ error: String(err) });
+    });
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+  </script>
+</body>
+</html>

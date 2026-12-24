@@ -1,0 +1,47 @@
+{
+  "edition": "broadside-v1",
+  "slug": "r04-blender-pipeline",
+  "events": [
+    {
+      "at": "2026-12-24T08:32:28.792Z",
+      "note": "Begin"
+    },
+    {
+      "at": "2026-12-24T08:37:28.285Z",
+      "note": "Introspected Blender 5.3.0 (hash 02f0899d78e3): ships native libdraco.dylib + libktx.dylib (KHR_texture_basisu ETC1S/UASTC+Zstd) + EXT_texture_webp and glTF Material Output ORM packing; captured 15/16 HTTP 200 Playwright references (60 FPS Metal-3 WebGPU, 0 errors)."
+    },
+    {
+      "at": "2026-12-24T08:38:55.419Z",
+      "note": "Resume",
+      "resumed": true
+    },
+    {
+      "at": "2026-12-24T08:40:36.945Z",
+      "note": "Resume",
+      "resumed": true
+    },
+    {
+      "at": "2026-12-24T08:45:28.287Z",
+      "note": "Captured 18/18 HTTP 200 web/WebGPU refs (incl. Blender 5.3 addons/scene_gltf2.html, webgpu_lod_transition, webgpu_loader_texture_ktx2 at 60 FPS); audited Blender 5.3 io_scene_gltf2 source confirming native EXT_meshopt_compression, KTX2 ETC1S/UASTC+Zstd policy, and caught Cycles DIFFUSE bake 1-Metallic brass darkening + LOD1/LOD2 pivot drift."
+    },
+    {
+      "at": "2026-12-24T08:46:25.102Z",
+      "note": "Resume",
+      "resumed": true
+    },
+    {
+      "at": "2026-12-24T08:49:43.034Z",
+      "note": "Hill-climbed Blender 5.3.0 Skipjack proof (v1->v3): fixed Cycles DIFFUSE 1-Metallic brass darkening via Emission bake override, aft-raked mast/funnel alignment, disk softbox water reflections, symmetry-centered LOD0/LOD1/LOD2 pivots, and repacked pure KTX2+Draco GLB from 515.5 KB down to 229.95 KB vs 154.60 KB primary WebP+Draco (1 draw call, 8192 tris, 0 non-manifold edges)."
+    },
+    {
+      "at": "2026-12-24T08:53:36.777Z",
+      "note": "Verified all exported Blender 5.3.0 Skipjack GLBs live in Three.js v0.188.0 WebGPURenderer (10/10 cases, 0 errors): baked 1-material ORM GLB cut scene draws 5x (25 -> 5 draws single boat, 12 draws for 5-ship fleet at locked 60.0 FPS); Meshopt decoded in 8.2ms vs Draco 49.5ms vs pure KTX2+Draco 97.1ms (warm) / 447.2ms (cold); verified pixel-identical WebGL2 fallback, 360px mobile LOD2 readability (99.91 KB), exact XZ=0/Y=0 waterline bbox, and shared 1-texture ORM binding."
+    },
+    {
+      "at": "2026-12-24T08:55:57.207Z",
+      "note": "End"
+    }
+  ],
+  "target": 15,
+  "finished": "2026-12-24T08:55:57.207Z"
+}

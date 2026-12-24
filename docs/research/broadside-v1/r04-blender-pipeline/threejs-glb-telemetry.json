@@ -1,0 +1,975 @@
+{
+  "generatedAt": "2026-12-24T08:53:23.793Z",
+  "cases": [
+    {
+      "id": "hero-primary-webp-draco-webgpu",
+      "label": "Primary patrol-boat-proof.glb (154.6 KB WebP+Draco) · Metal-3 WebGPU Day",
+      "viewport": "1280x800@1x",
+      "activeBackend": "WebGPU · WGSL",
+      "isWebGPUBackend": true,
+      "drawCalls": 5,
+      "triangles": 34817,
+      "meanFrameMs": 16.66,
+      "p95FrameMs": 16.8,
+      "estFps": 60,
+      "overflowPx": 0,
+      "loadedBoats": [
+        {
+          "variant": "primary",
+          "label": "LOD0 WebP+Draco (154.6 KB)",
+          "bytes": 158308,
+          "kb": 154.6,
+          "decodeMs": 49.5,
+          "meshPrimitives": 1,
+          "triangles": 8192,
+          "bboxSize": [
+            1.46,
+            2.2312,
+            3.205
+          ],
+          "bboxMin": [
+            -0.73,
+            -0.4009,
+            -1.6025
+          ],
+          "bboxMax": [
+            0.73,
+            1.8303,
+            1.6025
+          ],
+          "pivotCenteredXZ": true,
+          "waterlineSpannedY0": true,
+          "materials": [
+            {
+              "name": "Skipjack_BakedPBR_Mat",
+              "type": "MeshPhysicalMaterial",
+              "hasBaseColorMap": true,
+              "hasAoMap": true,
+              "aoChannel": 0,
+              "hasRoughnessMap": true,
+              "hasMetalnessMap": true,
+              "ormSharedTexture": true,
+              "hasEmissiveMap": true,
+              "clearcoat": 0.38
+            }
+          ]
+        }
+      ],
+      "disposeOk": null,
+      "screenshot": "screenshots/threejs-skipjack-webgpu.png",
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "id": "hero-golden-hour-webgpu",
+      "label": "Primary patrol-boat-proof.glb · Metal-3 WebGPU Golden Hour",
+      "viewport": "1280x800@1x",
+      "activeBackend": "WebGPU · WGSL",
+      "isWebGPUBackend": true,
+      "drawCalls": 5,
+      "triangles": 34817,
+      "meanFrameMs": 16.67,
+      "p95FrameMs": 16.7,
+      "estFps": 60,
+      "overflowPx": 0,
+      "loadedBoats": [
+        {
+          "variant": "primary",
+          "label": "LOD0 WebP+Draco (154.6 KB)",
+          "bytes": 158308,
+          "kb": 154.6,
+          "decodeMs": 55.9,
+          "meshPrimitives": 1,
+          "triangles": 8192,
+          "bboxSize": [
+            1.46,
+            2.2312,
+            3.205
+          ],
+          "bboxMin": [
+            -0.73,
+            -0.4009,
+            -1.6025
+          ],
+          "bboxMax": [
+            0.73,
+            1.8303,
+            1.6025
+          ],
+          "pivotCenteredXZ": true,
+          "waterlineSpannedY0": true,
+          "materials": [
+            {
+              "name": "Skipjack_BakedPBR_Mat",
+              "type": "MeshPhysicalMaterial",
+              "hasBaseColorMap": true,
+              "hasAoMap": true,
+              "aoChannel": 0,
+              "hasRoughnessMap": true,
+              "hasMetalnessMap": true,
+              "ormSharedTexture": true,
+              "hasEmissiveMap": true,
+              "clearcoat": 0.38
+            }
+          ]
+        }
+      ],
+      "disposeOk": null,
+      "screenshot": "screenshots/threejs-skipjack-golden-hour.png",
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "id": "hero-pure-ktx2-draco-webgpu",
+      "label": "Pure KTX2+Draco skipjack-ktx2-draco.glb (230.0 KB) · Metal-3 WebGPU",
+      "viewport": "1280x800@1x",
+      "activeBackend": "WebGPU · WGSL",
+      "isWebGPUBackend": true,
+      "drawCalls": 5,
+      "triangles": 34817,
+      "meanFrameMs": 16.66,
+      "p95FrameMs": 16.7,
+      "estFps": 60,
+      "overflowPx": 0,
+      "loadedBoats": [
+        {
+          "variant": "ktx2",
+          "label": "LOD0 Pure KTX2+Draco (230.0 KB)",
+          "bytes": 235472,
+          "kb": 229.95,
+          "decodeMs": 97.1,
+          "meshPrimitives": 1,
+          "triangles": 8192,
+          "bboxSize": [
+            1.46,
+            2.2312,
+            3.205
+          ],
+          "bboxMin": [
+            -0.73,
+            -0.4009,
+            -1.6025
+          ],
+          "bboxMax": [
+            0.73,
+            1.8303,
+            1.6025
+          ],
+          "pivotCenteredXZ": true,
+          "waterlineSpannedY0": true,
+          "materials": [
+            {
+              "name": "Skipjack_BakedPBR_Mat",
+              "type": "MeshPhysicalMaterial",
+              "hasBaseColorMap": true,
+              "hasAoMap": true,
+              "aoChannel": 0,
+              "hasRoughnessMap": true,
+              "hasMetalnessMap": true,
+              "ormSharedTexture": true,
+              "hasEmissiveMap": true,
+              "clearcoat": 0.38
+            }
+          ]
+        }
+      ],
+      "disposeOk": null,
+      "screenshot": "screenshots/threejs-skipjack-ktx2.png",
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "id": "hero-webp-meshopt-webgpu",
+      "label": "Native Blender 5.3.0 WebP+Meshopt (235.6 KB) · Metal-3 WebGPU",
+      "viewport": "1280x800@1x",
+      "activeBackend": "WebGPU · WGSL",
+      "isWebGPUBackend": true,
+      "drawCalls": 5,
+      "triangles": 34817,
+      "meanFrameMs": 16.67,
+      "p95FrameMs": 16.7,
+      "estFps": 60,
+      "overflowPx": 0,
+      "loadedBoats": [
+        {
+          "variant": "meshopt",
+          "label": "LOD0 WebP+Meshopt (235.6 KB)",
+          "bytes": 241200,
+          "kb": 235.55,
+          "decodeMs": 8.2,
+          "meshPrimitives": 1,
+          "triangles": 8192,
+          "bboxSize": [
+            1.46,
+            2.2312,
+            3.205
+          ],
+          "bboxMin": [
+            -0.73,
+            -0.4009,
+            -1.6025
+          ],
+          "bboxMax": [
+            0.73,
+            1.8303,
+            1.6025
+          ],
+          "pivotCenteredXZ": true,
+          "waterlineSpannedY0": true,
+          "materials": [
+            {
+              "name": "Skipjack_BakedPBR_Mat",
+              "type": "MeshPhysicalMaterial",
+              "hasBaseColorMap": true,
+              "hasAoMap": true,
+              "aoChannel": 0,
+              "hasRoughnessMap": true,
+              "hasMetalnessMap": true,
+              "ormSharedTexture": true,
+              "hasEmissiveMap": true,
+              "clearcoat": 0.38
+            }
+          ]
+        }
+      ],
+      "disposeOk": null,
+      "screenshot": null,
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "id": "hero-multimat-raw-webgpu",
+      "label": "Multi-Material Raw Baseline (324.2 KB, 11 draws) · Metal-3 WebGPU",
+      "viewport": "1280x800@1x",
+      "activeBackend": "WebGPU · WGSL",
+      "isWebGPUBackend": true,
+      "drawCalls": 25,
+      "triangles": 34817,
+      "meanFrameMs": 16.67,
+      "p95FrameMs": 16.7,
+      "estFps": 60,
+      "overflowPx": 0,
+      "loadedBoats": [
+        {
+          "variant": "raw",
+          "label": "LOD0 Multi-Mat Raw (324.2 KB)",
+          "bytes": 331980,
+          "kb": 324.2,
+          "decodeMs": 5.5,
+          "meshPrimitives": 11,
+          "triangles": 8192,
+          "bboxSize": [
+            1.46,
+            2.2312,
+            3.205
+          ],
+          "bboxMin": [
+            -0.73,
+            -0.4009,
+            -1.6025
+          ],
+          "bboxMax": [
+            0.73,
+            1.8303,
+            1.6025
+          ],
+          "pivotCenteredXZ": true,
+          "waterlineSpannedY0": true,
+          "materials": [
+            {
+              "name": "SJ_HullCoral",
+              "type": "MeshPhysicalMaterial",
+              "hasBaseColorMap": false,
+              "hasAoMap": false,
+              "aoChannel": null,
+              "hasRoughnessMap": false,
+              "hasMetalnessMap": false,
+              "ormSharedTexture": false,
+              "hasEmissiveMap": false,
+              "clearcoat": 0.48
+            },
+            {
+              "name": "SJ_HullNavy",
+              "type": "MeshPhysicalMaterial",
+              "hasBaseColorMap": false,
+              "hasAoMap": false,
+              "aoChannel": null,
+              "hasRoughnessMap": false,
+              "hasMetalnessMap": false,
+              "ormSharedTexture": false,
+              "hasEmissiveMap": false,
+              "clearcoat": 0.4
+            },
+            {
+              "name": "SJ_HullCream",
+              "type": "MeshPhysicalMaterial",
+              "hasBaseColorMap": false,
+              "hasAoMap": false,
+              "aoChannel": null,
+              "hasRoughnessMap": false,
+              "hasMetalnessMap": false,
+              "ormSharedTexture": false,
+              "hasEmissiveMap": false,
+              "clearcoat": 0.36
+            },
+            {
+              "name": "SJ_DeckTeak",
+              "type": "MeshPhysicalMaterial",
+              "hasBaseColorMap": false,
+              "hasAoMap": false,
+              "aoChannel": null,
+              "hasRoughnessMap": false,
+              "hasMetalnessMap": false,
+              "ormSharedTexture": false,
+              "hasEmissiveMap": false,
+              "clearcoat": 0.14
+            },
+            {
+              "name": "SJ_BridgeGlass",
+              "type": "MeshPhysicalMaterial",
+              "hasBaseColorMap": false,
+              "hasAoMap": false,
+              "aoChannel": null,
+              "hasRoughnessMap": false,
+              "hasMetalnessMap": false,
+              "ormSharedTexture": false,
+              "hasEmissiveMap": false,
+              "clearcoat": 0.95
+            },
+            {
+              "name": "SJ_WarmBrass",
+              "type": "MeshPhysicalMaterial",
+              "hasBaseColorMap": false,
+              "hasAoMap": false,
+              "aoChannel": null,
+              "hasRoughnessMap": false,
+              "hasMetalnessMap": false,
+              "ormSharedTexture": false,
+              "hasEmissiveMap": false,
+              "clearcoat": 0.28
+            },
+            {
+              "name": "SJ_HullTeal",
+              "type": "MeshPhysicalMaterial",
+              "hasBaseColorMap": false,
+              "hasAoMap": false,
+              "aoChannel": null,
+              "hasRoughnessMap": false,
+              "hasMetalnessMap": false,
+              "ormSharedTexture": false,
+              "hasEmissiveMap": false,
+              "clearcoat": 0.42
+            },
+            {
+              "name": "SJ_LanternGold",
+              "type": "MeshPhysicalMaterial",
+              "hasBaseColorMap": false,
+              "hasAoMap": false,
+              "aoChannel": null,
+              "hasRoughnessMap": false,
+              "hasMetalnessMap": false,
+              "ormSharedTexture": false,
+              "hasEmissiveMap": false,
+              "clearcoat": 0.3
+            },
+            {
+              "name": "SJ_NavPort",
+              "type": "MeshPhysicalMaterial",
+              "hasBaseColorMap": false,
+              "hasAoMap": false,
+              "aoChannel": null,
+              "hasRoughnessMap": false,
+              "hasMetalnessMap": false,
+              "ormSharedTexture": false,
+              "hasEmissiveMap": false,
+              "clearcoat": 0.4
+            },
+            {
+              "name": "SJ_NavStbd",
+              "type": "MeshPhysicalMaterial",
+              "hasBaseColorMap": false,
+              "hasAoMap": false,
+              "aoChannel": null,
+              "hasRoughnessMap": false,
+              "hasMetalnessMap": false,
+              "ormSharedTexture": false,
+              "hasEmissiveMap": false,
+              "clearcoat": 0.4
+            },
+            {
+              "name": "SJ_HullAmber",
+              "type": "MeshPhysicalMaterial",
+              "hasBaseColorMap": false,
+              "hasAoMap": false,
+              "aoChannel": null,
+              "hasRoughnessMap": false,
+              "hasMetalnessMap": false,
+              "ormSharedTexture": false,
+              "hasEmissiveMap": false,
+              "clearcoat": 0.45
+            }
+          ]
+        }
+      ],
+      "disposeOk": null,
+      "screenshot": null,
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "id": "lod-lineup-webgpu",
+      "label": "Side-by-Side LOD0 (8,192) · LOD1 (4,096) · LOD2 (2,048) · Metal-3 WebGPU",
+      "viewport": "1280x800@1x",
+      "activeBackend": "WebGPU · WGSL",
+      "isWebGPUBackend": true,
+      "drawCalls": 8,
+      "triangles": 47105,
+      "meanFrameMs": 16.66,
+      "p95FrameMs": 16.8,
+      "estFps": 60,
+      "overflowPx": 0,
+      "loadedBoats": [
+        {
+          "variant": "primary",
+          "label": "LOD0 WebP+Draco (154.6 KB)",
+          "bytes": 158308,
+          "kb": 154.6,
+          "decodeMs": 53.8,
+          "meshPrimitives": 1,
+          "triangles": 8192,
+          "bboxSize": [
+            1.46,
+            2.2312,
+            3.205
+          ],
+          "bboxMin": [
+            -0.73,
+            -0.4009,
+            -1.6025
+          ],
+          "bboxMax": [
+            0.73,
+            1.8303,
+            1.6025
+          ],
+          "pivotCenteredXZ": true,
+          "waterlineSpannedY0": true,
+          "materials": [
+            {
+              "name": "Skipjack_BakedPBR_Mat",
+              "type": "MeshPhysicalMaterial",
+              "hasBaseColorMap": true,
+              "hasAoMap": true,
+              "aoChannel": 0,
+              "hasRoughnessMap": true,
+              "hasMetalnessMap": true,
+              "ormSharedTexture": true,
+              "hasEmissiveMap": true,
+              "clearcoat": 0.38
+            }
+          ]
+        },
+        {
+          "variant": "lod1",
+          "label": "LOD1 Battle WebP+Draco (125.5 KB)",
+          "bytes": 128488,
+          "kb": 125.48,
+          "decodeMs": 7,
+          "meshPrimitives": 1,
+          "triangles": 4096,
+          "bboxSize": [
+            1.4575,
+            2.2329,
+            3.1985
+          ],
+          "bboxMin": [
+            -0.7288,
+            -0.4026,
+            -1.5993
+          ],
+          "bboxMax": [
+            0.7288,
+            1.8303,
+            1.5993
+          ],
+          "pivotCenteredXZ": true,
+          "waterlineSpannedY0": true,
+          "materials": [
+            {
+              "name": "Skipjack_BakedPBR_Mat",
+              "type": "MeshPhysicalMaterial",
+              "hasBaseColorMap": true,
+              "hasAoMap": true,
+              "aoChannel": 0,
+              "hasRoughnessMap": true,
+              "hasMetalnessMap": true,
+              "ormSharedTexture": true,
+              "hasEmissiveMap": true,
+              "clearcoat": 0.38
+            }
+          ]
+        },
+        {
+          "variant": "lod2",
+          "label": "LOD2 Mobile WebP+Draco (99.9 KB)",
+          "bytes": 102308,
+          "kb": 99.91,
+          "decodeMs": 5.9,
+          "meshPrimitives": 1,
+          "triangles": 2048,
+          "bboxSize": [
+            1.4727,
+            2.2296,
+            3.1985
+          ],
+          "bboxMin": [
+            -0.7364,
+            -0.4028,
+            -1.5993
+          ],
+          "bboxMax": [
+            0.7364,
+            1.8268,
+            1.5993
+          ],
+          "pivotCenteredXZ": true,
+          "waterlineSpannedY0": true,
+          "materials": [
+            {
+              "name": "Skipjack_BakedPBR_Mat",
+              "type": "MeshPhysicalMaterial",
+              "hasBaseColorMap": true,
+              "hasAoMap": true,
+              "aoChannel": 0,
+              "hasRoughnessMap": true,
+              "hasMetalnessMap": true,
+              "ormSharedTexture": true,
+              "hasEmissiveMap": true,
+              "clearcoat": 0.38
+            }
+          ]
+        }
+      ],
+      "disposeOk": null,
+      "screenshot": "screenshots/threejs-skipjack-lod-lineup.png",
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "id": "fleet-5-stress-webgpu",
+      "label": "5-Ship Fleet Stress Proof (5 Baked Single-Draw GLBs) · Metal-3 WebGPU",
+      "viewport": "1280x800@1x",
+      "activeBackend": "WebGPU · WGSL",
+      "isWebGPUBackend": true,
+      "drawCalls": 12,
+      "triangles": 100353,
+      "meanFrameMs": 16.67,
+      "p95FrameMs": 16.7,
+      "estFps": 60,
+      "overflowPx": 0,
+      "loadedBoats": [
+        {
+          "variant": "primary",
+          "label": "LOD0 WebP+Draco (154.6 KB)",
+          "bytes": 158308,
+          "kb": 154.6,
+          "decodeMs": 55.9,
+          "meshPrimitives": 1,
+          "triangles": 8192,
+          "bboxSize": [
+            1.46,
+            2.2312,
+            3.205
+          ],
+          "bboxMin": [
+            -0.73,
+            -0.4009,
+            -1.6025
+          ],
+          "bboxMax": [
+            0.73,
+            1.8303,
+            1.6025
+          ],
+          "pivotCenteredXZ": true,
+          "waterlineSpannedY0": true,
+          "materials": [
+            {
+              "name": "Skipjack_BakedPBR_Mat",
+              "type": "MeshPhysicalMaterial",
+              "hasBaseColorMap": true,
+              "hasAoMap": true,
+              "aoChannel": 0,
+              "hasRoughnessMap": true,
+              "hasMetalnessMap": true,
+              "ormSharedTexture": true,
+              "hasEmissiveMap": true,
+              "clearcoat": 0.38
+            }
+          ]
+        },
+        {
+          "variant": "primary",
+          "label": "LOD0 WebP+Draco (154.6 KB)",
+          "bytes": 158308,
+          "kb": 154.6,
+          "decodeMs": 7.8,
+          "meshPrimitives": 1,
+          "triangles": 8192,
+          "bboxSize": [
+            1.46,
+            2.2312,
+            3.205
+          ],
+          "bboxMin": [
+            -0.73,
+            -0.4009,
+            -1.6025
+          ],
+          "bboxMax": [
+            0.73,
+            1.8303,
+            1.6025
+          ],
+          "pivotCenteredXZ": true,
+          "waterlineSpannedY0": true,
+          "materials": [
+            {
+              "name": "Skipjack_BakedPBR_Mat",
+              "type": "MeshPhysicalMaterial",
+              "hasBaseColorMap": true,
+              "hasAoMap": true,
+              "aoChannel": 0,
+              "hasRoughnessMap": true,
+              "hasMetalnessMap": true,
+              "ormSharedTexture": true,
+              "hasEmissiveMap": true,
+              "clearcoat": 0.38
+            }
+          ]
+        },
+        {
+          "variant": "primary",
+          "label": "LOD0 WebP+Draco (154.6 KB)",
+          "bytes": 158308,
+          "kb": 154.6,
+          "decodeMs": 7.2,
+          "meshPrimitives": 1,
+          "triangles": 8192,
+          "bboxSize": [
+            1.46,
+            2.2312,
+            3.205
+          ],
+          "bboxMin": [
+            -0.73,
+            -0.4009,
+            -1.6025
+          ],
+          "bboxMax": [
+            0.73,
+            1.8303,
+            1.6025
+          ],
+          "pivotCenteredXZ": true,
+          "waterlineSpannedY0": true,
+          "materials": [
+            {
+              "name": "Skipjack_BakedPBR_Mat",
+              "type": "MeshPhysicalMaterial",
+              "hasBaseColorMap": true,
+              "hasAoMap": true,
+              "aoChannel": 0,
+              "hasRoughnessMap": true,
+              "hasMetalnessMap": true,
+              "ormSharedTexture": true,
+              "hasEmissiveMap": true,
+              "clearcoat": 0.38
+            }
+          ]
+        },
+        {
+          "variant": "primary",
+          "label": "LOD0 WebP+Draco (154.6 KB)",
+          "bytes": 158308,
+          "kb": 154.6,
+          "decodeMs": 6.9,
+          "meshPrimitives": 1,
+          "triangles": 8192,
+          "bboxSize": [
+            1.46,
+            2.2312,
+            3.205
+          ],
+          "bboxMin": [
+            -0.73,
+            -0.4009,
+            -1.6025
+          ],
+          "bboxMax": [
+            0.73,
+            1.8303,
+            1.6025
+          ],
+          "pivotCenteredXZ": true,
+          "waterlineSpannedY0": true,
+          "materials": [
+            {
+              "name": "Skipjack_BakedPBR_Mat",
+              "type": "MeshPhysicalMaterial",
+              "hasBaseColorMap": true,
+              "hasAoMap": true,
+              "aoChannel": 0,
+              "hasRoughnessMap": true,
+              "hasMetalnessMap": true,
+              "ormSharedTexture": true,
+              "hasEmissiveMap": true,
+              "clearcoat": 0.38
+            }
+          ]
+        },
+        {
+          "variant": "primary",
+          "label": "LOD0 WebP+Draco (154.6 KB)",
+          "bytes": 158308,
+          "kb": 154.6,
+          "decodeMs": 4,
+          "meshPrimitives": 1,
+          "triangles": 8192,
+          "bboxSize": [
+            1.46,
+            2.2312,
+            3.205
+          ],
+          "bboxMin": [
+            -0.73,
+            -0.4009,
+            -1.6025
+          ],
+          "bboxMax": [
+            0.73,
+            1.8303,
+            1.6025
+          ],
+          "pivotCenteredXZ": true,
+          "waterlineSpannedY0": true,
+          "materials": [
+            {
+              "name": "Skipjack_BakedPBR_Mat",
+              "type": "MeshPhysicalMaterial",
+              "hasBaseColorMap": true,
+              "hasAoMap": true,
+              "aoChannel": 0,
+              "hasRoughnessMap": true,
+              "hasMetalnessMap": true,
+              "ormSharedTexture": true,
+              "hasEmissiveMap": true,
+              "clearcoat": 0.38
+            }
+          ]
+        }
+      ],
+      "disposeOk": null,
+      "screenshot": "screenshots/threejs-skipjack-fleet5.png",
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "id": "mobile-360-silhouette-webgpu",
+      "label": "Mobile 360x800@2x Silhouette Readability (LOD2 Mobile 99.9 KB) · Metal-3 WebGPU",
+      "viewport": "360x800@2x",
+      "activeBackend": "WebGPU · WGSL",
+      "isWebGPUBackend": true,
+      "drawCalls": 5,
+      "triangles": 22529,
+      "meanFrameMs": 16.67,
+      "p95FrameMs": 16.7,
+      "estFps": 60,
+      "overflowPx": 0,
+      "loadedBoats": [
+        {
+          "variant": "lod2",
+          "label": "LOD2 Mobile WebP+Draco (99.9 KB)",
+          "bytes": 102308,
+          "kb": 99.91,
+          "decodeMs": 29.4,
+          "meshPrimitives": 1,
+          "triangles": 2048,
+          "bboxSize": [
+            1.4727,
+            2.2296,
+            3.1985
+          ],
+          "bboxMin": [
+            -0.7364,
+            -0.4028,
+            -1.5993
+          ],
+          "bboxMax": [
+            0.7364,
+            1.8268,
+            1.5993
+          ],
+          "pivotCenteredXZ": true,
+          "waterlineSpannedY0": true,
+          "materials": [
+            {
+              "name": "Skipjack_BakedPBR_Mat",
+              "type": "MeshPhysicalMaterial",
+              "hasBaseColorMap": true,
+              "hasAoMap": true,
+              "aoChannel": 0,
+              "hasRoughnessMap": true,
+              "hasMetalnessMap": true,
+              "ormSharedTexture": true,
+              "hasEmissiveMap": true,
+              "clearcoat": 0.38
+            }
+          ]
+        }
+      ],
+      "disposeOk": null,
+      "screenshot": "screenshots/threejs-skipjack-mobile-360.png",
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "id": "forced-webgl2-fallback",
+      "label": "Primary patrol-boat-proof.glb · Forced Hardware WebGL2 Fallback (forceWebGL: true)",
+      "viewport": "1280x800@1x",
+      "activeBackend": "WebGL2 · GLSL",
+      "isWebGPUBackend": false,
+      "drawCalls": 5,
+      "triangles": 34817,
+      "meanFrameMs": 16.67,
+      "p95FrameMs": 16.8,
+      "estFps": 60,
+      "overflowPx": 0,
+      "loadedBoats": [
+        {
+          "variant": "primary",
+          "label": "LOD0 WebP+Draco (154.6 KB)",
+          "bytes": 158308,
+          "kb": 154.6,
+          "decodeMs": 42,
+          "meshPrimitives": 1,
+          "triangles": 8192,
+          "bboxSize": [
+            1.46,
+            2.2312,
+            3.205
+          ],
+          "bboxMin": [
+            -0.73,
+            -0.4009,
+            -1.6025
+          ],
+          "bboxMax": [
+            0.73,
+            1.8303,
+            1.6025
+          ],
+          "pivotCenteredXZ": true,
+          "waterlineSpannedY0": true,
+          "materials": [
+            {
+              "name": "Skipjack_BakedPBR_Mat",
+              "type": "MeshPhysicalMaterial",
+              "hasBaseColorMap": true,
+              "hasAoMap": true,
+              "aoChannel": 0,
+              "hasRoughnessMap": true,
+              "hasMetalnessMap": true,
+              "ormSharedTexture": true,
+              "hasEmissiveMap": true,
+              "clearcoat": 0.38
+            }
+          ]
+        }
+      ],
+      "disposeOk": true,
+      "screenshot": "screenshots/threejs-skipjack-webgl2-fallback.png",
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "id": "ci-swiftshader-auto-fallback",
+      "label": "Primary patrol-boat-proof.glb · Automatic Headless CI SwiftShader WebGL2 Fallback",
+      "viewport": "1280x800@1x",
+      "activeBackend": "WebGL2 · GLSL",
+      "isWebGPUBackend": false,
+      "drawCalls": 5,
+      "triangles": 34817,
+      "meanFrameMs": 68.33,
+      "p95FrameMs": 83.4,
+      "estFps": 14.6,
+      "overflowPx": 0,
+      "loadedBoats": [
+        {
+          "variant": "primary",
+          "label": "LOD0 WebP+Draco (154.6 KB)",
+          "bytes": 158308,
+          "kb": 154.6,
+          "decodeMs": 57.2,
+          "meshPrimitives": 1,
+          "triangles": 8192,
+          "bboxSize": [
+            1.46,
+            2.2312,
+            3.205
+          ],
+          "bboxMin": [
+            -0.73,
+            -0.4009,
+            -1.6025
+          ],
+          "bboxMax": [
+            0.73,
+            1.8303,
+            1.6025
+          ],
+          "pivotCenteredXZ": true,
+          "waterlineSpannedY0": true,
+          "materials": [
+            {
+              "name": "Skipjack_BakedPBR_Mat",
+              "type": "MeshPhysicalMaterial",
+              "hasBaseColorMap": true,
+              "hasAoMap": true,
+              "aoChannel": 0,
+              "hasRoughnessMap": true,
+              "hasMetalnessMap": true,
+              "ormSharedTexture": true,
+              "hasEmissiveMap": true,
+              "clearcoat": 0.38
+            }
+          ]
+        }
+      ],
+      "disposeOk": null,
+      "screenshot": null,
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0,
+      "consoleErrors": [],
+      "pageErrors": []
+    }
+  ]
+}
