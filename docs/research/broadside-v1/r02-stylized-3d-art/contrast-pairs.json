@@ -1,0 +1,22 @@
+{
+  "pairs": [
+    { "fg": "--color-fg-default", "bg": "--color-bg-canvas", "min": 4.5, "note": "Primary copy on canvas" },
+    { "fg": "--color-fg-default", "bg": "--color-bg-surface", "min": 4.5, "note": "Primary copy on card surface" },
+    { "fg": "--color-fg-muted", "bg": "--color-bg-surface", "min": 4.5, "note": "Muted copy on card surface" },
+    { "fg": "--color-fg-subtle", "bg": "--color-bg-surface", "min": 4.5, "note": "Subtle metadata on card surface" },
+    { "fg": "--color-fg-accent", "bg": "--color-bg-surface", "min": 4.5, "note": "Accent labels on surface" },
+    { "fg": "--color-fg-on-accent", "bg": "--color-brand", "min": 4.5, "note": "Primary CTA button text" },
+    { "fg": "--color-fg-on-coral", "bg": "--color-coral", "min": 4.5, "note": "Fire/coral action badge text" },
+    { "fg": "--color-fg-on-brass", "bg": "--color-brass", "min": 4.5, "note": "Warm brass medal/badge text" },
+    { "fg": "--color-brass-ink", "bg": "--color-bg-surface", "min": 4.5, "note": "Brass ink text on surface" },
+    { "fg": "--color-border-strong", "bg": "--color-bg-surface", "min": 3.0, "note": "Interactive control borders (WCAG 1.4.11)" },
+    { "fg": "--color-focus-ring", "bg": "--color-bg-surface", "min": 3.0, "note": "Keyboard focus ring visibility" },
+    { "fg": "--color-hit-fg", "bg": "--color-hit-bg", "min": 4.5, "note": "Colorblind-safe Hit badge text" },
+    { "fg": "--color-hit-border", "bg": "--color-bg-surface", "min": 3.0, "note": "Hit badge non-text border" },
+    { "fg": "--color-miss-fg", "bg": "--color-miss-bg", "min": 4.5, "note": "Colorblind-safe Miss badge text" },
+    { "fg": "--color-miss-border", "bg": "--color-bg-surface", "min": 3.0, "note": "Miss badge non-text border" },
+    { "fg": "--color-sunk-fg", "bg": "--color-sunk-bg", "min": 4.5, "note": "Sunk ship badge text" },
+    { "fg": "--color-valid-fg", "bg": "--color-valid-bg", "min": 4.5, "note": "Valid ship placement badge" },
+    { "fg": "--color-invalid-fg", "bg": "--color-invalid-bg", "min": 4.5, "note": "Invalid ship placement hatch badge" }
+  ]
+}

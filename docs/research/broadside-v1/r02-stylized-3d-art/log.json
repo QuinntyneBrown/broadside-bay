@@ -1,0 +1,36 @@
+{
+  "edition": "broadside-v1",
+  "slug": "r02-stylized-3d-art",
+  "events": [
+    {
+      "at": "2026-12-24T07:52:04.485Z",
+      "note": "Begin"
+    },
+    {
+      "at": "2026-12-24T07:57:11.632Z",
+      "note": "Rendered Blender 5.3.0 v1 diorama probes (Day, Golden Hour, Storm, Fleet Lineup) in 13s via Cycles AgX. Visual critique caught 4 concrete shader/framing issues: unmasked sine-crest foam produced blurry oval clouds; warm #FFBA69 horizon reflection muddied Golden Hour turquoise water into olive; rectangular beveled hulls lacked tapered ship bows; camera cropped lighthouse lantern and fleet lineup edges. Upgrading to bmesh tapered hulls, Voronoi-broken stylized foam, sapphire-preserving Golden Hour sky, and wider framing."
+    },
+    {
+      "at": "2026-12-24T07:59:59.021Z",
+      "note": "Captured 14+ verified HTTP 200 stylized 3D art web references (Sea of Thieves official & Steam, Roystan Wind Waker toon water, Catlike Coding Gerstner waves & depth absorption, Nintendo Link's Awakening & Captain Toad, Townscaper, Dorfromantik, Cat Quest III, Three.js WebGPU Backdrop Water, Caustics, and Sky) and completed Blender 5.3.0 v3 horizon-polished diorama renders. Pixel telemetry shows joyful miniature benchmarks hold 40.5-49.1% mean saturation and high shadow floor (P05 34.0-49.4% luminance), whereas default Three.js 3-deg sunset crashes to 9.0% luminance."
+    },
+    {
+      "at": "2026-12-24T08:03:32.564Z",
+      "note": "Authored atmosphere-tokens.css across Day, Golden-Hour, and Storm themes aligned with Broadside Bay brand SVGs and verified 54/54 WCAG 2.2 AA contrast pairs (0 failures; text ratios 5.58:1-17.29:1, borders/focus 4.04:1-12.07:1). Captured clean Dorfromantik hex-tile diorama (sat 38.9%, lum 34.2%) and Cat Quest III pirate archipelago stills (sat 49.7%, lum 38.2%); confirmed Pixar RenderMan Stylized Looks endpoint returned HTTP 403 and respected gate cleanly without bypass."
+    },
+    {
+      "at": "2026-12-24T08:06:24.767Z",
+      "note": "Built interactive BEM palette-and-mood.html visual proof consuming atmosphere-tokens.css with live Day/Golden-Hour/Storm switcher, 6-layer ocean stack, 5-ship fleet lineup, dual-encoded colorblind-safe tactical signals, live WCAG contrast table, pillar filter, and Esc-accessible lightbox. Playwright render-moodboard.mjs verified 18/18 images loaded, 0 console errors, 0px overflow across 1280px/768px/360px; visual review caught and fixed 360px header badge clipping and elevated mobile 3D diorama above the fold."
+    },
+    {
+      "at": "2026-12-24T08:07:22.629Z",
+      "note": "Completed report.md (12 distinct verified HTTP 200 sources, pixel telemetry matrix, 3 evaluated art-direction/shader approaches, 3-atmosphere 54/54 WCAG 2.2 AA token spec, 5-ship silhouette spec, Review Shots A-E mapping, known limits), verified all automated suites (test:workflow 4/4, test:issues:unit 8/8, test:issues:e2e 8/8, check_contrast 54/54, render-moodboard 18/18 imgs 0 overflow), and published 15 curated deliverables to TUTTI_ARTIFACTS_DIR."
+    },
+    {
+      "at": "2026-12-24T08:07:22.652Z",
+      "note": "End"
+    }
+  ],
+  "target": 15,
+  "finished": "2026-12-24T08:07:22.652Z"
+}

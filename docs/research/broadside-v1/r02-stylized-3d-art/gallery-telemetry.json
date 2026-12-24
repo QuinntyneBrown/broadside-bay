@@ -1,0 +1,1356 @@
+{
+  "generatedAtUtc": "2026-12-24T07:59:13.012Z",
+  "galleryResults": [
+    {
+      "slug": "sea-of-thieves-official",
+      "name": "Sea of Thieves — Official Storefront Hero",
+      "pillar": "pirate-ocean",
+      "url": "https://www.seaofthieves.com/",
+      "viewport": "1280x800",
+      "capturedAtUtc": "2026-12-24T07:58:41.886Z",
+      "status": 200,
+      "screenshot": "screenshots/sea-of-thieves-official-1280.png",
+      "palette": {
+        "width": 1280,
+        "height": 800,
+        "meanSaturationPct": 21.2,
+        "meanLuminancePct": 28.2,
+        "shadowFloorP05": 6.4,
+        "medianLuminanceP50": 26.4,
+        "highlightCeilingP95": 56.2,
+        "vividPixelPct": 19.9,
+        "warmAccentPct": 1.5,
+        "coolOceanPct": 15.6,
+        "dominantSwatches": [
+          {
+            "hex": "#626767",
+            "sharePct": 12.3,
+            "satPct": 5.2
+          },
+          {
+            "hex": "#262a28",
+            "sharePct": 11.1,
+            "satPct": 9.6
+          },
+          {
+            "hex": "#4f514f",
+            "sharePct": 5,
+            "satPct": 2.7
+          },
+          {
+            "hex": "#014b42",
+            "sharePct": 2.8,
+            "satPct": 99
+          },
+          {
+            "hex": "#000000",
+            "sharePct": 2.3,
+            "satPct": 32.6
+          },
+          {
+            "hex": "#e2dfd8",
+            "sharePct": 1.2,
+            "satPct": 4.4
+          }
+        ],
+        "vividSwatches": [
+          {
+            "hex": "#014b42",
+            "sharePct": 2.8,
+            "satPct": 99
+          },
+          {
+            "hex": "#000000",
+            "sharePct": 2.3,
+            "satPct": 32.6
+          },
+          {
+            "hex": "#3e535d",
+            "sharePct": 2.1,
+            "satPct": 33.4
+          },
+          {
+            "hex": "#34da9e",
+            "sharePct": 0.9,
+            "satPct": 76.2
+          },
+          {
+            "hex": "#161d1e",
+            "sharePct": 0.7,
+            "satPct": 28.1
+          }
+        ]
+      },
+      "artworkPalette": null,
+      "consoleErrorCount": 63,
+      "title": "Sea of Thieves - Welcome to Sea of Thieves on Xbox, Windows, PlayStation®5 and Steam",
+      "finalUrl": "https://www.seaofthieves.com/"
+    },
+    {
+      "slug": "pixar-renderman-features",
+      "name": "Pixar RenderMan — Stylized Looks & Lighting Showcase",
+      "pillar": "miniature-lighting",
+      "url": "https://renderman.pixar.com/features",
+      "viewport": "1280x800",
+      "capturedAtUtc": "2026-12-24T07:58:42.109Z",
+      "status": 404,
+      "screenshot": null,
+      "palette": null,
+      "artworkPalette": null,
+      "consoleErrorCount": 0,
+      "error": "HTTP 404"
+    },
+    {
+      "slug": "steam-sea-of-thieves-still",
+      "name": "Sea of Thieves — Official Stylized Ocean Screenshot",
+      "pillar": "pirate-ocean",
+      "url": "https://store.steampowered.com/app/1172620/Sea_of_Thieves_2024_Edition/",
+      "viewport": "1280x800",
+      "capturedAtUtc": "2026-12-24T07:58:49.833Z",
+      "status": 200,
+      "screenshot": "screenshots/steam-sea-of-thieves-still-1280.png",
+      "palette": {
+        "width": 1280,
+        "height": 800,
+        "meanSaturationPct": 41.3,
+        "meanLuminancePct": 21.8,
+        "shadowFloorP05": 0.2,
+        "medianLuminanceP50": 16.9,
+        "highlightCeilingP95": 50.9,
+        "vividPixelPct": 57.5,
+        "warmAccentPct": 8.2,
+        "coolOceanPct": 47.1,
+        "dominantSwatches": [
+          {
+            "hex": "#1b2838",
+            "sharePct": 17.5,
+            "satPct": 52.4
+          },
+          {
+            "hex": "#000101",
+            "sharePct": 6.4,
+            "satPct": 66.8
+          },
+          {
+            "hex": "#37414f",
+            "sharePct": 2.9,
+            "satPct": 30
+          },
+          {
+            "hex": "#636572",
+            "sharePct": 2.1,
+            "satPct": 12.4
+          },
+          {
+            "hex": "#8d7379",
+            "sharePct": 1.2,
+            "satPct": 18.1
+          },
+          {
+            "hex": "#b38c89",
+            "sharePct": 0.9,
+            "satPct": 23.2
+          }
+        ],
+        "vividSwatches": [
+          {
+            "hex": "#1b2838",
+            "sharePct": 17.5,
+            "satPct": 52.4
+          },
+          {
+            "hex": "#000101",
+            "sharePct": 6.4,
+            "satPct": 66.8
+          },
+          {
+            "hex": "#37414f",
+            "sharePct": 2.9,
+            "satPct": 30
+          },
+          {
+            "hex": "#281414",
+            "sharePct": 0.5,
+            "satPct": 50.2
+          }
+        ]
+      },
+      "artworkPalette": {
+        "width": 1280,
+        "height": 800,
+        "meanSaturationPct": 31.8,
+        "meanLuminancePct": 30.2,
+        "shadowFloorP05": 5.5,
+        "medianLuminanceP50": 31.5,
+        "highlightCeilingP95": 56.9,
+        "vividPixelPct": 33,
+        "warmAccentPct": 16.6,
+        "coolOceanPct": 16.2,
+        "dominantSwatches": [
+          {
+            "hex": "#14232a",
+            "sharePct": 7.9,
+            "satPct": 53.8
+          },
+          {
+            "hex": "#625e69",
+            "sharePct": 6.5,
+            "satPct": 10.8
+          },
+          {
+            "hex": "#4e4c4f",
+            "sharePct": 4,
+            "satPct": 2.9
+          },
+          {
+            "hex": "#8c737a",
+            "sharePct": 3.9,
+            "satPct": 17.3
+          },
+          {
+            "hex": "#000004",
+            "sharePct": 3.4,
+            "satPct": 89.7
+          },
+          {
+            "hex": "#b38c8a",
+            "sharePct": 2.9,
+            "satPct": 22.7
+          }
+        ],
+        "vividSwatches": [
+          {
+            "hex": "#14232a",
+            "sharePct": 7.9,
+            "satPct": 53.8
+          },
+          {
+            "hex": "#000004",
+            "sharePct": 3.4,
+            "satPct": 89.7
+          },
+          {
+            "hex": "#2a3a52",
+            "sharePct": 1.9,
+            "satPct": 49
+          },
+          {
+            "hex": "#250613",
+            "sharePct": 0.7,
+            "satPct": 82.6
+          },
+          {
+            "hex": "#3d2728",
+            "sharePct": 0.5,
+            "satPct": 37
+          }
+        ]
+      },
+      "consoleErrorCount": 0,
+      "title": "Save 75% on Sea of Thieves: 2026 Edition on Steam",
+      "finalUrl": "https://store.steampowered.com/app/1172620/Sea_of_Thieves_2026_Edition/"
+    },
+    {
+      "slug": "steam-townscaper-still",
+      "name": "Townscaper — Coastal Diorama Turquoise Ocean Still",
+      "pillar": "boardgame-diorama",
+      "url": "https://store.steampowered.com/app/1291340/Townscaper/",
+      "viewport": "1280x800",
+      "capturedAtUtc": "2026-12-24T07:58:53.680Z",
+      "status": 200,
+      "screenshot": "screenshots/steam-townscaper-still-1280.png",
+      "palette": {
+        "width": 1280,
+        "height": 800,
+        "meanSaturationPct": 37.7,
+        "meanLuminancePct": 37.6,
+        "shadowFloorP05": 11.7,
+        "medianLuminanceP50": 32.7,
+        "highlightCeilingP95": 77,
+        "vividPixelPct": 76.7,
+        "warmAccentPct": 3.1,
+        "coolOceanPct": 72.7,
+        "dominantSwatches": [
+          {
+            "hex": "#1a2838",
+            "sharePct": 15,
+            "satPct": 52.8
+          },
+          {
+            "hex": "#b1cacc",
+            "sharePct": 4.3,
+            "satPct": 13.2
+          },
+          {
+            "hex": "#506776",
+            "sharePct": 3.9,
+            "satPct": 32.2
+          },
+          {
+            "hex": "#8cb1b6",
+            "sharePct": 2.9,
+            "satPct": 23.1
+          },
+          {
+            "hex": "#3d5160",
+            "sharePct": 2.7,
+            "satPct": 35.8
+          },
+          {
+            "hex": "#679ca2",
+            "sharePct": 2.2,
+            "satPct": 36.5
+          }
+        ],
+        "vividSwatches": [
+          {
+            "hex": "#1a2838",
+            "sharePct": 15,
+            "satPct": 52.8
+          },
+          {
+            "hex": "#506776",
+            "sharePct": 3.9,
+            "satPct": 32.2
+          },
+          {
+            "hex": "#36424e",
+            "sharePct": 2.4,
+            "satPct": 30.9
+          },
+          {
+            "hex": "#679ca2",
+            "sharePct": 2.2,
+            "satPct": 36.5
+          },
+          {
+            "hex": "#0c1219",
+            "sharePct": 0.5,
+            "satPct": 52
+          }
+        ]
+      },
+      "artworkPalette": {
+        "width": 1280,
+        "height": 800,
+        "meanSaturationPct": 29.9,
+        "meanLuminancePct": 58.6,
+        "shadowFloorP05": 25.5,
+        "medianLuminanceP50": 62.4,
+        "highlightCeilingP95": 80.9,
+        "vividPixelPct": 62.3,
+        "warmAccentPct": 1.9,
+        "coolOceanPct": 60.2,
+        "dominantSwatches": [
+          {
+            "hex": "#b1cacc",
+            "sharePct": 15,
+            "satPct": 13.3
+          },
+          {
+            "hex": "#8bb3b8",
+            "sharePct": 6.1,
+            "satPct": 24.4
+          },
+          {
+            "hex": "#669da3",
+            "sharePct": 5.3,
+            "satPct": 37.2
+          },
+          {
+            "hex": "#294e53",
+            "sharePct": 4.3,
+            "satPct": 50.2
+          },
+          {
+            "hex": "#4e7d87",
+            "sharePct": 2.3,
+            "satPct": 42.3
+          },
+          {
+            "hex": "#4c656a",
+            "sharePct": 0.4,
+            "satPct": 27.9
+          }
+        ],
+        "vividSwatches": [
+          {
+            "hex": "#669da3",
+            "sharePct": 5.3,
+            "satPct": 37.2
+          },
+          {
+            "hex": "#294e53",
+            "sharePct": 4.3,
+            "satPct": 50.2
+          },
+          {
+            "hex": "#4e7d87",
+            "sharePct": 2.3,
+            "satPct": 42.3
+          }
+        ]
+      },
+      "consoleErrorCount": 0,
+      "title": "Save 65% on Townscaper on Steam",
+      "finalUrl": "https://store.steampowered.com/app/1291340/Townscaper/"
+    },
+    {
+      "slug": "steam-dorfromantik-still",
+      "name": "Dorfromantik — Tabletop Hex-Tile Diorama Still",
+      "pillar": "boardgame-diorama",
+      "url": "https://store.steampowered.com/app/1455840/Dorfromantik/",
+      "viewport": "1280x800",
+      "capturedAtUtc": "2026-12-24T07:58:57.803Z",
+      "status": 200,
+      "screenshot": "screenshots/steam-dorfromantik-still-1280.png",
+      "palette": {
+        "width": 1280,
+        "height": 800,
+        "meanSaturationPct": 28.5,
+        "meanLuminancePct": 27.4,
+        "shadowFloorP05": 4,
+        "medianLuminanceP50": 16.1,
+        "highlightCeilingP95": 85.5,
+        "vividPixelPct": 42,
+        "warmAccentPct": 10.7,
+        "coolOceanPct": 26.5,
+        "dominantSwatches": [
+          {
+            "hex": "#0a0b0d",
+            "sharePct": 33.9,
+            "satPct": 17.8
+          },
+          {
+            "hex": "#1a2738",
+            "sharePct": 9,
+            "satPct": 53.1
+          },
+          {
+            "hex": "#3d3e40",
+            "sharePct": 3.1,
+            "satPct": 4.4
+          },
+          {
+            "hex": "#cadfe7",
+            "sharePct": 2.4,
+            "satPct": 12.6
+          },
+          {
+            "hex": "#7cb7ce",
+            "sharePct": 2.1,
+            "satPct": 39.6
+          },
+          {
+            "hex": "#636870",
+            "sharePct": 2,
+            "satPct": 11
+          }
+        ],
+        "vividSwatches": [
+          {
+            "hex": "#1a2738",
+            "sharePct": 9,
+            "satPct": 53.1
+          },
+          {
+            "hex": "#7cb7ce",
+            "sharePct": 2.1,
+            "satPct": 39.6
+          },
+          {
+            "hex": "#37424f",
+            "sharePct": 1.9,
+            "satPct": 30.1
+          },
+          {
+            "hex": "#b7d57c",
+            "sharePct": 1.1,
+            "satPct": 41.8
+          },
+          {
+            "hex": "#fd8d38",
+            "sharePct": 0.9,
+            "satPct": 78
+          }
+        ]
+      },
+      "artworkPalette": {
+        "width": 1280,
+        "height": 800,
+        "meanSaturationPct": 18.9,
+        "meanLuminancePct": 15.7,
+        "shadowFloorP05": 4,
+        "medianLuminanceP50": 4,
+        "highlightCeilingP95": 77.1,
+        "vividPixelPct": 13,
+        "warmAccentPct": 4.1,
+        "coolOceanPct": 1.4,
+        "dominantSwatches": [
+          {
+            "hex": "#0a0a0c",
+            "sharePct": 73,
+            "satPct": 16.6
+          },
+          {
+            "hex": "#3e3e40",
+            "sharePct": 6.2,
+            "satPct": 4.4
+          },
+          {
+            "hex": "#b6d57c",
+            "sharePct": 2.9,
+            "satPct": 41.8
+          },
+          {
+            "hex": "#616469",
+            "sharePct": 1.6,
+            "satPct": 8.1
+          },
+          {
+            "hex": "#25282d",
+            "sharePct": 0.9,
+            "satPct": 19
+          },
+          {
+            "hex": "#f3f6ee",
+            "sharePct": 0.4,
+            "satPct": 3.3
+          }
+        ],
+        "vividSwatches": [
+          {
+            "hex": "#b6d57c",
+            "sharePct": 2.9,
+            "satPct": 41.8
+          },
+          {
+            "hex": "#2e3523",
+            "sharePct": 0.5,
+            "satPct": 33.7
+          }
+        ]
+      },
+      "consoleErrorCount": 0,
+      "title": "Save 35% on Dorfromantik on Steam",
+      "finalUrl": "https://store.steampowered.com/app/1455840/Dorfromantik/"
+    },
+    {
+      "slug": "steam-cat-quest-iii-still",
+      "name": "Cat Quest III — Vibrant Toy-Fleet Archipelago Still",
+      "pillar": "boardgame-diorama",
+      "url": "https://store.steampowered.com/app/2305840/Cat_Quest_III/",
+      "viewport": "1280x800",
+      "capturedAtUtc": "2026-12-24T07:59:04.583Z",
+      "status": 200,
+      "screenshot": "screenshots/steam-cat-quest-iii-still-1280.png",
+      "palette": {
+        "width": 1280,
+        "height": 800,
+        "meanSaturationPct": 28.1,
+        "meanLuminancePct": 18.9,
+        "shadowFloorP05": 0,
+        "medianLuminanceP50": 15.1,
+        "highlightCeilingP95": 58.7,
+        "vividPixelPct": 46.6,
+        "warmAccentPct": 5.3,
+        "coolOceanPct": 36.1,
+        "dominantSwatches": [
+          {
+            "hex": "#000000",
+            "sharePct": 30.7,
+            "satPct": 32.1
+          },
+          {
+            "hex": "#1b2838",
+            "sharePct": 14.5,
+            "satPct": 52.5
+          },
+          {
+            "hex": "#606367",
+            "sharePct": 3.2,
+            "satPct": 6.8
+          },
+          {
+            "hex": "#39424d",
+            "sharePct": 2.8,
+            "satPct": 25.8
+          },
+          {
+            "hex": "#4d7529",
+            "sharePct": 1.3,
+            "satPct": 64.9
+          },
+          {
+            "hex": "#014f7c",
+            "sharePct": 0.7,
+            "satPct": 99.3
+          }
+        ],
+        "vividSwatches": [
+          {
+            "hex": "#000000",
+            "sharePct": 30.7,
+            "satPct": 32.1
+          },
+          {
+            "hex": "#1b2838",
+            "sharePct": 14.5,
+            "satPct": 52.5
+          },
+          {
+            "hex": "#4d7529",
+            "sharePct": 1.3,
+            "satPct": 64.9
+          },
+          {
+            "hex": "#014f7c",
+            "sharePct": 0.7,
+            "satPct": 99.3
+          },
+          {
+            "hex": "#3e5161",
+            "sharePct": 0.6,
+            "satPct": 36.4
+          }
+        ]
+      },
+      "artworkPalette": {
+        "width": 1280,
+        "height": 800,
+        "meanSaturationPct": 8.4,
+        "meanLuminancePct": 6.1,
+        "shadowFloorP05": 0,
+        "medianLuminanceP50": 0,
+        "highlightCeilingP95": 42.7,
+        "vividPixelPct": 8.9,
+        "warmAccentPct": 0,
+        "coolOceanPct": 8.9,
+        "dominantSwatches": [
+          {
+            "hex": "#000000",
+            "sharePct": 83,
+            "satPct": 13.7
+          },
+          {
+            "hex": "#01507d",
+            "sharePct": 2.8,
+            "satPct": 99.4
+          },
+          {
+            "hex": "#333434",
+            "sharePct": 1.8,
+            "satPct": 1.2
+          },
+          {
+            "hex": "#161717",
+            "sharePct": 1.5,
+            "satPct": 5.1
+          },
+          {
+            "hex": "#63666a",
+            "sharePct": 1.3,
+            "satPct": 6.7
+          },
+          {
+            "hex": "#3f9bfc",
+            "sharePct": 0.9,
+            "satPct": 75.1
+          }
+        ],
+        "vividSwatches": [
+          {
+            "hex": "#01507d",
+            "sharePct": 2.8,
+            "satPct": 99.4
+          },
+          {
+            "hex": "#3f9bfc",
+            "sharePct": 0.9,
+            "satPct": 75.1
+          },
+          {
+            "hex": "#019cba",
+            "sharePct": 0.7,
+            "satPct": 99.6
+          },
+          {
+            "hex": "#002349",
+            "sharePct": 0.6,
+            "satPct": 99.5
+          }
+        ]
+      },
+      "consoleErrorCount": 0,
+      "title": "Save 60% on Cat Quest III on Steam",
+      "finalUrl": "https://store.steampowered.com/app/2305840/Cat_Quest_III/"
+    },
+    {
+      "slug": "catlikecoding-waves-diagram",
+      "name": "Catlike Coding — Gerstner Wave Crest & Trochoid Geometry",
+      "pillar": "cel-water-breakdown",
+      "url": "https://catlikecoding.com/unity/tutorials/flow/waves/",
+      "viewport": "1280x800",
+      "capturedAtUtc": "2026-12-24T07:59:08.592Z",
+      "status": 200,
+      "screenshot": "screenshots/catlikecoding-waves-diagram-1280.png",
+      "palette": {
+        "width": 1280,
+        "height": 800,
+        "meanSaturationPct": 1,
+        "meanLuminancePct": 91.6,
+        "shadowFloorP05": 70.1,
+        "medianLuminanceP50": 93.3,
+        "highlightCeilingP95": 98,
+        "vividPixelPct": 1.7,
+        "warmAccentPct": 0.1,
+        "coolOceanPct": 1.6,
+        "dominantSwatches": [
+          {
+            "hex": "#eeeeee",
+            "sharePct": 43.1,
+            "satPct": 0
+          },
+          {
+            "hex": "#c5c5c5",
+            "sharePct": 6.1,
+            "satPct": 0
+          },
+          {
+            "hex": "#507d9f",
+            "sharePct": 1,
+            "satPct": 49.7
+          },
+          {
+            "hex": "#a1a1a1",
+            "sharePct": 0.9,
+            "satPct": 0
+          },
+          {
+            "hex": "#69625c",
+            "sharePct": 0.8,
+            "satPct": 11.8
+          },
+          {
+            "hex": "#8d8c8b",
+            "sharePct": 0.6,
+            "satPct": 1.8
+          }
+        ],
+        "vividSwatches": [
+          {
+            "hex": "#507d9f",
+            "sharePct": 1,
+            "satPct": 49.7
+          }
+        ]
+      },
+      "artworkPalette": null,
+      "consoleErrorCount": 0,
+      "title": "Waves",
+      "finalUrl": "https://catlikecoding.com/unity/tutorials/flow/waves/"
+    },
+    {
+      "slug": "threejs-webgpu-sky-day",
+      "name": "Three.js WebGPU — Tuned 32° Sunlit Harbor Sky Atmosphere",
+      "pillar": "webgpu-shader",
+      "url": "https://threejs.org/examples/webgpu_sky.html",
+      "viewport": "1280x800",
+      "capturedAtUtc": "2026-12-24T07:59:12.210Z",
+      "status": 200,
+      "screenshot": "screenshots/threejs-webgpu-sky-day-1280.png",
+      "palette": {
+        "width": 1280,
+        "height": 800,
+        "meanSaturationPct": 64.6,
+        "meanLuminancePct": 9,
+        "shadowFloorP05": 0.1,
+        "medianLuminanceP50": 3.4,
+        "highlightCeilingP95": 39.3,
+        "vividPixelPct": 18.1,
+        "warmAccentPct": 15.2,
+        "coolOceanPct": 2.7,
+        "dominantSwatches": [
+          {
+            "hex": "#010001",
+            "sharePct": 47.7,
+            "satPct": 84.6
+          },
+          {
+            "hex": "#242327",
+            "sharePct": 8.1,
+            "satPct": 11.3
+          },
+          {
+            "hex": "#634e3c",
+            "sharePct": 0.9,
+            "satPct": 39.2
+          },
+          {
+            "hex": "#39383c",
+            "sharePct": 0.7,
+            "satPct": 5.9
+          },
+          {
+            "hex": "#772a25",
+            "sharePct": 0.5,
+            "satPct": 68.6
+          },
+          {
+            "hex": "#a07850",
+            "sharePct": 0.5,
+            "satPct": 49.8
+          }
+        ],
+        "vividSwatches": [
+          {
+            "hex": "#010001",
+            "sharePct": 47.7,
+            "satPct": 84.6
+          },
+          {
+            "hex": "#221718",
+            "sharePct": 2,
+            "satPct": 31.6
+          },
+          {
+            "hex": "#172e3f",
+            "sharePct": 1.7,
+            "satPct": 63.2
+          },
+          {
+            "hex": "#634e3c",
+            "sharePct": 0.9,
+            "satPct": 39.2
+          },
+          {
+            "hex": "#3f342d",
+            "sharePct": 0.7,
+            "satPct": 29.8
+          }
+        ]
+      },
+      "artworkPalette": null,
+      "consoleErrorCount": 0,
+      "title": "three.js webgpu - sky",
+      "finalUrl": "https://threejs.org/examples/webgpu_sky.html"
+    }
+  ],
+  "localArtworkAnalyses": [
+    {
+      "slug": "roystan-toon-water-crop",
+      "file": "screenshots/roystan-toon-water-1280.png",
+      "palette": {
+        "width": 1280,
+        "height": 800,
+        "meanSaturationPct": 44.8,
+        "meanLuminancePct": 71.6,
+        "shadowFloorP05": 49.4,
+        "medianLuminanceP50": 73.1,
+        "highlightCeilingP95": 94.5,
+        "vividPixelPct": 88.6,
+        "warmAccentPct": 56,
+        "coolOceanPct": 32.5,
+        "dominantSwatches": [
+          {
+            "hex": "#eeb97b",
+            "sharePct": 19,
+            "satPct": 48.4
+          },
+          {
+            "hex": "#72b9d7",
+            "sharePct": 10.7,
+            "satPct": 46.8
+          },
+          {
+            "hex": "#fefefe",
+            "sharePct": 3.5,
+            "satPct": 0.2
+          },
+          {
+            "hex": "#4780e1",
+            "sharePct": 2.2,
+            "satPct": 68.4
+          },
+          {
+            "hex": "#c98f40",
+            "sharePct": 1.5,
+            "satPct": 68.2
+          },
+          {
+            "hex": "#c2b29e",
+            "sharePct": 0.9,
+            "satPct": 18.5
+          }
+        ],
+        "vividSwatches": [
+          {
+            "hex": "#eeb97b",
+            "sharePct": 19,
+            "satPct": 48.4
+          },
+          {
+            "hex": "#72b9d7",
+            "sharePct": 10.7,
+            "satPct": 46.8
+          },
+          {
+            "hex": "#4780e1",
+            "sharePct": 2.2,
+            "satPct": 68.4
+          },
+          {
+            "hex": "#c98f40",
+            "sharePct": 1.5,
+            "satPct": 68.2
+          },
+          {
+            "hex": "#9dcce0",
+            "sharePct": 0.6,
+            "satPct": 29.9
+          }
+        ]
+      }
+    },
+    {
+      "slug": "nintendo-links-awakening-crop",
+      "file": "screenshots/nintendo-links-awakening-1280.png",
+      "palette": {
+        "width": 1280,
+        "height": 800,
+        "meanSaturationPct": 42.9,
+        "meanLuminancePct": 67.9,
+        "shadowFloorP05": 36.7,
+        "medianLuminanceP50": 68.6,
+        "highlightCeilingP95": 97.3,
+        "vividPixelPct": 74.4,
+        "warmAccentPct": 11.4,
+        "coolOceanPct": 43.7,
+        "dominantSwatches": [
+          {
+            "hex": "#4ba2f4",
+            "sharePct": 2.7,
+            "satPct": 69.2
+          },
+          {
+            "hex": "#f1fcfd",
+            "sharePct": 2.6,
+            "satPct": 4.9
+          },
+          {
+            "hex": "#357bee",
+            "sharePct": 1.9,
+            "satPct": 77.8
+          },
+          {
+            "hex": "#63c7fc",
+            "sharePct": 1.6,
+            "satPct": 60.8
+          },
+          {
+            "hex": "#b4ddf0",
+            "sharePct": 1,
+            "satPct": 25.2
+          },
+          {
+            "hex": "#8dd8f1",
+            "sharePct": 0.9,
+            "satPct": 41.4
+          }
+        ],
+        "vividSwatches": [
+          {
+            "hex": "#4ba2f4",
+            "sharePct": 2.7,
+            "satPct": 69.2
+          },
+          {
+            "hex": "#357bee",
+            "sharePct": 1.9,
+            "satPct": 77.8
+          },
+          {
+            "hex": "#63c7fc",
+            "sharePct": 1.6,
+            "satPct": 60.8
+          },
+          {
+            "hex": "#8dd8f1",
+            "sharePct": 0.9,
+            "satPct": 41.4
+          },
+          {
+            "hex": "#b4f1fd",
+            "sharePct": 0.8,
+            "satPct": 28.9
+          }
+        ]
+      }
+    },
+    {
+      "slug": "nintendo-captain-toad-crop",
+      "file": "screenshots/nintendo-captain-toad-1280.png",
+      "palette": {
+        "width": 1280,
+        "height": 800,
+        "meanSaturationPct": 40.5,
+        "meanLuminancePct": 67.5,
+        "shadowFloorP05": 34,
+        "medianLuminanceP50": 66.9,
+        "highlightCeilingP95": 92.8,
+        "vividPixelPct": 71,
+        "warmAccentPct": 42.8,
+        "coolOceanPct": 26.7,
+        "dominantSwatches": [
+          {
+            "hex": "#fdf23f",
+            "sharePct": 8.1,
+            "satPct": 75
+          },
+          {
+            "hex": "#dbeef6",
+            "sharePct": 5.7,
+            "satPct": 10.9
+          },
+          {
+            "hex": "#61afeb",
+            "sharePct": 3.2,
+            "satPct": 58.8
+          },
+          {
+            "hex": "#127ec5",
+            "sharePct": 2.3,
+            "satPct": 91
+          },
+          {
+            "hex": "#b4daf3",
+            "sharePct": 1.2,
+            "satPct": 26.2
+          },
+          {
+            "hex": "#b18d77",
+            "sharePct": 1.1,
+            "satPct": 33.1
+          }
+        ],
+        "vividSwatches": [
+          {
+            "hex": "#fdf23f",
+            "sharePct": 8.1,
+            "satPct": 75
+          },
+          {
+            "hex": "#61afeb",
+            "sharePct": 3.2,
+            "satPct": 58.8
+          },
+          {
+            "hex": "#127ec5",
+            "sharePct": 2.3,
+            "satPct": 91
+          },
+          {
+            "hex": "#b18d77",
+            "sharePct": 1.1,
+            "satPct": 33.1
+          },
+          {
+            "hex": "#8cc6f1",
+            "sharePct": 1,
+            "satPct": 42.2
+          }
+        ]
+      }
+    },
+    {
+      "slug": "blender-diorama-day",
+      "file": "screenshots/blender-diorama-day.png",
+      "palette": {
+        "width": 1024,
+        "height": 576,
+        "meanSaturationPct": 47.5,
+        "meanLuminancePct": 60.7,
+        "shadowFloorP05": 45.8,
+        "medianLuminanceP50": 61.5,
+        "highlightCeilingP95": 72.2,
+        "vividPixelPct": 94.8,
+        "warmAccentPct": 2.8,
+        "coolOceanPct": 91.2,
+        "dominantSwatches": [
+          {
+            "hex": "#63b1c5",
+            "sharePct": 15.1,
+            "satPct": 49.6
+          },
+          {
+            "hex": "#8bb2c4",
+            "sharePct": 9.2,
+            "satPct": 29.1
+          },
+          {
+            "hex": "#3ea1bf",
+            "sharePct": 3.8,
+            "satPct": 67.5
+          },
+          {
+            "hex": "#cdc5b4",
+            "sharePct": 0.7,
+            "satPct": 12
+          },
+          {
+            "hex": "#d7d8d5",
+            "sharePct": 0.4,
+            "satPct": 1.5
+          },
+          {
+            "hex": "#1887b2",
+            "sharePct": 0.3,
+            "satPct": 86.7
+          }
+        ],
+        "vividSwatches": [
+          {
+            "hex": "#63b1c5",
+            "sharePct": 15.1,
+            "satPct": 49.6
+          },
+          {
+            "hex": "#8bb2c4",
+            "sharePct": 9.2,
+            "satPct": 29.1
+          },
+          {
+            "hex": "#3ea1bf",
+            "sharePct": 3.8,
+            "satPct": 67.5
+          }
+        ]
+      }
+    },
+    {
+      "slug": "blender-diorama-golden-hour",
+      "file": "screenshots/blender-diorama-golden-hour.png",
+      "palette": {
+        "width": 1024,
+        "height": 576,
+        "meanSaturationPct": 64.7,
+        "meanLuminancePct": 43.4,
+        "shadowFloorP05": 27.8,
+        "medianLuminanceP50": 41.7,
+        "highlightCeilingP95": 62.9,
+        "vividPixelPct": 90.8,
+        "warmAccentPct": 6.6,
+        "coolOceanPct": 79,
+        "dominantSwatches": [
+          {
+            "hex": "#016674",
+            "sharePct": 7.7,
+            "satPct": 99
+          },
+          {
+            "hex": "#3b899f",
+            "sharePct": 4.6,
+            "satPct": 62.9
+          },
+          {
+            "hex": "#8ca1a4",
+            "sharePct": 3.8,
+            "satPct": 15.1
+          },
+          {
+            "hex": "#6093a4",
+            "sharePct": 2.5,
+            "satPct": 41.3
+          },
+          {
+            "hex": "#3b7775",
+            "sharePct": 2.4,
+            "satPct": 50
+          },
+          {
+            "hex": "#638a78",
+            "sharePct": 1.3,
+            "satPct": 27.9
+          }
+        ],
+        "vividSwatches": [
+          {
+            "hex": "#016674",
+            "sharePct": 7.7,
+            "satPct": 99
+          },
+          {
+            "hex": "#3b899f",
+            "sharePct": 4.6,
+            "satPct": 62.9
+          },
+          {
+            "hex": "#3b7775",
+            "sharePct": 2.4,
+            "satPct": 50
+          },
+          {
+            "hex": "#6799a5",
+            "sharePct": 2.2,
+            "satPct": 37.8
+          },
+          {
+            "hex": "#14868c",
+            "sharePct": 0.9,
+            "satPct": 85.6
+          }
+        ]
+      }
+    },
+    {
+      "slug": "blender-diorama-storm",
+      "file": "screenshots/blender-diorama-storm.png",
+      "palette": {
+        "width": 1024,
+        "height": 576,
+        "meanSaturationPct": 87.2,
+        "meanLuminancePct": 26.4,
+        "shadowFloorP05": 14.8,
+        "medianLuminanceP50": 23.7,
+        "highlightCeilingP95": 50.4,
+        "vividPixelPct": 94.7,
+        "warmAccentPct": 3.1,
+        "coolOceanPct": 90.6,
+        "dominantSwatches": [
+          {
+            "hex": "#023953",
+            "sharePct": 17.8,
+            "satPct": 98
+          },
+          {
+            "hex": "#015571",
+            "sharePct": 4.8,
+            "satPct": 99.5
+          },
+          {
+            "hex": "#28758c",
+            "sharePct": 1,
+            "satPct": 71.2
+          },
+          {
+            "hex": "#4f8b9d",
+            "sharePct": 0.7,
+            "satPct": 49.6
+          },
+          {
+            "hex": "#011825",
+            "sharePct": 0.5,
+            "satPct": 97.5
+          },
+          {
+            "hex": "#aeb09a",
+            "sharePct": 0.4,
+            "satPct": 12
+          }
+        ],
+        "vividSwatches": [
+          {
+            "hex": "#023953",
+            "sharePct": 17.8,
+            "satPct": 98
+          },
+          {
+            "hex": "#015571",
+            "sharePct": 4.8,
+            "satPct": 99.5
+          },
+          {
+            "hex": "#28758c",
+            "sharePct": 1,
+            "satPct": 71.2
+          },
+          {
+            "hex": "#4f8b9d",
+            "sharePct": 0.7,
+            "satPct": 49.6
+          },
+          {
+            "hex": "#011825",
+            "sharePct": 0.5,
+            "satPct": 97.5
+          }
+        ]
+      }
+    },
+    {
+      "slug": "blender-fleet-silhouette-lineup",
+      "file": "screenshots/blender-fleet-silhouette-lineup.png",
+      "palette": {
+        "width": 1120,
+        "height": 520,
+        "meanSaturationPct": 49.1,
+        "meanLuminancePct": 61.7,
+        "shadowFloorP05": 42.6,
+        "medianLuminanceP50": 63.3,
+        "highlightCeilingP95": 72.2,
+        "vividPixelPct": 95.2,
+        "warmAccentPct": 4.9,
+        "coolOceanPct": 89.5,
+        "dominantSwatches": [
+          {
+            "hex": "#65b4c6",
+            "sharePct": 32,
+            "satPct": 49.1
+          },
+          {
+            "hex": "#88c2ca",
+            "sharePct": 2.9,
+            "satPct": 32.4
+          },
+          {
+            "hex": "#3b90bb",
+            "sharePct": 1.7,
+            "satPct": 68.6
+          },
+          {
+            "hex": "#d7d8d5",
+            "sharePct": 0.8,
+            "satPct": 1.3
+          },
+          {
+            "hex": "#d9b079",
+            "sharePct": 0.5,
+            "satPct": 44.2
+          },
+          {
+            "hex": "#db7764",
+            "sharePct": 0.5,
+            "satPct": 54.6
+          }
+        ],
+        "vividSwatches": [
+          {
+            "hex": "#65b4c6",
+            "sharePct": 32,
+            "satPct": 49.1
+          },
+          {
+            "hex": "#3b90bb",
+            "sharePct": 1.7,
+            "satPct": 68.6
+          },
+          {
+            "hex": "#d9b079",
+            "sharePct": 0.5,
+            "satPct": 44.2
+          },
+          {
+            "hex": "#db7764",
+            "sharePct": 0.5,
+            "satPct": 54.6
+          },
+          {
+            "hex": "#27648e",
+            "sharePct": 0.4,
+            "satPct": 72.9
+          }
+        ]
+      }
+    }
+  ]
+}

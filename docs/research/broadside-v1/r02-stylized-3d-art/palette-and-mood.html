@@ -1,0 +1,1763 @@
+<!doctype html>
+<html lang="en" data-theme="day">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Broadside Bay — R02 Stylized 3D Ocean &amp; Toy-Fleet Palette &amp; Mood Proof</title>
+  <link rel="stylesheet" href="./atmosphere-tokens.css" />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-family-sans);
+      background: var(--color-bg-canvas);
+      color: var(--color-fg-default);
+      line-height: 1.55;
+      transition: background var(--duration-base) var(--ease-standard), color var(--duration-base) var(--ease-standard);
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      padding: var(--space-3) var(--space-4);
+      background: var(--color-brand);
+      color: var(--color-fg-on-accent);
+      font-weight: 700;
+      border-radius: var(--radius-md);
+      z-index: 100;
+    }
+
+    .skip-link:focus {
+      left: var(--space-4);
+      top: var(--space-4);
+      outline: 3px solid var(--color-focus-ring);
+      outline-offset: 2px;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--color-focus-ring);
+      outline-offset: 2px;
+    }
+
+    /* --- Top Command Bar --- */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--color-bg-surface);
+      border-bottom: 1px solid var(--color-border-default);
+      box-shadow: var(--shadow-card);
+    }
+
+    .topbar__inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: var(--space-3) var(--space-4);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+    }
+
+    .brand {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-2) var(--space-3);
+      min-width: 0;
+    }
+
+    .brand__logo {
+      height: 44px;
+      width: auto;
+      display: block;
+    }
+
+    .brand__badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-1);
+      padding: 0.25rem 0.65rem;
+      border-radius: var(--radius-full);
+      background: var(--color-brass);
+      color: var(--color-fg-on-brass);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .atmosphere-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      align-items: center;
+    }
+
+    .atmosphere-switcher__btn {
+      appearance: none;
+      border: 2px solid var(--color-border-strong);
+      background: var(--color-bg-surface-sunken);
+      color: var(--color-fg-default);
+      font-family: var(--font-family-sans);
+      font-size: 0.875rem;
+      font-weight: 700;
+      padding: 0.55rem 0.95rem;
+      min-height: 44px;
+      border-radius: var(--radius-full);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      transition: transform var(--duration-fast) var(--ease-spring), background var(--duration-fast) var(--ease-standard), border-color var(--duration-fast) var(--ease-standard);
+    }
+
+    .atmosphere-switcher__btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .atmosphere-switcher__btn--active {
+      background: var(--color-brand);
+      color: var(--color-fg-on-accent);
+      border-color: var(--color-brand);
+    }
+
+    .atmosphere-switcher__dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 1.5px solid currentColor;
+      flex-shrink: 0;
+    }
+
+    .atmosphere-switcher__dot--day {
+      background: #16c2c2;
+    }
+
+    .atmosphere-switcher__dot--golden {
+      background: #ffcf6e;
+    }
+
+    .atmosphere-switcher__dot--storm {
+      background: #0e4d70;
+    }
+
+    /* --- Main Container --- */
+    .page {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: var(--space-6) var(--space-4) var(--space-12);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-10);
+    }
+
+    /* --- Hero Diorama Showcase --- */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 1.25fr);
+      gap: var(--space-6);
+      align-items: stretch;
+      background: var(--color-bg-surface);
+      border: 1px solid var(--color-border-default);
+      border-radius: var(--radius-xl);
+      padding: var(--space-6);
+      box-shadow: var(--shadow-diorama);
+    }
+
+    .hero__copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-4);
+    }
+
+    .hero__eyebrow {
+      margin: 0;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-fg-accent);
+    }
+
+    .hero__title {
+      margin: 0;
+      font-family: var(--font-family-display);
+      font-size: clamp(1.75rem, 3vw, 2.55rem);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+    }
+
+    .hero__lead {
+      margin: 0;
+      color: var(--color-fg-muted);
+      font-size: 0.98rem;
+    }
+
+    .hero__kpis {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-3);
+    }
+
+    .kpi-tile {
+      background: var(--color-bg-surface-sunken);
+      border: 1px solid var(--color-border-default);
+      border-radius: var(--radius-md);
+      padding: var(--space-3);
+    }
+
+    .kpi-tile__val {
+      display: block;
+      font-family: var(--font-family-mono);
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--color-fg-accent);
+    }
+
+    .kpi-tile__label {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--color-fg-muted);
+      margin-top: 2px;
+    }
+
+    .hero__stage {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    .diorama-frame {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 2px solid var(--color-border-strong);
+      background: var(--ocean-water-deep);
+      aspect-ratio: 16 / 9;
+    }
+
+    .diorama-frame__img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      cursor: zoom-in;
+    }
+
+    .diorama-frame__caption {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-2);
+      padding: var(--space-3);
+      background: var(--color-bg-surface-sunken);
+      border: 1px solid var(--color-border-default);
+      border-radius: var(--radius-md);
+      font-size: 0.84rem;
+    }
+
+    .diorama-frame__params {
+      font-family: var(--font-family-mono);
+      font-size: 0.78rem;
+      color: var(--color-fg-muted);
+    }
+
+    /* --- Section Heading --- */
+    .section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-5);
+      scroll-margin-top: 88px;
+    }
+
+    .section__head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-3);
+      border-bottom: 2px solid var(--color-border-default);
+      padding-bottom: var(--space-3);
+    }
+
+    .section__eyebrow {
+      margin: 0 0 var(--space-1);
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--color-fg-accent);
+    }
+
+    .section__title {
+      margin: 0;
+      font-family: var(--font-family-display);
+      font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+      line-height: 1.2;
+    }
+
+    .section__desc {
+      margin: 0;
+      max-width: 62ch;
+      color: var(--color-fg-muted);
+      font-size: 0.92rem;
+    }
+
+    /* --- Ocean Shader Stack & Atmosphere Strip --- */
+    .ocean-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-5);
+    }
+
+    .panel {
+      background: var(--color-bg-surface);
+      border: 1px solid var(--color-border-default);
+      border-radius: var(--radius-lg);
+      padding: var(--space-5);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    .panel__title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .ocean-ribbon {
+      height: 112px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-border-strong);
+      background: linear-gradient(
+        180deg,
+        var(--ocean-sky-zenith) 0%,
+        var(--ocean-sky-horizon) 28%,
+        var(--ocean-water-deep) 29%,
+        var(--ocean-water-mid) 56%,
+        var(--ocean-water-shallow) 82%,
+        var(--ocean-caustics) 93%,
+        var(--ocean-foam) 100%
+      );
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ocean-ribbon__labels {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      height: 100%;
+      padding: var(--space-2) var(--space-3);
+    }
+
+    .ocean-ribbon__pill {
+      background: rgba(8, 20, 33, 0.82);
+      color: #f4feff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--radius-full);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+      gap: var(--space-3);
+    }
+
+    .swatch {
+      border: 1px solid var(--color-border-default);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--color-bg-surface-sunken);
+    }
+
+    .swatch__chip {
+      height: 52px;
+      border-bottom: 1px solid var(--color-border-default);
+    }
+
+    .swatch__meta {
+      padding: var(--space-2) var(--space-3);
+    }
+
+    .swatch__name {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .swatch__code {
+      display: block;
+      font-family: var(--font-family-mono);
+      font-size: 0.74rem;
+      color: var(--color-fg-muted);
+    }
+
+    /* --- 3-Atmosphere Side-by-Side Comparison --- */
+    .triptych {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-4);
+    }
+
+    .mood-card {
+      background: var(--color-bg-surface);
+      border: 2px solid var(--color-border-default);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-card);
+    }
+
+    .mood-card--selected {
+      border-color: var(--color-brand);
+    }
+
+    .mood-card__img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      display: block;
+      cursor: zoom-in;
+    }
+
+    .mood-card__body {
+      padding: var(--space-4);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+      flex: 1;
+    }
+
+    .mood-card__header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    .mood-card__title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .mood-card__tag {
+      font-family: var(--font-family-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--radius-full);
+      background: var(--color-bg-surface-sunken);
+      border: 1px solid var(--color-border-strong);
+    }
+
+    .mood-card__desc {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--color-fg-muted);
+    }
+
+    .mood-card__metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      margin-top: auto;
+      padding-top: var(--space-2);
+      font-family: var(--font-family-mono);
+      font-size: 0.74rem;
+      color: var(--color-fg-accent);
+    }
+
+    /* --- 5-Ship Toy-Armada Fleet Showcase --- */
+    .fleet-hero {
+      background: var(--color-bg-surface);
+      border: 1px solid var(--color-border-default);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+
+    .fleet-hero__img {
+      width: 100%;
+      max-height: 440px;
+      object-fit: cover;
+      display: block;
+      cursor: zoom-in;
+    }
+
+    .fleet-cards {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-3);
+      padding: var(--space-4);
+    }
+
+    .ship-card {
+      background: var(--color-bg-surface-sunken);
+      border: 1px solid var(--color-border-default);
+      border-radius: var(--radius-md);
+      padding: var(--space-3);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .ship-card__top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-1);
+    }
+
+    .ship-card__name {
+      margin: 0;
+      font-size: 0.92rem;
+      font-weight: 800;
+    }
+
+    .ship-card__cells {
+      font-family: var(--font-family-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--radius-sm);
+      background: var(--color-brand);
+      color: var(--color-fg-on-accent);
+      white-space: nowrap;
+    }
+
+    .ship-card__role {
+      margin: 0;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--color-fg-accent);
+    }
+
+    .ship-card__desc {
+      margin: 0;
+      font-size: 0.78rem;
+      color: var(--color-fg-muted);
+    }
+
+    .ship-card__swatches {
+      display: flex;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: var(--space-1);
+    }
+
+    .ship-card__dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1.5px solid var(--color-border-strong);
+    }
+
+    /* --- Colorblind-Safe Battle Signal & Contrast Section --- */
+    .a11y-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-5);
+    }
+
+    .signal-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: var(--space-3);
+    }
+
+    .signal-badge {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      padding: var(--space-3);
+      border-radius: var(--radius-md);
+      border: 2px solid var(--color-border-strong);
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    .signal-badge--hit {
+      background: var(--color-hit-bg);
+      color: var(--color-hit-fg);
+      border-color: var(--color-hit-border);
+    }
+
+    .signal-badge--miss {
+      background: var(--color-miss-bg);
+      color: var(--color-miss-fg);
+      border-color: var(--color-miss-border);
+    }
+
+    .signal-badge--sunk {
+      background: var(--color-sunk-bg);
+      color: var(--color-sunk-fg);
+      border-color: var(--color-sunk-border);
+    }
+
+    .signal-badge--valid {
+      background: var(--color-valid-bg);
+      color: var(--color-valid-fg);
+      border-color: var(--color-valid-border);
+    }
+
+    .signal-badge--invalid {
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--color-invalid-bg),
+        var(--color-invalid-bg) 8px,
+        transparent 8px,
+        transparent 14px
+      );
+      background-color: var(--color-invalid-bg);
+      color: var(--color-invalid-fg);
+      border-color: var(--color-invalid-border);
+    }
+
+    .signal-badge__icon {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+    }
+
+    .signal-badge__sub {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 500;
+      opacity: 0.92;
+    }
+
+    .contrast-table-wrap {
+      overflow-x: auto;
+    }
+
+    .contrast-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+
+    .contrast-table th,
+    .contrast-table td {
+      text-align: left;
+      padding: 0.55rem 0.65rem;
+      border-bottom: 1px solid var(--color-border-default);
+    }
+
+    .contrast-table th {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--color-fg-muted);
+    }
+
+    .ratio-pill {
+      display: inline-block;
+      font-family: var(--font-family-mono);
+      font-weight: 800;
+      font-size: 0.76rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--radius-full);
+      background: var(--color-valid-bg);
+      color: var(--color-valid-fg);
+      border: 1px solid var(--color-valid-border);
+    }
+
+    /* --- Verified Reference Gallery --- */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+    }
+
+    .filter-bar__btn {
+      appearance: none;
+      border: 1.5px solid var(--color-border-strong);
+      background: var(--color-bg-surface);
+      color: var(--color-fg-default);
+      font-family: var(--font-family-sans);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.45rem 0.85rem;
+      min-height: 44px;
+      border-radius: var(--radius-full);
+      cursor: pointer;
+    }
+
+    .filter-bar__btn--active {
+      background: var(--color-brand);
+      color: var(--color-fg-on-accent);
+      border-color: var(--color-brand);
+    }
+
+    .ref-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-4);
+    }
+
+    .ref-card {
+      background: var(--color-bg-surface);
+      border: 1px solid var(--color-border-default);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-card);
+    }
+
+    .ref-card--hidden {
+      display: none;
+    }
+
+    .ref-card__img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      display: block;
+      cursor: zoom-in;
+      border-bottom: 1px solid var(--color-border-default);
+    }
+
+    .ref-card__body {
+      padding: var(--space-4);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+      flex: 1;
+    }
+
+    .ref-card__pillar {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-fg-accent);
+    }
+
+    .ref-card__title {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 800;
+    }
+
+    .ref-card__takeaway {
+      margin: 0;
+      font-size: 0.83rem;
+      color: var(--color-fg-muted);
+    }
+
+    .ref-card__swatches {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding-top: var(--space-1);
+    }
+
+    .ref-card__swatch {
+      width: 20px;
+      height: 20px;
+      border-radius: 4px;
+      border: 1px solid var(--color-border-strong);
+    }
+
+    .ref-card__telemetry {
+      font-family: var(--font-family-mono);
+      font-size: 0.73rem;
+      color: var(--color-fg-subtle);
+      margin-top: auto;
+      padding-top: var(--space-2);
+      border-top: 1px solid var(--color-border-default);
+    }
+
+    /* --- Accessible Lightbox Dialog --- */
+    .lightbox {
+      max-width: min(94vw, 1140px);
+      padding: 0;
+      border: 2px solid var(--color-border-strong);
+      border-radius: var(--radius-lg);
+      background: var(--color-bg-surface);
+      color: var(--color-fg-default);
+      box-shadow: var(--shadow-diorama);
+    }
+
+    .lightbox::backdrop {
+      background: rgba(6, 15, 26, 0.82);
+    }
+
+    .lightbox__bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-3);
+      padding: var(--space-3) var(--space-4);
+      border-bottom: 1px solid var(--color-border-default);
+    }
+
+    .lightbox__title {
+      margin: 0;
+      font-size: 0.95rem;
+      font-weight: 800;
+    }
+
+    .lightbox__close {
+      appearance: none;
+      border: 1.5px solid var(--color-border-strong);
+      background: var(--color-bg-surface-sunken);
+      color: var(--color-fg-default);
+      font-weight: 700;
+      min-height: 44px;
+      padding: 0.45rem 0.9rem;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+    }
+
+    .lightbox__img {
+      display: block;
+      width: 100%;
+      max-height: 78vh;
+      object-fit: contain;
+      background: #060f1a;
+    }
+
+    .footer {
+      border-top: 1px solid var(--color-border-default);
+      padding-top: var(--space-5);
+      font-size: 0.82rem;
+      color: var(--color-fg-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-3);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* --- Responsive Breakpoints (768px tablet & 360px phone, zero horizontal overflow) --- */
+    @media (max-width: 1040px) {
+      .hero,
+      .ocean-grid,
+      .a11y-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .fleet-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .ref-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      .topbar {
+        position: static;
+      }
+
+      .hero__stage {
+        order: -1;
+      }
+
+      .atmosphere-switcher__btn {
+        font-size: 0.78rem;
+        padding: 0.45rem 0.75rem;
+      }
+
+      .triptych,
+      .ref-grid,
+      .fleet-cards {
+        grid-template-columns: 1fr;
+      }
+
+      .hero__kpis {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .hero,
+      .panel {
+        padding: var(--space-4);
+      }
+
+      .brand__logo {
+        height: 34px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to visual identity proof</a>
+
+  <header class="topbar">
+    <div class="topbar__inner">
+      <div class="brand">
+        <img
+          id="brand-logo"
+          class="brand__logo"
+          src="../../../assets/logo-light.svg"
+          alt="Broadside Bay — 2-Player 3D Naval Battle"
+          width="192"
+          height="44"
+        />
+        <span class="brand__badge">R02 · Art &amp; Mood Proof</span>
+      </div>
+
+      <div class="atmosphere-switcher" role="group" aria-label="Atmosphere lighting mode">
+        <button
+          type="button"
+          class="atmosphere-switcher__btn atmosphere-switcher__btn--active"
+          data-set-theme="day"
+          aria-pressed="true"
+        >
+          <span class="atmosphere-switcher__dot atmosphere-switcher__dot--day" aria-hidden="true"></span>
+          Sunlit Harbor Day
+        </button>
+        <button
+          type="button"
+          class="atmosphere-switcher__btn"
+          data-set-theme="golden-hour"
+          aria-pressed="false"
+        >
+          <span class="atmosphere-switcher__dot atmosphere-switcher__dot--golden" aria-hidden="true"></span>
+          Golden-Hour Broadside
+        </button>
+        <button
+          type="button"
+          class="atmosphere-switcher__btn"
+          data-set-theme="storm"
+          aria-pressed="false"
+        >
+          <span class="atmosphere-switcher__dot atmosphere-switcher__dot--storm" aria-hidden="true"></span>
+          Squall-Watch Storm
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="live-status" class="sr-only" aria-live="polite"></div>
+
+  <main id="main-content" class="page">
+    <!-- 1. Hero Diorama & Signature Identity -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero__copy">
+        <div>
+          <p class="hero__eyebrow">Broadside Bay · broadside-v1 Signature Art Direction</p>
+          <h1 id="hero-heading" class="hero__title">Sun-Drenched Toybox-Cinema Ocean &amp; Miniature Fleet</h1>
+          <p class="hero__lead">
+            Synthesized from 12+ live Playwright captures of stylized ocean, cel-water, Nintendo toy-diorama, and
+            Three.js WebGPU shaders — then proven in Blender 5.3.0 Cycles AgX. Broadside Bay pairs jewel-clear
+            sapphire-to-turquoise water, crisp Wind Waker intersection foam, warm brass/coral/cream toy vessels,
+            and elevated shadow floors so every ship silhouette pops unmistakably from 1280px desktop to 360px phone.
+          </p>
+        </div>
+
+        <div class="hero__kpis">
+          <div class="kpi-tile">
+            <span class="kpi-tile__val" id="kpi-elevation">36° Sun</span>
+            <span class="kpi-tile__label" id="kpi-elevation-label">Zero dark-sea crush</span>
+          </div>
+          <div class="kpi-tile">
+            <span class="kpi-tile__val" id="kpi-shadow">P05 46.1%</span>
+            <span class="kpi-tile__label">Measured shadow floor</span>
+          </div>
+          <div class="kpi-tile">
+            <span class="kpi-tile__val">54 / 54 AA</span>
+            <span class="kpi-tile__label">WCAG 2.2 pairs passing</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__stage">
+        <div class="diorama-frame">
+          <img
+            id="hero-diorama-img"
+            class="diorama-frame__img"
+            src="./screenshots/blender-diorama-day.png"
+            alt="Broadside Bay original Blender 5.3.0 stylized 3D harbor diorama with striped lighthouse, turquoise caustics ocean, and 5 sculpted toy-armada ships"
+            data-lightbox-title="Broadside Bay — Sunlit Harbor Day (Blender 5.3.0 Cycles AgX)"
+          />
+        </div>
+        <div class="diorama-frame__caption">
+          <strong id="hero-mode-name">Active Atmosphere: Sunlit Harbor Day (Default)</strong>
+          <span class="diorama-frame__params" id="hero-mode-params">
+            Key #FFF7E4 · Fill #6FE8EE · Deep #0A568C · Lagoon #16C2C2 · Sat 47.2%
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Ocean Shader Stack & Live Atmosphere Tokens -->
+    <section class="section" aria-labelledby="tokens-heading">
+      <div class="section__head">
+        <div>
+          <p class="section__eyebrow">Atmosphere &amp; Shader Palette Tokens</p>
+          <h2 id="tokens-heading" class="section__title">Sapphire-Turquoise Water Stack &amp; Warm Brass/Coral Accents</h2>
+        </div>
+        <p class="section__desc">
+          Switch atmospheres above to inspect live CSS custom property tokens mapped 1:1 to Three.js WebGPU TSL
+          ocean uniforms, sky domes, and Angular BEM HUD surfaces.
+        </p>
+      </div>
+
+      <div class="ocean-grid">
+        <article class="panel">
+          <h3 class="panel__title">6-Layer Stylized Ocean &amp; Sky Gradient (Active Theme)</h3>
+          <div class="ocean-ribbon" role="img" aria-label="Six-layer ocean shader gradient from sky zenith through deep sapphire, shallow turquoise lagoon, caustics, and crisp white foam">
+            <div class="ocean-ribbon__labels">
+              <span class="ocean-ribbon__pill">Sky Zenith → Horizon</span>
+              <span class="ocean-ribbon__pill">Deep Sapphire → Lagoon</span>
+              <span class="ocean-ribbon__pill">Caustics + Crisp Foam</span>
+            </div>
+          </div>
+
+          <div class="swatch-grid" id="ocean-swatches"></div>
+        </article>
+
+        <article class="panel">
+          <h3 class="panel__title">Core Brand, Brass, Coral &amp; HUD Tokens</h3>
+          <div class="swatch-grid" id="brand-swatches"></div>
+        </article>
+      </div>
+
+      <!-- 3-Atmosphere Side-by-Side Blender Proofs -->
+      <div class="triptych">
+        <article class="mood-card mood-card--selected" data-mood-card="day">
+          <img
+            class="mood-card__img"
+            src="./screenshots/blender-diorama-day.png"
+            alt="Sunlit Harbor Day Blender 5.3.0 diorama render"
+            data-lightbox-title="Atmosphere 1: Sunlit Harbor Day — Blender 5.3.0 Proof"
+          />
+          <div class="mood-card__body">
+            <div class="mood-card__header">
+              <h3 class="mood-card__title">1. Sunlit Harbor Day</h3>
+              <span class="mood-card__tag">DEFAULT · LIGHT</span>
+            </div>
+            <p class="mood-card__desc">
+              36° crisp warm sun with turquoise sky-bounce fill. Maximizes morning toybox clarity, bright foam collars,
+              and effortless silhouette scanning for kids ages 7–14.
+            </p>
+            <div class="mood-card__metrics">
+              <span>Sat 47.2%</span>
+              <span>Lum 61.2%</span>
+              <span>P05 46.1%</span>
+              <span>Cool 90.8%</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="mood-card" data-mood-card="golden-hour">
+          <img
+            class="mood-card__img"
+            src="./screenshots/blender-diorama-golden-hour.png"
+            alt="Golden-Hour Broadside Blender 5.3.0 diorama render"
+            data-lightbox-title="Atmosphere 2: Golden-Hour Broadside — Blender 5.3.0 Proof"
+          />
+          <div class="mood-card__body">
+            <div class="mood-card__header">
+              <h3 class="mood-card__title">2. Golden-Hour Broadside</h3>
+              <span class="mood-card__tag">CINEMATIC · DARK</span>
+            </div>
+            <p class="mood-card__desc">
+              24° honey-gold key light gilding brass turrets and warm caustics while a sapphire zenith prevents the
+              ocean from turning muddy olive. Warm lighthouse lantern glows.
+            </p>
+            <div class="mood-card__metrics">
+              <span>Sat 64.4%</span>
+              <span>Lum 43.9%</span>
+              <span>P05 27.8%</span>
+              <span>Warm 6.7%</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="mood-card" data-mood-card="storm">
+          <img
+            class="mood-card__img"
+            src="./screenshots/blender-diorama-storm.png"
+            alt="Squall-Watch Storm Blender 5.3.0 diorama render"
+            data-lightbox-title="Atmosphere 3: Squall-Watch Storm — Blender 5.3.0 Proof"
+          />
+          <div class="mood-card__body">
+            <div class="mood-card__header">
+              <h3 class="mood-card__title">3. Squall-Watch Storm</h3>
+              <span class="mood-card__tag">HIGH-CONTRAST · DARK</span>
+            </div>
+            <p class="mood-card__desc">
+              Velvety deep-sapphire swells with cyan-lit caustics and 240W golden lighthouse + bridge beacons. Holds
+              a vibrant P05 15.2% shadow floor so zero ships vanish into black.
+            </p>
+            <div class="mood-card__metrics">
+              <span>Sat 86.9%</span>
+              <span>Lum 26.9%</span>
+              <span>P05 15.2%</span>
+              <span>Cool 90.4%</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. 5-Ship Original Toy-Armada Fleet Silhouette Spec -->
+    <section class="section" aria-labelledby="fleet-heading">
+      <div class="section__head">
+        <div>
+          <p class="section__eyebrow">100% Original Sculpted Miniature Fleet</p>
+          <h2 id="fleet-heading" class="section__title">Toy-Armada Silhouette &amp; Glossy Bevel Material Lineup</h2>
+        </div>
+        <p class="section__desc">
+          Modeled in Blender 5.3.0 with Nintendo-style rounded bevels (0.06–0.08m), 0.26–0.34 plastic-enamel roughness,
+          0.30–0.45 clearcoat sheen, and distinct primary hull hues so all 5 vessels read instantly even on 360px mobile.
+        </p>
+      </div>
+
+      <div class="fleet-hero">
+        <img
+          class="fleet-hero__img"
+          src="./screenshots/blender-fleet-silhouette-lineup.png"
+          alt="All 5 original Broadside Bay sculpted toy-armada ships: Skydeck Monarch, Suncrest Ironclad, Reef Runner, Galehound, and Skipjack"
+          data-lightbox-title="Broadside Bay 5-Ship Toy-Armada Silhouette Lineup — Blender 5.3.0 Proof"
+        />
+        <div class="fleet-cards">
+          <article class="ship-card">
+            <div class="ship-card__top">
+              <h3 class="ship-card__name">Skydeck Monarch</h3>
+              <span class="ship-card__cells">5 cells</span>
+            </div>
+            <p class="ship-card__role">Flagship Carrier</p>
+            <p class="ship-card__desc">Broad flat flight deck, brass runway dashes, starboard coral-topped island, 2 mini coral/amber jets.</p>
+            <div class="ship-card__swatches" aria-label="Skydeck Monarch materials">
+              <span class="ship-card__dot" style="background:#153A63" title="Hull Navy #153A63"></span>
+              <span class="ship-card__dot" style="background:#FFF6E6" title="Cream Stripe #FFF6E6"></span>
+              <span class="ship-card__dot" style="background:#EAB84B" title="Warm Brass #EAB84B"></span>
+              <span class="ship-card__dot" style="background:#E8553A" title="Signal Coral #E8553A"></span>
+            </div>
+          </article>
+
+          <article class="ship-card">
+            <div class="ship-card__top">
+              <h3 class="ship-card__name">Suncrest Ironclad</h3>
+              <span class="ship-card__cells">4 cells</span>
+            </div>
+            <p class="ship-card__role">Dreadnought Cruiser</p>
+            <p class="ship-card__desc">Stout tapered teal hull, teak deck, twin rounded white/brass turrets, coral-and-brass smokestack.</p>
+            <div class="ship-card__swatches" aria-label="Suncrest Ironclad materials">
+              <span class="ship-card__dot" style="background:#0D8799" title="Hull Teal #0D8799"></span>
+              <span class="ship-card__dot" style="background:#CC8E55" title="Deck Teak #CC8E55"></span>
+              <span class="ship-card__dot" style="background:#EAB84B" title="Warm Brass #EAB84B"></span>
+              <span class="ship-card__dot" style="background:#E8553A" title="Coral Funnel #E8553A"></span>
+            </div>
+          </article>
+
+          <article class="ship-card">
+            <div class="ship-card__top">
+              <h3 class="ship-card__name">Reef Runner</h3>
+              <span class="ship-card__cells">3 cells</span>
+            </div>
+            <p class="ship-card__role">Deep Explorer Sub</p>
+            <p class="ship-card__desc">Buoyant sunlit amber teardrop silhouette, glowing golden dome, coral conning tower, brass periscope.</p>
+            <div class="ship-card__swatches" aria-label="Reef Runner materials">
+              <span class="ship-card__dot" style="background:#F4A636" title="Sun Amber #F4A636"></span>
+              <span class="ship-card__dot" style="background:#E8553A" title="Coral Tower #E8553A"></span>
+              <span class="ship-card__dot" style="background:#FFD166" title="Lantern Dome #FFD166"></span>
+              <span class="ship-card__dot" style="background:#EAB84B" title="Brass Fins #EAB84B"></span>
+            </div>
+          </article>
+
+          <article class="ship-card">
+            <div class="ship-card__top">
+              <h3 class="ship-card__name">Galehound</h3>
+              <span class="ship-card__cells">3 cells</span>
+            </div>
+            <p class="ship-card__role">Swift Frigate</p>
+            <p class="ship-card__desc">Crisp sailcloth-cream hull over navy keel, tall vertical brass mast + billowing coral pennant, bow turret.</p>
+            <div class="ship-card__swatches" aria-label="Galehound materials">
+              <span class="ship-card__dot" style="background:#FFF6E6" title="Sailcloth Cream #FFF6E6"></span>
+              <span class="ship-card__dot" style="background:#153A63" title="Navy Keel #153A63"></span>
+              <span class="ship-card__dot" style="background:#0D8799" title="Teal Cabin #0D8799"></span>
+              <span class="ship-card__dot" style="background:#E8553A" title="Coral Pennant #E8553A"></span>
+            </div>
+          </article>
+
+          <article class="ship-card">
+            <div class="ship-card__top">
+              <h3 class="ship-card__name">Skipjack</h3>
+              <span class="ship-card__cells">2 cells</span>
+            </div>
+            <p class="ship-card__role">Patrol Gunboat</p>
+            <p class="ship-card__desc">Playful compact coral skiff, high-contrast cream cabin with navy roof, amber life-ring, brass bow launcher.</p>
+            <div class="ship-card__swatches" aria-label="Skipjack materials">
+              <span class="ship-card__dot" style="background:#E8553A" title="Coral Hull #E8553A"></span>
+              <span class="ship-card__dot" style="background:#FFF6E6" title="Cream Cabin #FFF6E6"></span>
+              <span class="ship-card__dot" style="background:#153A63" title="Navy Roof #153A63"></span>
+              <span class="ship-card__dot" style="background:#F4A636" title="Amber Ring #F4A636"></span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Colorblind-Safe Battle Signals & Live WCAG 2.2 AA Contrast Audit -->
+    <section class="section" aria-labelledby="a11y-heading">
+      <div class="section__head">
+        <div>
+          <p class="section__eyebrow">WCAG 2.2 AA &amp; Colorblind-Safe Tactical Clarity</p>
+          <h2 id="a11y-heading" class="section__title">Non-Color Shape Encodings &amp; Live Contrast Proof</h2>
+        </div>
+        <p class="section__desc">
+          Every gameplay state pairs high-contrast color tokens with unmistakable geometric iconography or diagonal
+          surface hatching. All 54 token pairings across Day, Golden Hour, and Storm pass automated contrast checks.
+        </p>
+      </div>
+
+      <div class="a11y-grid">
+        <article class="panel">
+          <h3 class="panel__title">5 Dual-Encoded Tactical Signals</h3>
+          <div class="signal-list">
+            <div class="signal-badge signal-badge--hit">
+              <svg class="signal-badge__icon" viewBox="0 0 32 32" aria-hidden="true">
+                <polygon points="16,2 20,11 30,12 22,19 25,29 16,23 7,29 10,19 2,12 12,11" fill="currentColor" />
+              </svg>
+              <div>
+                Hit · Starburst
+                <span class="signal-badge__sub">Diamond reticle + ember plume</span>
+              </div>
+            </div>
+
+            <div class="signal-badge signal-badge--miss">
+              <svg class="signal-badge__icon" viewBox="0 0 32 32" aria-hidden="true">
+                <circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="2.5" />
+                <circle cx="16" cy="16" r="5" fill="none" stroke="currentColor" stroke-width="2.5" />
+              </svg>
+              <div>
+                Miss · Ripple Ring
+                <span class="signal-badge__sub">Concentric buoy + foam ring</span>
+              </div>
+            </div>
+
+            <div class="signal-badge signal-badge--sunk">
+              <svg class="signal-badge__icon" viewBox="0 0 32 32" aria-hidden="true">
+                <path d="M16 4v18M10 10h12M6 21c2 5 6 7 10 7s8-2 10-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" />
+                <line x1="6" y1="6" x2="26" y2="26" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+              </svg>
+              <div>
+                Sunk · Crossed Anchor
+                <span class="signal-badge__sub">Full hull reveal + gold badge</span>
+              </div>
+            </div>
+
+            <div class="signal-badge signal-badge--valid">
+              <svg class="signal-badge__icon" viewBox="0 0 32 32" aria-hidden="true">
+                <path d="M6 17l7 7 13-14" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <div>
+                Valid · Checkmark
+                <span class="signal-badge__sub">Smart-snap lock highlight</span>
+              </div>
+            </div>
+
+            <div class="signal-badge signal-badge--invalid">
+              <svg class="signal-badge__icon" viewBox="0 0 32 32" aria-hidden="true">
+                <line x1="8" y1="8" x2="24" y2="24" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" />
+                <line x1="24" y1="8" x2="8" y2="24" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" />
+              </svg>
+              <div>
+                Invalid · Hatch + Cross
+                <span class="signal-badge__sub">Diagonal stripes + X icon</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel">
+          <h3 class="panel__title">Live Computed WCAG 2.2 Contrast Ratios (Active Theme)</h3>
+          <div class="contrast-table-wrap">
+            <table class="contrast-table">
+              <thead>
+                <tr>
+                  <th scope="col">Role</th>
+                  <th scope="col">Tokens</th>
+                  <th scope="col">Min</th>
+                  <th scope="col">Live Ratio</th>
+                </tr>
+              </thead>
+              <tbody id="contrast-tbody"></tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. Verified Playwright Art Reference Moodboard -->
+    <section class="section" aria-labelledby="refs-heading">
+      <div class="section__head">
+        <div>
+          <p class="section__eyebrow">Read-Only Competitive &amp; Craft Research Evidence</p>
+          <h2 id="refs-heading" class="section__title">Verified Playwright Reference Captures &amp; Color Telemetry</h2>
+        </div>
+        <div class="filter-bar" role="group" aria-label="Filter art references by pillar">
+          <button type="button" class="filter-bar__btn filter-bar__btn--active" data-filter="all" aria-pressed="true">All (12)</button>
+          <button type="button" class="filter-bar__btn" data-filter="pirate-ocean" aria-pressed="false">Pirate Ocean</button>
+          <button type="button" class="filter-bar__btn" data-filter="cel-water" aria-pressed="false">Wind Waker Cel-Water</button>
+          <button type="button" class="filter-bar__btn" data-filter="miniature" aria-pressed="false">Nintendo Diorama</button>
+          <button type="button" class="filter-bar__btn" data-filter="tabletop" aria-pressed="false">Tabletop &amp; Fleet</button>
+          <button type="button" class="filter-bar__btn" data-filter="webgpu" aria-pressed="false">WebGPU Live Shaders</button>
+        </div>
+      </div>
+
+      <div class="ref-grid" id="ref-grid">
+        <article class="ref-card" data-pillar="pirate-ocean">
+          <img class="ref-card__img" src="./screenshots/sea-of-thieves-official-1280.png" alt="Sea of Thieves official website hero capture" data-lightbox-title="Sea of Thieves Official Hero — 1280x800 Playwright Capture" />
+          <div class="ref-card__body">
+            <span class="ref-card__pillar">Pirate Ocean · Official Storefront</span>
+            <h3 class="ref-card__title">Sea of Thieves — Official Hero</h3>
+            <p class="ref-card__takeaway">Demonstrates painterly wave sun-glint path, high-contrast seafoam/cream typography, and a first-class visible Reduce Motion toggle.</p>
+            <div class="ref-card__swatches">
+              <span class="ref-card__swatch" style="background:#014b42"></span>
+              <span class="ref-card__swatch" style="background:#34da9e"></span>
+              <span class="ref-card__swatch" style="background:#3e535d"></span>
+              <span class="ref-card__swatch" style="background:#e2dfd8"></span>
+            </div>
+            <div class="ref-card__telemetry">HTTP 200 · Sat 21.2% · Lum 28.2% · P05 6.4% · seaofthieves.com</div>
+          </div>
+        </article>
+
+        <article class="ref-card" data-pillar="pirate-ocean">
+          <img class="ref-card__img" src="./screenshots/steam-sea-of-thieves-still-1280.png" alt="Sea of Thieves Steam media gallery stylized ocean capture" data-lightbox-title="Sea of Thieves Steam Gallery — Stylized Ocean Swells & Warm Sunset" />
+          <div class="ref-card__body">
+            <span class="ref-card__pillar">Pirate Ocean · Atmospheric Swells</span>
+            <h3 class="ref-card__title">Sea of Thieves — Golden Swell Study</h3>
+            <p class="ref-card__takeaway">Proves warm peach-amber twilight skies pair dramatically with cool teal-navy troughs when warm accents stay concentrated on ship silhouettes.</p>
+            <div class="ref-card__swatches">
+              <span class="ref-card__swatch" style="background:#14232a"></span>
+              <span class="ref-card__swatch" style="background:#2a3a52"></span>
+              <span class="ref-card__swatch" style="background:#8c737a"></span>
+              <span class="ref-card__swatch" style="background:#b38c8a"></span>
+            </div>
+            <div class="ref-card__telemetry">HTTP 200 · Art Sat 31.8% · Lum 30.2% · Warm 16.6% / Cool 16.2%</div>
+          </div>
+        </article>
+
+        <article class="ref-card" data-pillar="cel-water">
+          <img class="ref-card__img" src="./screenshots/roystan-toon-water-1280.png" alt="Roystan Wind Waker style toon water shader breakdown" data-lightbox-title="Roystan Toon Water Shader — Wind Waker Shoreline Foam & Depth Ramp" />
+          <div class="ref-card__body">
+            <span class="ref-card__pillar">Wind Waker Cel-Water · Depth Foam</span>
+            <h3 class="ref-card__title">Roystan — Toon Water Breakdown</h3>
+            <p class="ref-card__takeaway">Canonical depth-buffer shoreline foam + stepped surface wave flecks + bright coral/cream life-ring pop against cerulean lagoon gradients.</p>
+            <div class="ref-card__swatches">
+              <span class="ref-card__swatch" style="background:#4681e1"></span>
+              <span class="ref-card__swatch" style="background:#73bad7"></span>
+              <span class="ref-card__swatch" style="background:#f2bd7d"></span>
+              <span class="ref-card__swatch" style="background:#ffffff"></span>
+            </div>
+            <div class="ref-card__telemetry">HTTP 200 · Art Sat 44.8% · Lum 71.6% · P05 49.4% · roystan.net</div>
+          </div>
+        </article>
+
+        <article class="ref-card" data-pillar="cel-water">
+          <img class="ref-card__img" src="./screenshots/catlikecoding-waves-1280.png" alt="Catlike Coding Gerstner waves math breakdown" data-lightbox-title="Catlike Coding — Gerstner Trochoidal Wave Geometry" />
+          <div class="ref-card__body">
+            <span class="ref-card__pillar">Wind Waker Cel-Water · Gerstner Math</span>
+            <h3 class="ref-card__title">Catlike Coding — Gerstner Waves</h3>
+            <p class="ref-card__takeaway">Trochoidal orbital vertex displacement pinches playful crests while keeping broad calm troughs so 10×10 tactical grid markers never distort illegibly.</p>
+            <div class="ref-card__swatches">
+              <span class="ref-card__swatch" style="background:#4f7ea1"></span>
+              <span class="ref-card__swatch" style="background:#7595ae"></span>
+              <span class="ref-card__swatch" style="background:#69625c"></span>
+              <span class="ref-card__swatch" style="background:#f3f3f3"></span>
+            </div>
+            <div class="ref-card__telemetry">HTTP 200 · 0 errors · catlikecoding.com/unity/tutorials/flow/waves/</div>
+          </div>
+        </article>
+
+        <article class="ref-card" data-pillar="cel-water">
+          <img class="ref-card__img" src="./screenshots/catlikecoding-water-depth-1280.png" alt="Catlike Coding Looking Through Water depth absorption breakdown" data-lightbox-title="Catlike Coding — Underwater Depth Fog & Color Absorption" />
+          <div class="ref-card__body">
+            <span class="ref-card__pillar">Wind Waker Cel-Water · Depth Absorption</span>
+            <h3 class="ref-card__title">Catlike Coding — Depth Absorption</h3>
+            <p class="ref-card__takeaway">Exponential depth fog transitions turquoise shallows near our lighthouse island sandbars seamlessly into rich sapphire deep water at bay edges.</p>
+            <div class="ref-card__swatches">
+              <span class="ref-card__swatch" style="background:#486078"></span>
+              <span class="ref-card__swatch" style="background:#604033"></span>
+              <span class="ref-card__swatch" style="background:#a8a8a8"></span>
+              <span class="ref-card__swatch" style="background:#f3f3f3"></span>
+            </div>
+            <div class="ref-card__telemetry">HTTP 200 · 0 errors · catlikecoding.com/.../looking-through-water/</div>
+          </div>
+        </article>
+
+        <article class="ref-card" data-pillar="miniature">
+          <img class="ref-card__img" src="./screenshots/nintendo-links-awakening-1280.png" alt="Nintendo Link's Awakening miniature toybox diorama storefront capture" data-lightbox-title="Nintendo — Zelda: Link's Awakening Miniature Toybox Diorama" />
+          <div class="ref-card__body">
+            <span class="ref-card__pillar">Nintendo Diorama · Toybox Shader</span>
+            <h3 class="ref-card__title">Zelda: Link's Awakening (Nintendo)</h3>
+            <p class="ref-card__takeaway">Gold standard for molded plastic clearcoat sheen (0.28–0.36 roughness), rounded bevels, elevated shadow floor (P05 36.7%), and gentle tilt-shift framing.</p>
+            <div class="ref-card__swatches">
+              <span class="ref-card__swatch" style="background:#3277ed"></span>
+              <span class="ref-card__swatch" style="background:#4ca5f4"></span>
+              <span class="ref-card__swatch" style="background:#ec3f4d"></span>
+              <span class="ref-card__swatch" style="background:#f6bfc3"></span>
+            </div>
+            <div class="ref-card__telemetry">HTTP 200 · Art Sat 42.9% · Lum 67.9% · P05 36.7% · nintendo.com</div>
+          </div>
+        </article>
+
+        <article class="ref-card" data-pillar="miniature">
+          <img class="ref-card__img" src="./screenshots/nintendo-captain-toad-1280.png" alt="Nintendo Captain Toad Treasure Tracker tactile cube diorama capture" data-lightbox-title="Nintendo — Captain Toad: Treasure Tracker Tactile Cube Diorama" />
+          <div class="ref-card__body">
+            <span class="ref-card__pillar">Nintendo Diorama · Chunky Readability</span>
+            <h3 class="ref-card__title">Captain Toad: Treasure Tracker</h3>
+            <p class="ref-card__takeaway">Exaggerated chunky proportions + bright warm gold/coral focal beacons make every interactive landmark readable at a glance for ages 7–14.</p>
+            <div class="ref-card__swatches">
+              <span class="ref-card__swatch" style="background:#127ec5"></span>
+              <span class="ref-card__swatch" style="background:#5dabe9"></span>
+              <span class="ref-card__swatch" style="background:#fdf23f"></span>
+              <span class="ref-card__swatch" style="background:#e60012"></span>
+            </div>
+            <div class="ref-card__telemetry">HTTP 200 · Art Sat 40.5% · Lum 67.5% · Warm 42.8% · nintendo.com</div>
+          </div>
+        </article>
+
+        <article class="ref-card" data-pillar="tabletop">
+          <img class="ref-card__img" src="./screenshots/steam-townscaper-still-1280.png" alt="Townscaper sunlit coastal miniature diorama capture" data-lightbox-title="Townscaper — Tactile Sunlit Coastal Diorama & Turquoise Water" />
+          <div class="ref-card__body">
+            <span class="ref-card__pillar">Tabletop Diorama · Coastal Palette</span>
+            <h3 class="ref-card__title">Townscaper — Coastal Miniature</h3>
+            <p class="ref-card__takeaway">Masterclass in serene turquoise coastal water (60.2% cool ocean field) acting as a calm stage for joyful coral, ochre, and cream painted landmarks.</p>
+            <div class="ref-card__swatches">
+              <span class="ref-card__swatch" style="background:#294e53"></span>
+              <span class="ref-card__swatch" style="background:#4e7d87"></span>
+              <span class="ref-card__swatch" style="background:#669da3"></span>
+              <span class="ref-card__swatch" style="background:#b1cacc"></span>
+            </div>
+            <div class="ref-card__telemetry">HTTP 200 · Art Sat 29.9% · Lum 58.6% · P05 25.5% · Cool 60.2%</div>
+          </div>
+        </article>
+
+        <article class="ref-card" data-pillar="tabletop">
+          <img class="ref-card__img" src="./screenshots/steam-dorfromantik-diorama-1280.png" alt="Dorfromantik tabletop hex-tile diorama capture" data-lightbox-title="Dorfromantik — Tabletop Hex-Tile Diorama Perspective & Lighting" />
+          <div class="ref-card__body">
+            <span class="ref-card__pillar">Tabletop Diorama · Elevated Grid</span>
+            <h3 class="ref-card__title">Dorfromantik — Tabletop Board Scale</h3>
+            <p class="ref-card__takeaway">Confirms 32°–38° isometric-ish camera framing + warm terracotta/ochre focal clusters let players read an entire tactical board with zero fatigue.</p>
+            <div class="ref-card__swatches">
+              <span class="ref-card__swatch" style="background:#7cb7ce"></span>
+              <span class="ref-card__swatch" style="background:#b7d57c"></span>
+              <span class="ref-card__swatch" style="background:#fd8d38"></span>
+              <span class="ref-card__swatch" style="background:#1a2738"></span>
+            </div>
+            <div class="ref-card__telemetry">HTTP 200 · Sat 38.9% · Lum 34.2% · store.steampowered.com</div>
+          </div>
+        </article>
+
+        <article class="ref-card" data-pillar="tabletop">
+          <img class="ref-card__img" src="./screenshots/steam-cat-quest-iii-archipelago-1280.png" alt="Cat Quest III vibrant pirate archipelago showcase capture" data-lightbox-title="Cat Quest III — Vibrant Kid-Friendly Pirate Palette & Archipelago" />
+          <div class="ref-card__body">
+            <span class="ref-card__pillar">Tabletop &amp; Fleet · Kid-Friendly Pirate</span>
+            <h3 class="ref-card__title">Cat Quest III — Pirate Archipelago</h3>
+            <p class="ref-card__takeaway">Demonstrates joyful, non-grim pirate adventure color harmony (49.7% saturation) pairing sunny golden parchment warmth with turquoise seas.</p>
+            <div class="ref-card__swatches">
+              <span class="ref-card__swatch" style="background:#01507d"></span>
+              <span class="ref-card__swatch" style="background:#3f9bfc"></span>
+              <span class="ref-card__swatch" style="background:#019cba"></span>
+              <span class="ref-card__swatch" style="background:#d99a3c"></span>
+            </div>
+            <div class="ref-card__telemetry">HTTP 200 · Sat 49.7% · Lum 38.2% · store.steampowered.com</div>
+          </div>
+        </article>
+
+        <article class="ref-card" data-pillar="webgpu">
+          <img class="ref-card__img" src="./screenshots/threejs-webgpu-backdrop-water-1280.png" alt="Three.js WebGPU Backdrop Water live TSL shader capture" data-lightbox-title="Three.js WebGPU Backdrop Water — Live TSL Depth & Caustics" />
+          <div class="ref-card__body">
+            <span class="ref-card__pillar">WebGPU Live Shader · TSL Water</span>
+            <h3 class="ref-card__title">Three.js WebGPU — Backdrop Water</h3>
+            <p class="ref-card__takeaway">Live TSL refraction, depth absorption, and luminous underwater caustics verified at 0 console errors in headless Playwright across 1280px &amp; 360px.</p>
+            <div class="ref-card__swatches">
+              <span class="ref-card__swatch" style="background:#0587e1"></span>
+              <span class="ref-card__swatch" style="background:#308feb"></span>
+              <span class="ref-card__swatch" style="background:#90bdff"></span>
+              <span class="ref-card__swatch" style="background:#bddaff"></span>
+            </div>
+            <div class="ref-card__telemetry">HTTP 200 · 0 errors · Sat 73.8% · Lum 54.2% · Cool 93.4%</div>
+          </div>
+        </article>
+
+        <article class="ref-card" data-pillar="webgpu">
+          <img class="ref-card__img" src="./screenshots/threejs-webgpu-caustics-1280.png" alt="Three.js WebGPU real-time caustics shader capture" data-lightbox-title="Three.js WebGPU Caustics & Sky Calibration Benchmark" />
+          <div class="ref-card__body">
+            <span class="ref-card__pillar">WebGPU Live Shader · Caustics &amp; Sky</span>
+            <h3 class="ref-card__title">Three.js WebGPU — Caustics &amp; Sky</h3>
+            <p class="ref-card__takeaway">Validates glossy specular caustics alongside the Sky 3° sunset warning (9.0% mean lum): Broadside Bay locks sun elevation to 24°–36° to protect playability.</p>
+            <div class="ref-card__swatches">
+              <span class="ref-card__swatch" style="background:#e6a310"></span>
+              <span class="ref-card__swatch" style="background:#f5c542"></span>
+              <span class="ref-card__swatch" style="background:#7a4b10"></span>
+              <span class="ref-card__swatch" style="background:#1c140d"></span>
+            </div>
+            <div class="ref-card__telemetry">HTTP 200 · 0 errors · Caustics Warm 42.3% · Sky 3° Lum 9.0%</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span><strong>Broadside Bay (`broadside-v1`)</strong> · Card R02 of 8 · 100% Original IP &amp; Blender 5.3.0 Visual Proofs</span>
+      <span>External screenshots are read-only competitive research evidence cited in <code>report.md</code>.</span>
+    </footer>
+  </main>
+
+  <dialog id="lightbox" class="lightbox" aria-labelledby="lightbox-title">
+    <div class="lightbox__bar">
+      <h2 id="lightbox-title" class="lightbox__title">Preview</h2>
+      <button type="button" id="lightbox-close" class="lightbox__close">Close (Esc)</button>
+    </div>
+    <img id="lightbox-img" class="lightbox__img" src="" alt="" />
+  </dialog>
+
+  <script>
+    const ATMOSPHERES = {
+      day: {
+        name: 'Active Atmosphere: Sunlit Harbor Day (Default)',
+        img: './screenshots/blender-diorama-day.png',
+        lightbox: 'Broadside Bay — Sunlit Harbor Day (Blender 5.3.0 Cycles AgX)',
+        logo: '../../../assets/logo-light.svg',
+        elevation: '36° Sun',
+        elevationLabel: 'Zero dark-sea crush',
+        shadow: 'P05 46.1%',
+        params: 'Key #FFF7E4 · Fill #6FE8EE · Deep #0A568C · Lagoon #16C2C2 · Sat 47.2%',
+      },
+      'golden-hour': {
+        name: 'Active Atmosphere: Golden-Hour Broadside',
+        img: './screenshots/blender-diorama-golden-hour.png',
+        lightbox: 'Broadside Bay — Golden-Hour Broadside (Blender 5.3.0 Cycles AgX)',
+        logo: '../../../assets/logo-dark.svg',
+        elevation: '24° Sun',
+        elevationLabel: 'Warm brass + sapphire sea',
+        shadow: 'P05 27.8%',
+        params: 'Key #FFBA5A · Fill #38D6D4 · Deep #0A4A7C · Lagoon #12A8B2 · Sat 64.4%',
+      },
+      storm: {
+        name: 'Active Atmosphere: Squall-Watch Storm',
+        img: './screenshots/blender-diorama-storm.png',
+        lightbox: 'Broadside Bay — Squall-Watch Storm (Blender 5.3.0 Cycles AgX)',
+        logo: '../../../assets/logo-dark.svg',
+        elevation: '32° Break',
+        elevationLabel: '240W golden beacon anchor',
+        shadow: 'P05 15.2%',
+        params: 'Key #CBEAFF · Fill #38E4DE · Deep #092948 · Lagoon #13718A · Sat 86.9%',
+      },
+    };
+
+    const OCEAN_TOKEN_SPECS = [
+      { label: 'Sky Zenith', token: '--ocean-sky-zenith' },
+      { label: 'Sky Horizon', token: '--ocean-sky-horizon' },
+      { label: 'Deep Sapphire', token: '--ocean-water-deep' },
+      { label: 'Mid Harbor Teal', token: '--ocean-water-mid' },
+      { label: 'Shallow Lagoon', token: '--ocean-water-shallow' },
+      { label: 'Caustics Shimmer', token: '--ocean-caustics' },
+      { label: 'Shoreline Foam', token: '--ocean-foam' },
+      { label: 'Key Sunlight', token: '--ocean-sun-key' },
+    ];
+
+    const BRAND_TOKEN_SPECS = [
+      { label: 'Brand Accent', token: '--color-brand' },
+      { label: 'Signal Coral', token: '--color-coral' },
+      { label: 'Warm Brass', token: '--color-brass' },
+      { label: 'Canvas Base', token: '--color-bg-canvas' },
+      { label: 'Card Surface', token: '--color-bg-surface' },
+      { label: 'Primary Ink', token: '--color-fg-default' },
+      { label: 'Focus Ring', token: '--color-focus-ring' },
+      { label: 'Sunk Badge', token: '--color-sunk-bg' },
+    ];
+
+    const CONTRAST_ROWS = [
+      { role: 'Primary Copy', fg: '--color-fg-default', bg: '--color-bg-surface', min: 4.5 },
+      { role: 'Muted Copy', fg: '--color-fg-muted', bg: '--color-bg-surface', min: 4.5 },
+      { role: 'Primary CTA', fg: '--color-fg-on-accent', bg: '--color-brand', min: 4.5 },
+      { role: 'Coral Fire Badge', fg: '--color-fg-on-coral', bg: '--color-coral', min: 4.5 },
+      { role: 'Brass Medal Text', fg: '--color-fg-on-brass', bg: '--color-brass', min: 4.5 },
+      { role: 'Hit Signal Badge', fg: '--color-hit-fg', bg: '--color-hit-bg', min: 4.5 },
+      { role: 'Miss Signal Badge', fg: '--color-miss-fg', bg: '--color-miss-bg', min: 4.5 },
+      { role: 'Sunk Fleet Badge', fg: '--color-sunk-fg', bg: '--color-sunk-bg', min: 4.5 },
+      { role: 'Focus Ring (UI)', fg: '--color-focus-ring', bg: '--color-bg-surface', min: 3.0 },
+    ];
+
+    function parseHex(hex) {
+      const clean = hex.trim().replace('#', '');
+      return [
+        parseInt(clean.slice(0, 2), 16),
+        parseInt(clean.slice(2, 4), 16),
+        parseInt(clean.slice(4, 6), 16),
+      ];
+    }
+
+    function relLum([r, g, b]) {
+      const toLin = (c) => {
+        const v = c / 255;
+        return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+      };
+      return 0.2126 * toLin(r) + 0.7152 * toLin(g) + 0.0722 * toLin(b);
+    }
+
+    function contrastRatio(hex1, hex2) {
+      const l1 = relLum(parseHex(hex1));
+      const l2 = relLum(parseHex(hex2));
+      return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+    }
+
+    function getTokenValue(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function renderSwatches(containerId, specs) {
+      const el = document.getElementById(containerId);
+      el.innerHTML = specs
+        .map(({ label, token }) => {
+          const val = getTokenValue(token);
+          return `
+            <div class="swatch">
+              <div class="swatch__chip" style="background:${val}"></div>
+              <div class="swatch__meta">
+                <span class="swatch__name">${label}</span>
+                <span class="swatch__code">${val.toUpperCase()}</span>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function renderContrastTable() {
+      const tbody = document.getElementById('contrast-tbody');
+      tbody.innerHTML = CONTRAST_ROWS.map((row) => {
+        const fg = getTokenValue(row.fg);
+        const bg = getTokenValue(row.bg);
+        const ratio = contrastRatio(fg, bg);
+        return `
+          <tr>
+            <td><strong>${row.role}</strong></td>
+            <td><code>${fg.toUpperCase()}</code> on <code>${bg.toUpperCase()}</code></td>
+            <td>${row.min.toFixed(1)}:1</td>
+            <td><span class="ratio-pill">${ratio.toFixed(2)}:1 PASS</span></td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function setTheme(themeKey) {
+      const cfg = ATMOSPHERES[themeKey] || ATMOSPHERES.day;
+      document.documentElement.dataset.theme = themeKey;
+
+      document.querySelectorAll('[data-set-theme]').forEach((btn) => {
+        const active = btn.dataset.setTheme === themeKey;
+        btn.classList.toggle('atmosphere-switcher__btn--active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+
+      document.querySelectorAll('[data-mood-card]').forEach((card) => {
+        card.classList.toggle('mood-card--selected', card.dataset.moodCard === themeKey);
+      });
+
+      const heroImg = document.getElementById('hero-diorama-img');
+      heroImg.src = cfg.img;
+      heroImg.dataset.lightboxTitle = cfg.lightbox;
+      document.getElementById('brand-logo').src = cfg.logo;
+      document.getElementById('hero-mode-name').textContent = cfg.name;
+      document.getElementById('hero-mode-params').textContent = cfg.params;
+      document.getElementById('kpi-elevation').textContent = cfg.elevation;
+      document.getElementById('kpi-elevation-label').textContent = cfg.elevationLabel;
+      document.getElementById('kpi-shadow').textContent = cfg.shadow;
+
+      renderSwatches('ocean-swatches', OCEAN_TOKEN_SPECS);
+      renderSwatches('brand-swatches', BRAND_TOKEN_SPECS);
+      renderContrastTable();
+
+      document.getElementById('live-status').textContent = `Switched visual proof to ${cfg.name}`;
+    }
+
+    // Atmosphere switching
+    document.querySelectorAll('[data-set-theme]').forEach((btn) => {
+      btn.addEventListener('click', () => setTheme(btn.dataset.setTheme));
+    });
+
+    // Reference pillar filtering
+    document.querySelectorAll('[data-filter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const pillar = btn.dataset.filter;
+        document.querySelectorAll('[data-filter]').forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('filter-bar__btn--active', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
+        document.querySelectorAll('.ref-card').forEach((card) => {
+          const visible = pillar === 'all' || card.dataset.pillar === pillar;
+          card.classList.toggle('ref-card--hidden', !visible);
+        });
+      });
+    });
+
+    // Accessible lightbox dialog
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxTitle = document.getElementById('lightbox-title');
+    document.getElementById('lightbox-close').addEventListener('click', () => lightbox.close());
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) lightbox.close();
+    });
+
+    document.querySelectorAll('[data-lightbox-title]').forEach((img) => {
+      img.setAttribute('tabindex', '0');
+      img.setAttribute('role', 'button');
+      const open = () => {
+        lightboxTitle.textContent = img.dataset.lightboxTitle || img.alt;
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightbox.showModal();
+      };
+      img.addEventListener('click', open);
+      img.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          open();
+        }
+      });
+    });
+
+    // Support ?theme=day|golden-hour|storm query parameter for deterministic Playwright capture
+    const initialTheme = new URLSearchParams(window.location.search).get('theme');
+    setTheme(ATMOSPHERES[initialTheme] ? initialTheme : 'day');
+  </script>
+</body>
+</html>

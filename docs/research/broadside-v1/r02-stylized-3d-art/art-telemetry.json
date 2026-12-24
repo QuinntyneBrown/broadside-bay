@@ -1,0 +1,1166 @@
+{
+  "generatedAtUtc": "2026-12-24T07:56:14.407Z",
+  "count": 16,
+  "results": [
+    {
+      "slug": "sea-of-thieves-the-game",
+      "name": "Sea of Thieves — Official The Game Media",
+      "pillar": "pirate-ocean",
+      "url": "https://www.seaofthieves.com/the-game",
+      "viewport": "1280x800",
+      "capturedAtUtc": "2026-12-24T07:55:06.148Z",
+      "status": 404,
+      "gated": true,
+      "gateReason": "HTTP 404",
+      "title": "",
+      "loadMs": 3435,
+      "consoleErrorCount": 0,
+      "screenshot": null,
+      "palette": null
+    },
+    {
+      "slug": "steam-sea-of-thieves",
+      "name": "Sea of Thieves — Official Steam Media Gallery",
+      "pillar": "pirate-ocean",
+      "url": "https://store.steampowered.com/app/1172620/Sea_of_Thieves_2024_Edition/",
+      "viewport": "1280x800",
+      "capturedAtUtc": "2026-12-24T07:55:12.906Z",
+      "status": 200,
+      "gated": false,
+      "gateReason": null,
+      "title": "Save 75% on Sea of Thieves: 2026 Edition on Steam",
+      "loadMs": 3149,
+      "consoleErrorCount": 0,
+      "screenshot": "screenshots/steam-sea-of-thieves-1280.png",
+      "palette": {
+        "width": 1280,
+        "height": 800,
+        "meanSaturationPct": 41.3,
+        "meanLuminancePct": 25,
+        "shadowFloorP05": 0.6,
+        "medianLuminanceP50": 19.6,
+        "highlightCeilingP95": 56.8,
+        "vividPixelPct": 50.9,
+        "warmAccentPct": 6.3,
+        "coolOceanPct": 42.2,
+        "dominantSwatches": [
+          {
+            "hex": "#161e27",
+            "sharePct": 18.6,
+            "satPct": 42.2
+          },
+          {
+            "hex": "#000102",
+            "sharePct": 6,
+            "satPct": 75.2
+          },
+          {
+            "hex": "#2681d9",
+            "sharePct": 5,
+            "satPct": 82.6
+          },
+          {
+            "hex": "#293647",
+            "sharePct": 4,
+            "satPct": 42.6
+          },
+          {
+            "hex": "#90757a",
+            "sharePct": 2.5,
+            "satPct": 18.7
+          },
+          {
+            "hex": "#615c63",
+            "sharePct": 2.3,
+            "satPct": 7.3
+          }
+        ],
+        "vividSwatches": [
+          {
+            "hex": "#161e27",
+            "sharePct": 18.6,
+            "satPct": 42.2
+          },
+          {
+            "hex": "#000102",
+            "sharePct": 6,
+            "satPct": 75.2
+          },
+          {
+            "hex": "#2681d9",
+            "sharePct": 5,
+            "satPct": 82.6
+          },
+          {
+            "hex": "#293647",
+            "sharePct": 4,
+            "satPct": 42.6
+          }
+        ]
+      },
+      "finalUrl": "https://store.steampowered.com/app/1172620/Sea_of_Thieves_2026_Edition/"
+    },
+    {
+      "slug": "roystan-toon-water",
+      "name": "Roystan — Wind Waker-Style Toon Water Shader",
+      "pillar": "cel-water-breakdown",
+      "url": "https://roystan.net/articles/toon-water/",
+      "viewport": "1280x800",
+      "capturedAtUtc": "2026-12-24T07:55:16.866Z",
+      "status": 200,
+      "gated": false,
+      "gateReason": null,
+      "title": "Unity Toon Water Shader Tutorial",
+      "loadMs": 3275,
+      "consoleErrorCount": 1,
+      "screenshot": "screenshots/roystan-toon-water-1280.png",
+      "palette": {
+        "width": 1280,
+        "height": 800,
+        "meanSaturationPct": 11.9,
+        "meanLuminancePct": 90.1,
+        "shadowFloorP05": 61.6,
+        "medianLuminanceP50": 100,
+        "highlightCeilingP95": 100,
+        "vividPixelPct": 23.6,
+        "warmAccentPct": 15,
+        "coolOceanPct": 8.6,
+        "dominantSwatches": [
+          {
+            "hex": "#ffffff",
+            "sharePct": 55.2,
+            "satPct": 0
+          },
+          {
+            "hex": "#f2bd7d",
+            "sharePct": 9.5,
+            "satPct": 48.4
+          },
+          {
+            "hex": "#73bad7",
+            "sharePct": 3.2,
+            "satPct": 46.5
+          },
+          {
+            "hex": "#d7d7d7",
+            "sharePct": 3.1,
+            "satPct": 0
+          },
+          {
+            "hex": "#bdbebd",
+            "sharePct": 1.6,
+            "satPct": 0.1
+          },
+          {
+            "hex": "#4681e1",
+            "sharePct": 0.8,
+            "satPct": 68.6
+          }
+        ],
+        "vividSwatches": [
+          {
+            "hex": "#f2bd7d",
+            "sharePct": 9.5,
+            "satPct": 48.4
+          },
+          {
+            "hex": "#73bad7",
+            "sharePct": 3.2,
+            "satPct": 46.5
+          },
+          {
+            "hex": "#4681e1",
+            "sharePct": 0.8,
+            "satPct": 68.6
+          },
+          {
+            "hex": "#c88f40",
+            "sharePct": 0.4,
+            "satPct": 68
+          }
+        ]
+      },
+      "finalUrl": "https://roystan.net/articles/toon-water/"
+    },
+    {
+      "slug": "catlikecoding-waves",
+      "name": "Catlike Coding — Gerstner Waves Breakdown",
+      "pillar": "cel-water-breakdown",
+      "url": "https://catlikecoding.com/unity/tutorials/flow/waves/",
+      "viewport": "1280x800",
+      "capturedAtUtc": "2026-12-24T07:55:20.663Z",
+      "status": 200,
+      "gated": false,
+      "gateReason": null,
+      "title": "Waves",
+      "loadMs": 3131,
+      "consoleErrorCount": 0,
+      "screenshot": "screenshots/catlikecoding-waves-1280.png",
+      "palette": {
+        "width": 1280,
+        "height": 800,
+        "meanSaturationPct": 3.5,
+        "meanLuminancePct": 87.5,
+        "shadowFloorP05": 39.2,
+        "medianLuminanceP50": 93.3,
+        "highlightCeilingP95": 98,
+        "vividPixelPct": 5.9,
+        "warmAccentPct": 0,
+        "coolOceanPct": 5.9,
+        "dominantSwatches": [
+          {
+            "hex": "#f3f3f3",
+            "sharePct": 79.5,
+            "satPct": 0
+          },
+          {
+            "hex": "#69625c",
+            "sharePct": 5.6,
+            "satPct": 11.8
+          },
+          {
+            "hex": "#c1c0c0",
+            "sharePct": 3.3,
+            "satPct": 0.3
+          },
+          {
+            "hex": "#4f7ea1",
+            "sharePct": 2,
+            "satPct": 50.9
+          },
+          {
+            "hex": "#a9a9a9",
+            "sharePct": 1.4,
+            "satPct": 0
+          },
+          {
+            "hex": "#7595ae",
+            "sharePct": 0.4,
+            "satPct": 32.8
+          }
+        ],
+        "vividSwatches": [
+          {
+            "hex": "#4f7ea1",
+            "sharePct": 2,
+            "satPct": 50.9
+          },
+          {
+            "hex": "#7595ae",
+            "sharePct": 0.4,
+            "satPct": 32.8
+          }
+        ]
+      },
+      "finalUrl": "https://catlikecoding.com/unity/tutorials/flow/waves/"
+    },
+    {
+      "slug": "catlikecoding-water-depth",
+      "name": "Catlike Coding — Looking Through Water (Depth & Absorption)",
+      "pillar": "cel-water-breakdown",
+      "url": "https://catlikecoding.com/unity/tutorials/flow/looking-through-water/",
+      "viewport": "1280x800",
+      "capturedAtUtc": "2026-12-24T07:55:24.234Z",
+      "status": 200,
+      "gated": false,
+      "gateReason": null,
+      "title": "Looking Through Water",
+      "loadMs": 3014,
+      "consoleErrorCount": 0,
+      "screenshot": "screenshots/catlikecoding-water-depth-1280.png",
+      "palette": {
+        "width": 1280,
+        "height": 800,
+        "meanSaturationPct": 3.6,
+        "meanLuminancePct": 87.7,
+        "shadowFloorP05": 39.2,
+        "medianLuminanceP50": 93.3,
+        "highlightCeilingP95": 98,
+        "vividPixelPct": 6.8,
+        "warmAccentPct": 2.7,
+        "coolOceanPct": 3.7,
+        "dominantSwatches": [
+          {
+            "hex": "#f3f3f3",
+            "sharePct": 79,
+            "satPct": 0
+          },
+          {
+            "hex": "#c0c0c1",
+            "sharePct": 3.4,
+            "satPct": 0.6
+          },
+          {
+            "hex": "#d7d7d7",
+            "sharePct": 2.9,
+            "satPct": 0.2
+          },
+          {
+            "hex": "#a8a8a8",
+            "sharePct": 2.1,
+            "satPct": 0.3
+          },
+          {
+            "hex": "#68625d",
+            "sharePct": 1.6,
+            "satPct": 10.6
+          },
+          {
+            "hex": "#486078",
+            "sharePct": 1,
+            "satPct": 40.5
+          }
+        ],
+        "vividSwatches": [
+          {
+            "hex": "#486078",
+            "sharePct": 1,
+            "satPct": 40.5
+          },
+          {
+            "hex": "#604033",
+            "sharePct": 0.4,
+            "satPct": 46.9
+          }
+        ]
+      },
+      "finalUrl": "https://catlikecoding.com/unity/tutorials/flow/looking-through-water/"
+    },
+    {
+      "slug": "nintendo-links-awakening",
+      "name": "Nintendo — Zelda: Link's Awakening (Miniature Toybox Diorama)",
+      "pillar": "miniature-lighting",
+      "url": "https://www.nintendo.com/us/store/products/the-legend-of-zelda-links-awakening-switch/",
+      "viewport": "1280x800",
+      "capturedAtUtc": "2026-12-24T07:55:28.921Z",
+      "status": 200,
+      "gated": false,
+      "gateReason": null,
+      "title": "The Legend of Zelda™: Link’s Awakening for Nintendo Switch - Nintendo Official Site",
+      "loadMs": 3731,
+      "consoleErrorCount": 4,
+      "screenshot": "screenshots/nintendo-links-awakening-1280.png",
+      "palette": {
+        "width": 1280,
+        "height": 800,
+        "meanSaturationPct": 14.8,
+        "meanLuminancePct": 86.4,
+        "shadowFloorP05": 40.2,
+        "medianLuminanceP50": 98,
+        "highlightCeilingP95": 100,
+        "vividPixelPct": 24.2,
+        "warmAccentPct": 8.2,
+        "coolOceanPct": 11,
+        "dominantSwatches": [
+          {
+            "hex": "#ffffff",
+            "sharePct": 46,
+            "satPct": 0
+          },
+          {
+            "hex": "#e60012",
+            "sharePct": 2.5,
+            "satPct": 99.9
+          },
+          {
+            "hex": "#d7d7d7",
+            "sharePct": 1.9,
+            "satPct": 0
+          },
+          {
+            "hex": "#c0c0c0",
+            "sharePct": 1.5,
+            "satPct": 0.1
+          },
+          {
+            "hex": "#3277ed",
+            "sharePct": 0.9,
+            "satPct": 79
+          },
+          {
+            "hex": "#f6bfc3",
+            "sharePct": 0.9,
+            "satPct": 22.5
+          }
+        ],
+        "vividSwatches": [
+          {
+            "hex": "#e60012",
+            "sharePct": 2.5,
+            "satPct": 99.9
+          },
+          {
+            "hex": "#3277ed",
+            "sharePct": 0.9,
+            "satPct": 79
+          },
+          {
+            "hex": "#4ca5f4",
+            "sharePct": 0.8,
+            "satPct": 68.7
+          },
+          {
+            "hex": "#ec3f4d",
+            "sharePct": 0.4,
+            "satPct": 73.2
+          }
+        ]
+      },
+      "finalUrl": "https://www.nintendo.com/us/store/products/the-legend-of-zelda-links-awakening-switch/"
+    },
+    {
+      "slug": "nintendo-captain-toad",
+      "name": "Nintendo — Captain Toad: Treasure Tracker (Tactile Cube Diorama)",
+      "pillar": "miniature-lighting",
+      "url": "https://www.nintendo.com/us/store/products/captain-toad-treasure-tracker-switch/",
+      "viewport": "1280x800",
+      "capturedAtUtc": "2026-12-24T07:55:33.395Z",
+      "status": 200,
+      "gated": false,
+      "gateReason": null,
+      "title": "Captain Toad™: Treasure Tracker for Nintendo Switch - Nintendo Official Site",
+      "loadMs": 3364,
+      "consoleErrorCount": 4,
+      "screenshot": "screenshots/nintendo-captain-toad-1280.png",
+      "palette": {
+        "width": 1280,
+        "height": 800,
+        "meanSaturationPct": 14.6,
+        "meanLuminancePct": 86,
+        "shadowFloorP05": 39.5,
+        "medianLuminanceP50": 97.3,
+        "highlightCeilingP95": 100,
+        "vividPixelPct": 22.9,
+        "warmAccentPct": 15.7,
+        "coolOceanPct": 6.7,
+        "dominantSwatches": [
+          {
+            "hex": "#ffffff",
+            "sharePct": 43.6,
+            "satPct": 0
+          },
+          {
+            "hex": "#dcecf5",
+            "sharePct": 7.6,
+            "satPct": 10.1
+          },
+          {
+            "hex": "#e60012",
+            "sharePct": 2.5,
+            "satPct": 99.9
+          },
+          {
+            "hex": "#bfc1c0",
+            "sharePct": 1.7,
+            "satPct": 0.8
+          },
+          {
+            "hex": "#fdf23f",
+            "sharePct": 1.7,
+            "satPct": 75.1
+          },
+          {
+            "hex": "#5dabe9",
+            "sharePct": 1.2,
+            "satPct": 60.1
+          }
+        ],
+        "vividSwatches": [
+          {
+            "hex": "#e60012",
+            "sharePct": 2.5,
+            "satPct": 99.9
+          },
+          {
+            "hex": "#fdf23f",
+            "sharePct": 1.7,
+            "satPct": 75.1
+          },
+          {
+            "hex": "#5dabe9",
+            "sharePct": 1.2,
+            "satPct": 60.1
+          },
+          {
+            "hex": "#127ec5",
+            "sharePct": 0.6,
+            "satPct": 91
+          }
+        ]
+      },
+      "finalUrl": "https://www.nintendo.com/us/store/products/captain-toad-treasure-tracker-switch/"
+    },
+    {
+      "slug": "pixar-renderman-stylized",
+      "name": "Pixar RenderMan — Stylized Looks Shading & Lighting",
+      "pillar": "miniature-lighting",
+      "url": "https://renderman.pixar.com/stylized-looks",
+      "viewport": "1280x800",
+      "capturedAtUtc": "2026-12-24T07:55:33.624Z",
+      "status": 404,
+      "gated": true,
+      "gateReason": "HTTP 404",
+      "title": "",
+      "loadMs": 4120,
+      "consoleErrorCount": 0,
+      "screenshot": null,
+      "palette": null
+    },
+    {
+      "slug": "steam-townscaper",
+      "name": "Townscaper — Sunlit Coastal Diorama & Turquoise Water",
+      "pillar": "boardgame-diorama",
+      "url": "https://store.steampowered.com/app/1291340/Townscaper/",
+      "viewport": "1280x800",
+      "capturedAtUtc": "2026-12-24T07:55:41.020Z",
+      "status": 200,
+      "gated": false,
+      "gateReason": null,
+      "title": "Save 65% on Townscaper on Steam",
+      "loadMs": 3226,
+      "consoleErrorCount": 0,
+      "screenshot": "screenshots/steam-townscaper-1280.png",
+      "palette": {
+        "width": 1280,
+        "height": 800,
+        "meanSaturationPct": 39.6,
+        "meanLuminancePct": 39.2,
+        "shadowFloorP05": 11.1,
+        "medianLuminanceP50": 38.1,
+        "highlightCeilingP95": 76.5,
+        "vividPixelPct": 68.5,
+        "warmAccentPct": 2.3,
+        "coolOceanPct": 65.1,
+        "dominantSwatches": [
+          {
+            "hex": "#171d26",
+            "sharePct": 13.8,
+            "satPct": 38.9
+          },
+          {
+            "hex": "#2681d9",
+            "sharePct": 5,
+            "satPct": 82.6
+          },
+          {
+            "hex": "#a6c1c5",
+            "sharePct": 4.6,
+            "satPct": 15.4
+          },
+          {
+            "hex": "#4a6577",
+            "sharePct": 4.6,
+            "satPct": 37.5
+          },
+          {
+            "hex": "#32434d",
+            "sharePct": 4.5,
+            "satPct": 35.7
+          },
+          {
+            "hex": "#76a6ac",
+            "sharePct": 4.4,
+            "satPct": 31.2
+          }
+        ],
+        "vividSwatches": [
+          {
+            "hex": "#171d26",
+            "sharePct": 13.8,
+            "satPct": 38.9
+          },
+          {
+            "hex": "#2681d9",
+            "sharePct": 5,
+            "satPct": 82.6
+          },
+          {
+            "hex": "#4a6577",
+            "sharePct": 4.6,
+            "satPct": 37.5
+          },
+          {
+            "hex": "#32434d",
+            "sharePct": 4.5,
+            "satPct": 35.7
+          }
+        ]
+      },
+      "finalUrl": "https://store.steampowered.com/app/1291340/Townscaper/"
+    },
+    {
+      "slug": "steam-dorfromantik",
+      "name": "Dorfromantik — Tactile Tabletop Tile Diorama",
+      "pillar": "boardgame-diorama",
+      "url": "https://store.steampowered.com/app/1455840/Dorfromantik/",
+      "viewport": "1280x800",
+      "capturedAtUtc": "2026-12-24T07:55:44.576Z",
+      "status": 200,
+      "gated": false,
+      "gateReason": null,
+      "title": "Save 35% on Dorfromantik on Steam",
+      "loadMs": 3370,
+      "consoleErrorCount": 0,
+      "screenshot": "screenshots/steam-dorfromantik-1280.png",
+      "palette": {
+        "width": 1280,
+        "height": 800,
+        "meanSaturationPct": 32.3,
+        "meanLuminancePct": 21.9,
+        "shadowFloorP05": 4,
+        "medianLuminanceP50": 13.1,
+        "highlightCeilingP95": 73.3,
+        "vividPixelPct": 35.7,
+        "warmAccentPct": 4.8,
+        "coolOceanPct": 26.4,
+        "dominantSwatches": [
+          {
+            "hex": "#0a0a0c",
+            "sharePct": 30.6,
+            "satPct": 16.7
+          },
+          {
+            "hex": "#1a2736",
+            "sharePct": 8.4,
+            "satPct": 51.4
+          },
+          {
+            "hex": "#2681d9",
+            "sharePct": 5,
+            "satPct": 82.6
+          },
+          {
+            "hex": "#5f656f",
+            "sharePct": 3.9,
+            "satPct": 14.5
+          },
+          {
+            "hex": "#434446",
+            "sharePct": 2.9,
+            "satPct": 4.8
+          },
+          {
+            "hex": "#afd078",
+            "sharePct": 1.2,
+            "satPct": 42.4
+          }
+        ],
+        "vividSwatches": [
+          {
+            "hex": "#171d26",
+            "sharePct": 13.7,
+            "satPct": 38.8
+          },
+          {
+            "hex": "#2681d9",
+            "sharePct": 5,
+            "satPct": 82.6
+          },
+          {
+            "hex": "#35404b",
+            "sharePct": 2.6,
+            "satPct": 30
+          },
+          {
+            "hex": "#afd078",
+            "sharePct": 1.2,
+            "satPct": 42.4
+          }
+        ]
+      },
+      "finalUrl": "https://store.steampowered.com/app/1455840/Dorfromantik/"
+    },
+    {
+      "slug": "steam-cat-quest-iii",
+      "name": "Cat Quest III — Vibrant Stylized Toy-Fleet Archipelago",
+      "pillar": "boardgame-diorama",
+      "url": "https://store.steampowered.com/app/2305840/Cat_Quest_III/",
+      "viewport": "1280x800",
+      "capturedAtUtc": "2026-12-24T07:55:48.259Z",
+      "status": 200,
+      "gated": false,
+      "gateReason": null,
+      "title": "Save 60% on Cat Quest III on Steam",
+      "loadMs": 3216,
+      "consoleErrorCount": 0,
+      "screenshot": "screenshots/steam-cat-quest-iii-1280.png",
+      "palette": {
+        "width": 1280,
+        "height": 800,
+        "meanSaturationPct": 35.5,
+        "meanLuminancePct": 26.8,
+        "shadowFloorP05": 0,
+        "medianLuminanceP50": 21.1,
+        "highlightCeilingP95": 68.8,
+        "vividPixelPct": 47.2,
+        "warmAccentPct": 6.8,
+        "coolOceanPct": 38.3,
+        "dominantSwatches": [
+          {
+            "hex": "#000000",
+            "sharePct": 20,
+            "satPct": 31.8
+          },
+          {
+            "hex": "#171d25",
+            "sharePct": 13.7,
+            "satPct": 38.5
+          },
+          {
+            "hex": "#2681d9",
+            "sharePct": 5,
+            "satPct": 82.6
+          },
+          {
+            "hex": "#5c6065",
+            "sharePct": 4.9,
+            "satPct": 8.5
+          },
+          {
+            "hex": "#36404b",
+            "sharePct": 3,
+            "satPct": 27.7
+          },
+          {
+            "hex": "#5fa1dc",
+            "sharePct": 1,
+            "satPct": 56.6
+          }
+        ],
+        "vividSwatches": [
+          {
+            "hex": "#000000",
+            "sharePct": 20,
+            "satPct": 31.8
+          },
+          {
+            "hex": "#171d25",
+            "sharePct": 13.7,
+            "satPct": 38.5
+          },
+          {
+            "hex": "#2681d9",
+            "sharePct": 5,
+            "satPct": 82.6
+          },
+          {
+            "hex": "#1a3655",
+            "sharePct": 1.1,
+            "satPct": 69.4
+          }
+        ]
+      },
+      "finalUrl": "https://store.steampowered.com/app/2305840/Cat_Quest_III/"
+    },
+    {
+      "slug": "threejs-webgpu-backdrop-water",
+      "name": "Three.js WebGPU — Backdrop Water (TSL Refraction & Depth)",
+      "pillar": "webgpu-shader",
+      "url": "https://threejs.org/examples/webgpu_backdrop_water.html",
+      "viewport": "1280x800",
+      "capturedAtUtc": "2026-12-24T07:55:53.007Z",
+      "status": 200,
+      "gated": false,
+      "gateReason": null,
+      "title": "three.js webgpu - backdrop water",
+      "loadMs": 4534,
+      "consoleErrorCount": 0,
+      "screenshot": "screenshots/threejs-webgpu-backdrop-water-1280.png",
+      "palette": {
+        "width": 1280,
+        "height": 800,
+        "meanSaturationPct": 73.8,
+        "meanLuminancePct": 54.2,
+        "shadowFloorP05": 40.3,
+        "medianLuminanceP50": 48.2,
+        "highlightCeilingP95": 88.8,
+        "vividPixelPct": 94.1,
+        "warmAccentPct": 0.2,
+        "coolOceanPct": 93.4,
+        "dominantSwatches": [
+          {
+            "hex": "#0587e1",
+            "sharePct": 20.9,
+            "satPct": 97.8
+          },
+          {
+            "hex": "#308feb",
+            "sharePct": 10.4,
+            "satPct": 79.7
+          },
+          {
+            "hex": "#90bdff",
+            "sharePct": 3.1,
+            "satPct": 43.5
+          },
+          {
+            "hex": "#bddaff",
+            "sharePct": 2.9,
+            "satPct": 25.9
+          },
+          {
+            "hex": "#f0f5ff",
+            "sharePct": 2.3,
+            "satPct": 6
+          },
+          {
+            "hex": "#61a4fe",
+            "sharePct": 2.3,
+            "satPct": 61.8
+          }
+        ],
+        "vividSwatches": [
+          {
+            "hex": "#0587e1",
+            "sharePct": 20.9,
+            "satPct": 97.8
+          },
+          {
+            "hex": "#308feb",
+            "sharePct": 10.4,
+            "satPct": 79.7
+          },
+          {
+            "hex": "#90bdff",
+            "sharePct": 3.1,
+            "satPct": 43.5
+          },
+          {
+            "hex": "#61a4fe",
+            "sharePct": 2.3,
+            "satPct": 61.8
+          }
+        ]
+      },
+      "finalUrl": "https://threejs.org/examples/webgpu_backdrop_water.html"
+    },
+    {
+      "slug": "threejs-webgpu-backdrop-water",
+      "name": "Three.js WebGPU — Backdrop Water (TSL Refraction & Depth)",
+      "pillar": "webgpu-shader",
+      "url": "https://threejs.org/examples/webgpu_backdrop_water.html",
+      "viewport": "360x800",
+      "capturedAtUtc": "2026-12-24T07:55:58.127Z",
+      "status": 200,
+      "gated": false,
+      "gateReason": null,
+      "title": "three.js webgpu - backdrop water",
+      "loadMs": 4212,
+      "consoleErrorCount": 0,
+      "screenshot": "screenshots/threejs-webgpu-backdrop-water-360.png",
+      "palette": {
+        "width": 360,
+        "height": 800,
+        "meanSaturationPct": 57.6,
+        "meanLuminancePct": 59.5,
+        "shadowFloorP05": 17.5,
+        "medianLuminanceP50": 55.4,
+        "highlightCeilingP95": 98.1,
+        "vividPixelPct": 84.2,
+        "warmAccentPct": 1.4,
+        "coolOceanPct": 81.7,
+        "dominantSwatches": [
+          {
+            "hex": "#168ae2",
+            "sharePct": 8.9,
+            "satPct": 90.3
+          },
+          {
+            "hex": "#eff4ff",
+            "sharePct": 5,
+            "satPct": 6.2
+          },
+          {
+            "hex": "#5fa7ff",
+            "sharePct": 4.7,
+            "satPct": 62.6
+          },
+          {
+            "hex": "#bcd9ff",
+            "sharePct": 4.3,
+            "satPct": 26.2
+          },
+          {
+            "hex": "#1c2f41",
+            "sharePct": 3.7,
+            "satPct": 57.1
+          },
+          {
+            "hex": "#90c0ff",
+            "sharePct": 2.4,
+            "satPct": 43.5
+          }
+        ],
+        "vividSwatches": [
+          {
+            "hex": "#168ae2",
+            "sharePct": 8.9,
+            "satPct": 90.3
+          },
+          {
+            "hex": "#5fa7ff",
+            "sharePct": 4.7,
+            "satPct": 62.6
+          },
+          {
+            "hex": "#1c2f41",
+            "sharePct": 3.7,
+            "satPct": 57.1
+          },
+          {
+            "hex": "#abd3ff",
+            "sharePct": 3.5,
+            "satPct": 32.9
+          }
+        ]
+      },
+      "finalUrl": "https://threejs.org/examples/webgpu_backdrop_water.html"
+    },
+    {
+      "slug": "threejs-webgpu-caustics",
+      "name": "Three.js WebGPU — Real-Time Underwater Caustics",
+      "pillar": "webgpu-shader",
+      "url": "https://threejs.org/examples/webgpu_caustics.html",
+      "viewport": "1280x800",
+      "capturedAtUtc": "2026-12-24T07:56:03.394Z",
+      "status": 200,
+      "gated": false,
+      "gateReason": null,
+      "title": "three.js webgpu - caustics",
+      "loadMs": 4286,
+      "consoleErrorCount": 0,
+      "screenshot": "screenshots/threejs-webgpu-caustics-1280.png",
+      "palette": {
+        "width": 1280,
+        "height": 800,
+        "meanSaturationPct": 27.9,
+        "meanLuminancePct": 26.8,
+        "shadowFloorP05": 0,
+        "medianLuminanceP50": 30.9,
+        "highlightCeilingP95": 60.7,
+        "vividPixelPct": 43.6,
+        "warmAccentPct": 42.3,
+        "coolOceanPct": 1.3,
+        "dominantSwatches": [
+          {
+            "hex": "#000000",
+            "sharePct": 23.4,
+            "satPct": 38.2
+          },
+          {
+            "hex": "#63594d",
+            "sharePct": 10.9,
+            "satPct": 23.1
+          },
+          {
+            "hex": "#1a1715",
+            "sharePct": 7.3,
+            "satPct": 20.3
+          },
+          {
+            "hex": "#7d7161",
+            "sharePct": 5.7,
+            "satPct": 21.9
+          },
+          {
+            "hex": "#494136",
+            "sharePct": 2.7,
+            "satPct": 25.6
+          },
+          {
+            "hex": "#bca992",
+            "sharePct": 2.2,
+            "satPct": 22.5
+          }
+        ],
+        "vividSwatches": [
+          {
+            "hex": "#000000",
+            "sharePct": 23.4,
+            "satPct": 38.2
+          },
+          {
+            "hex": "#2f281c",
+            "sharePct": 1.9,
+            "satPct": 41.4
+          },
+          {
+            "hex": "#925c00",
+            "sharePct": 1.5,
+            "satPct": 99.8
+          },
+          {
+            "hex": "#ea9300",
+            "sharePct": 0.7,
+            "satPct": 99.9
+          }
+        ]
+      },
+      "finalUrl": "https://threejs.org/examples/webgpu_caustics.html"
+    },
+    {
+      "slug": "threejs-webgpu-caustics",
+      "name": "Three.js WebGPU — Real-Time Underwater Caustics",
+      "pillar": "webgpu-shader",
+      "url": "https://threejs.org/examples/webgpu_caustics.html",
+      "viewport": "360x800",
+      "capturedAtUtc": "2026-12-24T07:56:09.019Z",
+      "status": 200,
+      "gated": false,
+      "gateReason": null,
+      "title": "three.js webgpu - caustics",
+      "loadMs": 4233,
+      "consoleErrorCount": 0,
+      "screenshot": "screenshots/threejs-webgpu-caustics-360.png",
+      "palette": {
+        "width": 360,
+        "height": 800,
+        "meanSaturationPct": 45.6,
+        "meanLuminancePct": 34.1,
+        "shadowFloorP05": 0,
+        "medianLuminanceP50": 37.6,
+        "highlightCeilingP95": 59.5,
+        "vividPixelPct": 59,
+        "warmAccentPct": 55.1,
+        "coolOceanPct": 3.8,
+        "dominantSwatches": [
+          {
+            "hex": "#1d1b1b",
+            "sharePct": 13.5,
+            "satPct": 6.9
+          },
+          {
+            "hex": "#d68900",
+            "sharePct": 7.5,
+            "satPct": 99.9
+          },
+          {
+            "hex": "#645a4d",
+            "sharePct": 6.3,
+            "satPct": 23.3
+          },
+          {
+            "hex": "#7d7161",
+            "sharePct": 6.3,
+            "satPct": 22.5
+          },
+          {
+            "hex": "#010101",
+            "sharePct": 5.9,
+            "satPct": 18
+          },
+          {
+            "hex": "#a26700",
+            "sharePct": 3.4,
+            "satPct": 99.8
+          }
+        ],
+        "vividSwatches": [
+          {
+            "hex": "#d68900",
+            "sharePct": 7.5,
+            "satPct": 99.9
+          },
+          {
+            "hex": "#a26700",
+            "sharePct": 3.4,
+            "satPct": 99.8
+          },
+          {
+            "hex": "#163143",
+            "sharePct": 2.6,
+            "satPct": 66.5
+          },
+          {
+            "hex": "#322919",
+            "sharePct": 2.1,
+            "satPct": 50.1
+          }
+        ]
+      },
+      "finalUrl": "https://threejs.org/examples/webgpu_caustics.html"
+    },
+    {
+      "slug": "threejs-webgpu-sky",
+      "name": "Three.js WebGPU — Procedural Rayleigh/Mie Sky Atmosphere",
+      "pillar": "webgpu-shader",
+      "url": "https://threejs.org/examples/webgpu_sky.html",
+      "viewport": "1280x800",
+      "capturedAtUtc": "2026-12-24T07:56:13.671Z",
+      "status": 200,
+      "gated": false,
+      "gateReason": null,
+      "title": "three.js webgpu - sky",
+      "loadMs": 3789,
+      "consoleErrorCount": 0,
+      "screenshot": "screenshots/threejs-webgpu-sky-1280.png",
+      "palette": {
+        "width": 1280,
+        "height": 800,
+        "meanSaturationPct": 64.6,
+        "meanLuminancePct": 8.9,
+        "shadowFloorP05": 0.1,
+        "medianLuminanceP50": 3.4,
+        "highlightCeilingP95": 39.1,
+        "vividPixelPct": 18.1,
+        "warmAccentPct": 15.2,
+        "coolOceanPct": 2.8,
+        "dominantSwatches": [
+          {
+            "hex": "#010001",
+            "sharePct": 48.3,
+            "satPct": 80.9
+          },
+          {
+            "hex": "#18171b",
+            "sharePct": 17.1,
+            "satPct": 14.7
+          },
+          {
+            "hex": "#173142",
+            "sharePct": 1.6,
+            "satPct": 65.4
+          },
+          {
+            "hex": "#42352c",
+            "sharePct": 1.4,
+            "satPct": 33.2
+          },
+          {
+            "hex": "#c17945",
+            "sharePct": 1,
+            "satPct": 64.1
+          },
+          {
+            "hex": "#785d44",
+            "sharePct": 0.8,
+            "satPct": 43.1
+          }
+        ],
+        "vividSwatches": [
+          {
+            "hex": "#010001",
+            "sharePct": 48.3,
+            "satPct": 80.9
+          },
+          {
+            "hex": "#2c1d1b",
+            "sharePct": 2.1,
+            "satPct": 38.2
+          },
+          {
+            "hex": "#173142",
+            "sharePct": 1.6,
+            "satPct": 65.4
+          },
+          {
+            "hex": "#c17945",
+            "sharePct": 1,
+            "satPct": 64.1
+          }
+        ]
+      },
+      "finalUrl": "https://threejs.org/examples/webgpu_sky.html"
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "generatedAtUtc": "2026-12-24T08:00:58.651Z",
+  "results": [
+    {
+      "slug": "steam-dorfromantik-diorama",
+      "url": "https://store.steampowered.com/app/1455840/Dorfromantik/",
+      "finalUrl": "https://store.steampowered.com/app/1455840/Dorfromantik/",
+      "status": 200,
+      "capturedAtUtc": "2026-12-24T08:00:48.255Z",
+      "screenshot": "screenshots/steam-dorfromantik-diorama-1280.png",
+      "palette": {
+        "meanSaturationPct": 38.9,
+        "meanLuminancePct": 34.2,
+        "shadowFloorP05": 4,
+        "highlightCeilingP95": 85.1,
+        "warmAccentPct": 15.8,
+        "coolOceanPct": 39.8
+      }
+    },
+    {
+      "slug": "steam-cat-quest-iii-archipelago",
+      "url": "https://store.steampowered.com/app/2305840/Cat_Quest_III/",
+      "finalUrl": "https://store.steampowered.com/app/2305840/Cat_Quest_III/",
+      "status": 200,
+      "capturedAtUtc": "2026-12-24T08:00:52.236Z",
+      "screenshot": "screenshots/steam-cat-quest-iii-archipelago-1280.png",
+      "palette": {
+        "meanSaturationPct": 49.7,
+        "meanLuminancePct": 38.2,
+        "shadowFloorP05": 11.3,
+        "highlightCeilingP95": 82.4,
+        "warmAccentPct": 14.4,
+        "coolOceanPct": 56.2
+      }
+    },
+    {
+      "slug": "threejs-webgpu-sky-sunlit",
+      "url": "https://threejs.org/examples/webgpu_sky.html",
+      "finalUrl": "https://threejs.org/examples/webgpu_sky.html",
+      "status": 200,
+      "capturedAtUtc": "2026-12-24T08:00:58.340Z",
+      "screenshot": "screenshots/threejs-webgpu-sky-sunlit-1280.png",
+      "palette": {
+        "meanSaturationPct": 64.4,
+        "meanLuminancePct": 9.3,
+        "shadowFloorP05": 0.1,
+        "highlightCeilingP95": 41.1,
+        "warmAccentPct": 15.2,
+        "coolOceanPct": 2.4
+      }
+    },
+    {
+      "slug": "blender-diorama-day-v3",
+      "screenshot": "screenshots/blender-diorama-day.png",
+      "palette": {
+        "meanSaturationPct": 47.2,
+        "meanLuminancePct": 61.2,
+        "shadowFloorP05": 46.1,
+        "highlightCeilingP95": 73.3,
+        "warmAccentPct": 2.8,
+        "coolOceanPct": 90.8
+      }
+    },
+    {
+      "slug": "blender-diorama-golden-hour-v3",
+      "screenshot": "screenshots/blender-diorama-golden-hour.png",
+      "palette": {
+        "meanSaturationPct": 64.4,
+        "meanLuminancePct": 43.9,
+        "shadowFloorP05": 27.8,
+        "highlightCeilingP95": 63.6,
+        "warmAccentPct": 6.7,
+        "coolOceanPct": 78.6
+      }
+    },
+    {
+      "slug": "blender-diorama-storm-v3",
+      "screenshot": "screenshots/blender-diorama-storm.png",
+      "palette": {
+        "meanSaturationPct": 86.9,
+        "meanLuminancePct": 26.9,
+        "shadowFloorP05": 15.2,
+        "highlightCeilingP95": 52.9,
+        "warmAccentPct": 3.1,
+        "coolOceanPct": 90.4
+      }
+    },
+    {
+      "slug": "blender-fleet-silhouette-lineup-v3",
+      "screenshot": "screenshots/blender-fleet-silhouette-lineup.png",
+      "palette": {
+        "meanSaturationPct": 48.9,
+        "meanLuminancePct": 62.2,
+        "shadowFloorP05": 42,
+        "highlightCeilingP95": 72.9,
+        "warmAccentPct": 5,
+        "coolOceanPct": 89.5
+      }
+    }
+  ]
+}
