@@ -1,0 +1,36 @@
+{
+  "edition": "broadside-v1",
+  "slug": "r06-multiplayer-dotnet-angular",
+  "events": [
+    {
+      "at": "2026-12-24T09:19:25.782Z",
+      "note": "Begin"
+    },
+    {
+      "at": "2026-12-24T09:23:06.467Z",
+      "note": "Captured 21 live Playwright screenshots across 19 verified HTTP 200 sources (.NET 10 SignalR auth/groups/JS-client/hubs/Identity, Angular 20+ signals/zoneless/lifecycle/interceptors, OWASP password/session, RFC 6455, Socket.IO recovery, Colyseus, PaperGames Battleship, Board Game Arena, JKLM.FUN, Colonist.io)."
+    },
+    {
+      "at": "2026-12-24T09:26:03.762Z",
+      "note": "Executed real .NET 10.0.13 ASP.NET Core SignalR empirical probe: PBKDF2-HMAC-SHA512 median latency 28.66ms@100k, 60.01ms@210k, 88.97ms@310k, 172.51ms@600k; single-use 30s WS ticket replay rejected 401; 0/17 unhit enemy coords leaked across raw SignalR frames before/after sink & reconnect; 10x concurrent identical FireShot calls yielded 1 mutation + 9 replays; SignalR RTT 0.16ms p50 / 0.31ms p95; disconnect notified in 3.16ms with 60s grace & SyncMatchState re-attached group in 3.35ms."
+    },
+    {
+      "at": "2026-12-24T09:29:24.852Z",
+      "note": "Authored architecture-contract.json (15 sections, 12 REST endpoints, 9 client + 9 server SignalR hub methods, 6 EF Core tables), sequence-diagrams.svg, and interactive BEM architecture-workbench.html. Visual inspection + Playwright audit caught and fixed default <figure> 40px margin causing 3-11px overflow and SVG Phase 3 text overlap; re-verified 4/4 suites passing (1280/768/360/reduced-motion) with 0px overflow, 0/14 sub-44px controls, 9/9 images loaded, 0 errors, and 54/54 WCAG 2.2 AA contrast pairs."
+    },
+    {
+      "at": "2026-12-24T09:31:09.547Z",
+      "note": "Executed real 2-isolated-browser-context Playwright + .NET 10.0.13 SignalR probe (1280x800 desktop vs 360x800 mobile): HttpOnly SameSite=Lax cookie invisible to JS and survived hard page.reload(); desktop-to-.NET10-to-mobile live shot broadcast took 8.8ms; full hard-reload -> fresh 30s wsTicket -> rotated SignalR ConnectionId -> SyncMatchState group re-join completed in 526.06ms with 0/15 unhit enemy coords leaked across intercepted browser WebSocket frames and 0 console/page errors."
+    },
+    {
+      "at": "2026-12-24T09:34:53.525Z",
+      "note": "Captured 3 additional official .NET 10 hardening references (SignalR Security Considerations confirming WebSocket Origin restriction, access token logging risk, EnableDetailedErrors=false, and buffer caps; CORS AllowCredentials explicit origins; built-in RateLimiting middleware), bringing study inventory to 22 verified HTTP 200 sources across 24 live captures, and verified 27/27 report links plus full workflow & issues-viewer tests."
+    },
+    {
+      "at": "2026-12-24T09:34:53.548Z",
+      "note": "End"
+    }
+  ],
+  "target": 15,
+  "finished": "2026-12-24T09:34:53.548Z"
+}

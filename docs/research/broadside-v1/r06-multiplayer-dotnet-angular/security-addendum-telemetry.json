@@ -1,0 +1,77 @@
+{
+  "generatedAt": "2026-12-24T09:33:59.689Z",
+  "results": [
+    {
+      "id": "dotnet10-signalr-security",
+      "label": "Microsoft Learn — SignalR Security Considerations (.NET 10)",
+      "url": "https://learn.microsoft.com/en-us/aspnet/core/signalr/security?view=aspnetcore-10.0",
+      "status": 200,
+      "capturedAt": "2026-12-24T09:33:52.791Z",
+      "viewport": "1280x800",
+      "screenshot": "screenshots/dotnet10-signalr-security-1280.png",
+      "metrics": {
+        "title": "Security considerations in ASP.NET Core SignalR | Microsoft Learn",
+        "overflowX": 0,
+        "headings": [
+          "Security considerations in ASP.NET Core SignalR",
+          "In this article",
+          "Cross-Origin Resource Sharing",
+          "WebSocket Origin Restriction",
+          "ConnectionId",
+          "Access token logging",
+          "Exceptions",
+          "Buffer management"
+        ],
+        "codeBlocks": 5
+      }
+    },
+    {
+      "id": "dotnet10-cors",
+      "label": "Microsoft Learn — Enable CORS in ASP.NET Core (.NET 10)",
+      "url": "https://learn.microsoft.com/en-us/aspnet/core/security/cors?view=aspnetcore-10.0",
+      "status": 200,
+      "capturedAt": "2026-12-24T09:33:55.275Z",
+      "viewport": "1280x800",
+      "screenshot": "screenshots/dotnet10-cors-1280.png",
+      "metrics": {
+        "title": "Enable Cross-Origin Requests (CORS) in ASP.NET Core | Microsoft Learn",
+        "overflowX": 0,
+        "headings": [
+          "Enable Cross-Origin Requests (CORS) in ASP.NET Core",
+          "In this article",
+          "Same origin",
+          "Enable CORS",
+          "CORS with named policy and middleware",
+          "UseCors and UseStaticFiles order",
+          "Enable Cors with endpoint routing",
+          "Enable CORS with attributes"
+        ],
+        "codeBlocks": 37
+      }
+    },
+    {
+      "id": "dotnet10-rate-limiting",
+      "label": "Microsoft Learn — Rate Limiting Middleware in ASP.NET Core (.NET 10)",
+      "url": "https://learn.microsoft.com/en-us/aspnet/core/performance/rate-limit?view=aspnetcore-10.0",
+      "status": 200,
+      "capturedAt": "2026-12-24T09:33:57.669Z",
+      "viewport": "1280x800",
+      "screenshot": "screenshots/dotnet10-rate-limiting-1280.png",
+      "metrics": {
+        "title": "Rate limiting middleware in ASP.NET Core | Microsoft Learn",
+        "overflowX": 0,
+        "headings": [
+          "Rate limiting middleware in ASP.NET Core",
+          "In this article",
+          "Why use rate limiting",
+          "Prevent DDoS attacks",
+          "Rate limiting with multiple app instances",
+          "Use rate-limiting middleware",
+          "Rate limiter algorithms",
+          "Rate limiting partitions"
+        ],
+        "codeBlocks": 26
+      }
+    }
+  ]
+}

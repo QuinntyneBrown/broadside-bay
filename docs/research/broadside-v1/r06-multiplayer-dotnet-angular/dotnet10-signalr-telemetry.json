@@ -1,0 +1,119 @@
+{
+  "generatedAt": "2026-12-24T09:24:00.716Z",
+  "dotnetVersion": "10.0.13",
+  "probeBuildMs": 1394.7,
+  "passwordHashBenchmark": [
+    {
+      "algorithm": "PBKDF2-HMAC-SHA512",
+      "iterations": 100000,
+      "saltBytes": 16,
+      "derivedKeyBytes": 32,
+      "minMs": 28.59,
+      "medianMs": 28.66,
+      "maxMs": 28.68,
+      "meanMs": 28.65,
+      "verifyValidPassed": true,
+      "verifyInvalidRejected": true
+    },
+    {
+      "algorithm": "PBKDF2-HMAC-SHA512",
+      "iterations": 210000,
+      "saltBytes": 16,
+      "derivedKeyBytes": 32,
+      "minMs": 59.91,
+      "medianMs": 60.01,
+      "maxMs": 60.46,
+      "meanMs": 60.1,
+      "verifyValidPassed": true,
+      "verifyInvalidRejected": true
+    },
+    {
+      "algorithm": "PBKDF2-HMAC-SHA512",
+      "iterations": 310000,
+      "saltBytes": 16,
+      "derivedKeyBytes": 32,
+      "minMs": 88.76,
+      "medianMs": 88.97,
+      "maxMs": 89.17,
+      "meanMs": 88.97,
+      "verifyValidPassed": true,
+      "verifyInvalidRejected": true
+    },
+    {
+      "algorithm": "PBKDF2-HMAC-SHA512",
+      "iterations": 600000,
+      "saltBytes": 16,
+      "derivedKeyBytes": 32,
+      "minMs": 171.52,
+      "medianMs": 172.51,
+      "maxMs": 173.23,
+      "meanMs": 172.41,
+      "verifyValidPassed": true,
+      "verifyInvalidRejected": true
+    }
+  ],
+  "authSecurityChecks": {
+    "registerPassed": true,
+    "badPasswordRejected401": true,
+    "validLoginPassed200": true,
+    "wsTicketTtlSeconds": 30,
+    "wsTicketSingleUseReplayRejected401": true
+  },
+  "roomAndPlacementChecks": {
+    "sampleRoomCode": "QE5FNH",
+    "roomCodeValid31CharAlphabet": true,
+    "overlapPlacementRejectedCode": "ERR_INVALID_PLACEMENT",
+    "outOfBoundsPlacementRejectedCode": "ERR_INVALID_PLACEMENT"
+  },
+  "fogOfWarWireAudit": {
+    "enemyFleetTotalCells": 17,
+    "leakedBeforeShotsCount": 0,
+    "sunkShipRevealOutcome": "Sunk",
+    "sunkShipRevealedCells": [
+      "J9",
+      "J10"
+    ],
+    "unhitRemainingCellsChecked": 15,
+    "leakedAfterSinkCount": 0,
+    "leakedOnReconnectSyncCount": 0,
+    "zeroLeakGuaranteePassed": true
+  },
+  "idempotencyConcurrencyStress": {
+    "concurrentDuplicateRequests": 10,
+    "authoritativeMutationsExecuted": 1,
+    "idempotentReplaysReturned": 9,
+    "distinctTurnSeqs": [
+      2
+    ],
+    "exactSingleMutationPassed": true
+  },
+  "antiCheatRejections": {
+    "outOfTurnCode": "ERR_NOT_YOUR_TURN",
+    "outOfBoundsCode": "ERR_INVALID_COORDINATE",
+    "forgedMatchIdCode": "ERR_FORBIDDEN_MATCH",
+    "duplicateCellNewActionIdCode": "ERR_CELL_ALREADY_FIRED",
+    "allRejectedDeterministically": true
+  },
+  "signalRLatencyMs": {
+    "samples": 20,
+    "min": 0.12,
+    "p50": 0.16,
+    "mean": 0.16,
+    "p95": 0.31,
+    "max": 0.31,
+    "arcBudgetMs": 460,
+    "headroomVsArcMs": 459.69
+  },
+  "disconnectReconnectResync": {
+    "oldConnectionId": "9LmCchXil87Rq84Zn4kEng",
+    "newConnectionId": "h_2ymzwF2AfAMYWw4QirCw",
+    "connectionIdChanged": true,
+    "disconnectNotifyMs": 3.16,
+    "graceSecondsBroadcast": 60,
+    "reconnectAndHydrateMs": 3.35,
+    "hydratedTurnSeq": 24,
+    "missedTurnsDeltaReported": 14,
+    "opponentReconnectedEventReceived": true,
+    "postReconnectGroupBroadcastVerified": true
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "generatedAt": "2026-12-24T09:32:38.335Z",
+  "url": "http://127.0.0.1:54968/docs/research/broadside-v1/r06-multiplayer-dotnet-angular/architecture-workbench.html",
+  "contractCheck": {
+    "topLevelSections": 15,
+    "restEndpointsCount": 12,
+    "hubClientMethodsCount": 9,
+    "hubServerEventsCount": 9,
+    "dbTablesCount": 6,
+    "svgBytes": 12502,
+    "valid": true
+  },
+  "cases": [
+    {
+      "name": "desktop-1280-day-golden-storm-interactive",
+      "errors": [],
+      "audit": {
+        "vw": 1280,
+        "overflowX": 0,
+        "visibleImages": 9,
+        "brokenImages": [],
+        "controlCount": 14,
+        "sub44Controls": [],
+        "leakBadgeText": "ZERO-LEAK WIRE AUDIT: 0 / 17 UNHIT EXPOSED",
+        "reducedMotionAttr": "false"
+      },
+      "simState": {
+        "seq": "4",
+        "replays": "9",
+        "conn": "Reconnected (Synced)",
+        "leakBadge": "ZERO-LEAK WIRE AUDIT: 0 / 15 UNHIT EXPOSED",
+        "leakedInDomCount": 0
+      },
+      "passed": true
+    },
+    {
+      "name": "tablet-768",
+      "errors": [],
+      "audit": {
+        "vw": 768,
+        "overflowX": 0,
+        "visibleImages": 9,
+        "brokenImages": [],
+        "controlCount": 14,
+        "sub44Controls": [],
+        "leakBadgeText": "ZERO-LEAK WIRE AUDIT: 0 / 17 UNHIT EXPOSED",
+        "reducedMotionAttr": "false"
+      },
+      "passed": true
+    },
+    {
+      "name": "mobile-360",
+      "errors": [],
+      "audit": {
+        "vw": 360,
+        "overflowX": 0,
+        "visibleImages": 9,
+        "brokenImages": [],
+        "controlCount": 14,
+        "sub44Controls": [],
+        "leakBadgeText": "ZERO-LEAK WIRE AUDIT: 0 / 17 UNHIT EXPOSED",
+        "reducedMotionAttr": "false"
+      },
+      "passed": true
+    },
+    {
+      "name": "reduced-motion-1280",
+      "errors": [],
+      "audit": {
+        "vw": 1280,
+        "overflowX": 0,
+        "visibleImages": 9,
+        "brokenImages": [],
+        "controlCount": 14,
+        "sub44Controls": [],
+        "leakBadgeText": "ZERO-LEAK WIRE AUDIT: 0 / 17 UNHIT EXPOSED",
+        "reducedMotionAttr": "true"
+      },
+      "passed": true
+    }
+  ],
+  "allPassed": true
+}

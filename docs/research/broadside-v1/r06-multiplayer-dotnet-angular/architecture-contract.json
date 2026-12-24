@@ -1,0 +1,436 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "contractId": "broadside-bay.multiplayer-architecture.v1",
+  "edition": "broadside-v1",
+  "studyId": "r06-multiplayer-dotnet-angular",
+  "generatedAtUtc": "2026-12-24T09:26:00Z",
+  "stack": {
+    "backend": {
+      "framework": ".NET 10 (ASP.NET Core 10.0)",
+      "verifiedLocalRuntime": "10.0.13 (SDK 10.0.402)",
+      "realtime": "ASP.NET Core SignalR (WebSockets primary, Server-Sent Events / Long Polling fallback)",
+      "architecture": "Clean Architecture (Domain <- Application <- Infrastructure / WebApi)",
+      "persistenceDefault": "EF Core 10 + SQLite (WAL mode) with provider seam for PostgreSQL / SQL Server"
+    },
+    "frontend": {
+      "framework": "Angular 20+ (Standalone Components, Signals, Zoneless Change Detection, strict TypeScript)",
+      "renderer3d": "Three.js v0.188.0 WebGPURenderer + TSL shaders with automatic WebGL2 fallback (R03)",
+      "assets3d": "Blender 5.3.0 sculpted 5-ship toy-armada fleet & harbor island GLB pipeline (R04)",
+      "styling": "Strict BEM CSS consuming R02 atmosphere-tokens.css across 3 themes (zero utility CSS frameworks)",
+      "testing": "xUnit + WebApplicationFactory + SignalR hub tests + Angular unit tests + Playwright 2-Context POM E2E"
+    }
+  },
+  "cleanArchitectureLayers": {
+    "BroadsideBay.Domain": {
+      "allowedDependencies": [],
+      "forbiddenDependencies": ["Microsoft.AspNetCore.*", "Microsoft.EntityFrameworkCore.*", "Microsoft.AspNetCore.SignalR.*"],
+      "owns": [
+        "Coordinate (A1..J10 value object)",
+        "ShipClass & CanonicalFleetSpec (5-4-3-3-2: Skydeck Monarch, Suncrest Ironclad, Reef Runner, Galehound, Skipjack)",
+        "FleetLayout & PlacementValidator (bounds + zero-overlap invariants)",
+        "MatchAggregate state machine (Lobby -> Deploying -> InBattle -> Finished -> RematchPending)",
+        "ClassicRuleSet & KidTurboSalvoRuleSet (1-shot vs up-to-3/5 staggered salvo)",
+        "FogOfWarProjector (pure function: MatchAggregate + viewerUserId -> SanitizedMatchView)",
+        "PracticeBotStrategy (Cadet Gull Easy, Captain Barnacle Standard, Admiral Tide Clever)",
+        "CaptainBadgeRules & HarborRoomCodeGenerator (31-char unambiguous alphabet)"
+      ]
+    },
+    "BroadsideBay.Application": {
+      "allowedDependencies": ["BroadsideBay.Domain"],
+      "owns": [
+        "Auth use-cases (RegisterCaptain, LoginCaptain, RefreshSession, IssueSingleUseWsTicket, Logout)",
+        "Profile use-cases (GetCaptainProfile, UpdateAvatarAndPreferences, GetStatsAndBadges)",
+        "Matchmaking use-cases (CreateHarborRoom, JoinHarborRoom, EnqueueQuickMatch, CancelQuickMatch, StartSoloBotMatch)",
+        "Gameplay use-cases (DeployFleet, FireShotIdempotent, FireSalvoIdempotent, SendPresetEmote, RequestRematch)",
+        "Resilience use-cases (HandleConnectionDropped, StartGraceTimer, SyncMatchState, FinalizeGraceTimeout)",
+        "Ports/Interfaces (ICaptainRepository, IMatchRepository, IPasswordHashService, ITokenService, IWsTicketStore, IMatchActorLockRegistry, IMatchBroadcaster)"
+      ]
+    },
+    "BroadsideBay.Infrastructure": {
+      "allowedDependencies": ["BroadsideBay.Application", "BroadsideBay.Domain"],
+      "owns": [
+        "BroadsideDbContext (EF Core 10 SQLite WAL + PostgreSQL seam + deterministic migrations)",
+        "Pbkdf2Sha512PasswordHasher (310,000 iterations, 16-byte CSPRNG salt, 32-byte key, FixedTimeEquals, transparent hash upgrade on login)",
+        "JwtAndCookieTokenService (HMAC-SHA256 / ECDSA signed access + rotating refresh token hash stored in DB)",
+        "SingleUseWsTicketStore (30s TTL, atomic TryRemove consumption, IMemoryCache / Redis seam)",
+        "PerMatchSemaphoreActorRegistry (SemaphoreSlim(1,1) keyed by MatchId for serialized atomic state transitions)",
+        "GraceTimeoutHostedService (BackgroundService sweeping expired 60s disconnect grace deadlines)"
+      ]
+    },
+    "BroadsideBay.WebApi": {
+      "allowedDependencies": ["BroadsideBay.Application", "BroadsideBay.Infrastructure"],
+      "owns": [
+        "REST Endpoints (/api/auth/*, /api/profile, /api/rooms/*, /api/matchmaking/*, /api/matches/*, /api/health)",
+        "Strongly-Typed SignalR Hub (/hubs/match : Hub<IMatchClient>)",
+        "Single-use WS Ticket authentication middleware for WebSocket upgrade",
+        "Origin-checked CORS policy (LAN IP + configurable allowed origins, AllowCredentials)",
+        "Rate limiting middleware (FixedWindow / SlidingWindow on auth, room-join brute force, emote spam)",
+        "RFC 9457 ProblemDetails error mapping + OpenAPI spec generation"
+      ]
+    }
+  },
+  "authenticationAndCrossMachineSecurity": {
+    "passwordHashing": {
+      "selectedAlgorithm": "PBKDF2-HMAC-SHA512",
+      "iterations": 310000,
+      "saltBytes": 16,
+      "derivedKeyBytes": 32,
+      "constantTimeVerify": "CryptographicOperations.FixedTimeEquals",
+      "owaspMinimumPbkdf2Sha512": 210000,
+      "measuredDotNet10MedianMs": 88.97,
+      "upgradePath": "Version-tagged hash format ($bb1$pbkdf2-sha512$310000$<salt>$<hash>) allows zero-downtime migration to Argon2id or higher iterations on next valid login.",
+      "validationRules": {
+        "usernameMinLength": 3,
+        "usernameMaxLength": 20,
+        "usernamePattern": "^[A-Za-z0-9_-]{3,20}$",
+        "passwordMinLength": 8,
+        "passwordMaxLength": 128,
+        "caseInsensitiveNormalizedUsername": true
+      }
+    },
+    "sessionTransport": {
+      "strategy": "Hybrid Dual-Mode Session Cookie + Bearer Token + 30s Single-Use SignalR WS Ticket",
+      "whyCrossMachineWorksOnLanAndInternet": [
+        "Internet HTTPS (https://): HttpOnly + Secure + SameSite=Lax session cookie + short-lived JWT access token (15 min) + 7-day rotating refresh cookie.",
+        "LAN HTTP (http://192.168.x.x:4200 -> http://192.168.x.x:5000): Same-site or Angular dev-proxy / same-origin hosting avoids third-party cookie rejection; fallback Authorization: Bearer <shortLivedAccessToken> header works cleanly over LAN HTTP without Secure-cookie failure.",
+        "SignalR WebSocket Upgrade (RFC 6455 cannot send custom Authorization headers in browsers): Client calls authenticated POST /api/auth/ws-ticket over HTTPS/HTTP -> receives 24-byte random hex ticket valid 30 seconds for exactly ONE WebSocket handshake -> connects wss:///hubs/match?wsTicket=<nonce>. Server removes ticket atomically on upgrade (TryRemove), preventing JWT leakage in reverse-proxy/CDN/browser-history logs and blocking replay attacks (verified HTTP 401 in .NET 10 probe)."
+      ],
+      "accessTokenTtlMinutes": 15,
+      "refreshTokenTtlDays": 7,
+      "refreshTokenRotation": "Single-use rotation with reuse detection (revokes token family on stolen refresh replay).",
+      "wsTicketTtlSeconds": 30,
+      "wsTicketSingleUse": true,
+      "cookiePolicy": {
+        "httpOnly": true,
+        "sameSite": "Lax",
+        "securePolicy": "SameAsRequest in Development/LAN, Always in Production HTTPS",
+        "path": "/api/auth"
+      },
+      "csrfMitigation": "Custom header X-Broadside-Client: web-v1 required on state-changing REST calls when cookie auth is active + SameSite=Lax + explicit Origin/Referer allowlist on WebSocket upgrade."
+    },
+    "rateLimiting": {
+      "authLoginPerIpPerMinute": 10,
+      "authRegisterPerIpPerHour": 15,
+      "roomCodeJoinAttemptsPerUserPerMinute": 15,
+      "wsTicketMintPerUserPerMinute": 20,
+      "emoteCooldownSeconds": 3.0,
+      "maxPendingShotsPerMatch": 1
+    }
+  },
+  "persistenceSchema": {
+    "providerDefault": "SQLite (JournalMode=WAL, ForeignKeys=ON, BusyTimeout=5000ms)",
+    "productionSeam": "PostgreSQL (Npgsql) or SQL Server via EF Core provider switch",
+    "tables": {
+      "Captains": {
+        "columns": [
+          "Id (TEXT PK, UUIDv7)",
+          "Username (TEXT NOT NULL)",
+          "NormalizedUsername (TEXT NOT NULL UNIQUE)",
+          "PasswordHash (TEXT NOT NULL, versioned PBKDF2-SHA512)",
+          "AvatarId (TEXT NOT NULL DEFAULT 'captain-coral')",
+          "ReducedMotionPref (INTEGER NOT NULL DEFAULT 0)",
+          "AudioMutedPref (INTEGER NOT NULL DEFAULT 0)",
+          "ThemePref (TEXT NOT NULL DEFAULT 'day')",
+          "CreatedAtUtc (TEXT NOT NULL)",
+          "LastSeenAtUtc (TEXT NOT NULL)"
+        ],
+        "indexes": ["UX_Captains_NormalizedUsername"]
+      },
+      "CaptainStats": {
+        "columns": [
+          "CaptainId (TEXT PK FK -> Captains.Id)",
+          "MatchesPlayed (INTEGER NOT NULL DEFAULT 0)",
+          "Wins (INTEGER NOT NULL DEFAULT 0)",
+          "Losses (INTEGER NOT NULL DEFAULT 0)",
+          "CurrentWinStreak (INTEGER NOT NULL DEFAULT 0)",
+          "BestWinStreak (INTEGER NOT NULL DEFAULT 0)",
+          "TotalShotsFired (INTEGER NOT NULL DEFAULT 0)",
+          "TotalShotsHit (INTEGER NOT NULL DEFAULT 0)",
+          "ShipsSunkTotal (INTEGER NOT NULL DEFAULT 0)",
+          "FastestWinSeconds (INTEGER NULL)",
+          "UpdatedAtUtc (TEXT NOT NULL)"
+        ]
+      },
+      "CaptainBadges": {
+        "columns": [
+          "CaptainId (TEXT NOT NULL FK -> Captains.Id)",
+          "BadgeCode (TEXT NOT NULL)",
+          "UnlockedAtUtc (TEXT NOT NULL)",
+          "UnlockMatchId (TEXT NULL)"
+        ],
+        "primaryKey": ["CaptainId", "BadgeCode"]
+      },
+      "RefreshTokens": {
+        "columns": [
+          "Id (TEXT PK)",
+          "CaptainId (TEXT NOT NULL FK -> Captains.Id)",
+          "TokenFamilyId (TEXT NOT NULL)",
+          "TokenHashSha256 (TEXT NOT NULL UNIQUE)",
+          "ExpiresAtUtc (TEXT NOT NULL)",
+          "RevokedAtUtc (TEXT NULL)",
+          "ReplacedByTokenId (TEXT NULL)"
+        ],
+        "indexes": ["IX_RefreshTokens_CaptainId", "UX_RefreshTokens_TokenHash"]
+      },
+      "Matches": {
+        "columns": [
+          "Id (TEXT PK, UUIDv7)",
+          "RoomCode (TEXT NOT NULL)",
+          "Mode (TEXT NOT NULL: 'Classic' | 'KidTurboSalvo')",
+          "IsSoloBot (INTEGER NOT NULL DEFAULT 0)",
+          "BotDifficulty (TEXT NULL: 'Easy' | 'Standard' | 'Clever')",
+          "Phase (TEXT NOT NULL: 'Lobby' | 'Deploying' | 'InBattle' | 'Finished' | 'Abandoned')",
+          "HostCaptainId (TEXT NOT NULL FK -> Captains.Id)",
+          "GuestCaptainId (TEXT NULL FK -> Captains.Id)",
+          "ActiveTurnCaptainId (TEXT NULL)",
+          "WinnerCaptainId (TEXT NULL)",
+          "TurnSeq (INTEGER NOT NULL DEFAULT 0)",
+          "HostFleetJson (TEXT NULL, server-private)",
+          "GuestFleetJson (TEXT NULL, server-private)",
+          "TurnTimerSeconds (INTEGER NULL: null | 25 | 15)",
+          "CreatedAtUtc (TEXT NOT NULL)",
+          "StartedAtUtc (TEXT NULL)",
+          "FinishedAtUtc (TEXT NULL)"
+        ],
+        "indexes": ["IX_Matches_RoomCode_Phase", "IX_Matches_HostCaptainId", "IX_Matches_GuestCaptainId"]
+      },
+      "MatchShots": {
+        "columns": [
+          "Id (INTEGER PK AUTOINCREMENT)",
+          "MatchId (TEXT NOT NULL FK -> Matches.Id)",
+          "TurnSeq (INTEGER NOT NULL)",
+          "ClientActionId (TEXT NOT NULL)",
+          "AttackerCaptainId (TEXT NOT NULL)",
+          "Row (INTEGER NOT NULL, 0..9)",
+          "Col (INTEGER NOT NULL, 0..9)",
+          "Coordinate (TEXT NOT NULL, A1..J10)",
+          "Outcome (TEXT NOT NULL: 'Miss' | 'Hit' | 'Sunk')",
+          "SunkShipId (TEXT NULL)",
+          "FiredAtUtc (TEXT NOT NULL)"
+        ],
+        "indexes": ["UX_MatchShots_MatchId_ClientActionId", "UX_MatchShots_MatchId_Attacker_Coord", "IX_MatchShots_MatchId_TurnSeq"]
+      }
+    }
+  },
+  "roomDiscoveryAndMatchmaking": {
+    "harborRoomCode": {
+      "length": 6,
+      "alphabet": "ABCDEFGHJKMNPQRSTUVWXYZ23456789",
+      "alphabetSize": 31,
+      "excludedAmbiguousChars": ["0", "O", "1", "I", "L"],
+      "keyspace": 887503681,
+      "normalization": "Trim whitespace, strip hyphens/spaces, uppercase before lookup",
+      "displayFormat": "XXX-XXX (grouped 3+3 for ages 7-14 visual chunking)",
+      "idleTtlMinutes": 15,
+      "inviteLinkPattern": "/join/{ROOM_CODE}?mode={Classic|KidTurboSalvo}",
+      "inviteLinkBehavior": "If user is unauthenticated, preserve returnUrl=/join/{ROOM_CODE} across Login/Register and auto-join immediately after sign-in."
+    },
+    "quickMatchmaking": {
+      "queueMode": "In-memory FIFO queue partitioned by GameMode ('Classic' | 'KidTurboSalvo')",
+      "antiSelfMatch": "Same CaptainId cannot match itself across two tabs; replaces stale queue ticket.",
+      "matchmakingTimeoutHintSeconds": 20,
+      "timeoutFallbackOffer": "After 20s waiting, offer 1-tap 'Sail vs Practice Bot while waiting' without losing lobby clarity.",
+      "cancellable": true
+    },
+    "soloPracticeBot": {
+      "serverAuthoritative": true,
+      "architecturalParity": "Uses the EXACT same MatchAggregate, FogOfWarProjector, and SignalR ShotResolved pipeline as 2P human matches — zero duplicate client-side game rules!",
+      "difficulties": ["Easy (Cadet Gull)", "Standard (Captain Barnacle)", "Clever (Admiral Tide)"],
+      "botReturnFireDelayMs": 650
+    }
+  },
+  "restApiContract": [
+    { "method": "POST", "path": "/api/auth/register", "auth": "Public", "purpose": "Create captain account (PBKDF2-SHA512 310k iters), seed CaptainStats, return profile + session" },
+    { "method": "POST", "path": "/api/auth/login", "auth": "Public", "purpose": "Verify salted hash in constant time, issue session cookie + 15m JWT access token" },
+    { "method": "POST", "path": "/api/auth/refresh", "auth": "RefreshCookie", "purpose": "Rotate single-use refresh token, return fresh 15m JWT access token" },
+    { "method": "POST", "path": "/api/auth/logout", "auth": "Authenticated", "purpose": "Revoke refresh token family, clear cookies, notify active hub connection" },
+    { "method": "POST", "path": "/api/auth/ws-ticket", "auth": "Authenticated", "purpose": "Mint 30s single-use opaque WebSocket handshake ticket for /hubs/match" },
+    { "method": "GET", "path": "/api/profile/me", "auth": "Authenticated", "purpose": "Return CaptainProfileDto, avatarId, badges, career stats, and activeMatchId (for auto-resume!)" },
+    { "method": "PATCH", "path": "/api/profile/me", "auth": "Authenticated", "purpose": "Update avatarId (1 of 6 canonical animal captains), themePref, reducedMotionPref, audioMutedPref" },
+    { "method": "POST", "path": "/api/rooms", "auth": "Authenticated", "purpose": "Create Harbor Room (mode, optional turnTimerSeconds) -> returns matchId, 6-char roomCode, inviteUrl" },
+    { "method": "POST", "path": "/api/rooms/{roomCode}/join", "auth": "Authenticated", "purpose": "Validate code & join as guest -> returns matchId & sanitized snapshot" },
+    { "method": "POST", "path": "/api/matches/solo", "auth": "Authenticated", "purpose": "Create instant Practice Bot match (mode, difficulty) -> returns matchId" },
+    { "method": "GET", "path": "/api/matches/{matchId}/snapshot", "auth": "Authenticated (ParticipantOnly)", "purpose": "REST fallback returning strictly fog-of-war sanitized MatchSnapshotDto" },
+    { "method": "GET", "path": "/api/health", "auth": "Public", "purpose": "Liveness & DB connectivity probe for Playwright E2E startup and ops" }
+  ],
+  "signalRHubContract": {
+    "endpoint": "/hubs/match",
+    "protocol": "JSON Hub Protocol v1 (MessagePack optional optimization later)",
+    "transportOrder": ["WebSockets", "ServerSentEvents", "LongPolling"],
+    "keepAliveIntervalSeconds": 10,
+    "clientTimeoutIntervalSeconds": 20,
+    "handshakeTimeoutSeconds": 15,
+    "maximumReceiveMessageSizeBytes": 32768,
+    "clientToServerMethods": [
+      {
+        "method": "JoinMatchChannel",
+        "params": { "matchId": "string", "lastKnownTurnSeq": "number" },
+        "returns": "SyncMatchStateResponseDto",
+        "behavior": "Verifies participant authorization, attaches ConnectionId to room:{matchId}, cancels disconnect grace timer if active, and returns full sanitized MatchSnapshotDto."
+      },
+      {
+        "method": "JoinQuickMatch",
+        "params": { "mode": "'Classic' | 'KidTurboSalvo'" },
+        "returns": "QueueStatusDto",
+        "behavior": "Enqueues captain; if compatible opponent waiting, creates MatchAggregate and emits QuickMatchFound individually to both captains."
+      },
+      {
+        "method": "LeaveQuickMatch",
+        "params": {},
+        "returns": "AckDto",
+        "behavior": "Removes captain from quick-match queue."
+      },
+      {
+        "method": "DeployFleet",
+        "params": { "matchId": "string", "ships": "ShipPlacementInputDto[5]" },
+        "returns": "DeployFleetResultDto",
+        "behavior": "Server validates exact 5-4-3-3-2 ship lengths, 0..9 bounds, zero overlaps. Stores privately in MatchAggregate. When both ready, sends viewer-specific BattleStarted snapshot individually to each player."
+      },
+      {
+        "method": "FireShot",
+        "params": { "matchId": "string", "clientActionId": "string (UUIDv7)", "expectedTurnSeq": "number", "row": "0..9", "col": "0..9" },
+        "returns": "FireShotAckDto { ok, isIdempotentReplay, result?: ShotResolvedDto, errorCode?: string }",
+        "behavior": "Acquires per-match SemaphoreSlim. Checks IdempotencyCache[clientActionId] FIRST. Validates phase, turn ownership, bounds, un-fired cell. Mutates state atomically, persists MatchShot, broadcasts ShotResolved to room group (zero hidden ship coords!)."
+      },
+      {
+        "method": "FireSalvo",
+        "params": { "matchId": "string", "clientActionId": "string (UUIDv7)", "expectedTurnSeq": "number", "targets": "Array<{row: 0..9, col: 0..9}> (1..maxSalvo)" },
+        "returns": "FireSalvoAckDto",
+        "behavior": "Kid-Turbo Salvo mode: resolves up to min(survivingShips, 3) distinct unexplored cells atomically under a single idempotent clientActionId and returns ordered ShotResolvedDto[] for staggered 180ms client volley choreography."
+      },
+      {
+        "method": "SendPresetEmote",
+        "params": { "matchId": "string", "emoteId": "1..8 (strict enum, ZERO free text!)" },
+        "returns": "AckDto",
+        "behavior": "Validates enum 1..8 (ahoy, nice-shot, splash, whoa, good-game, rematch, cannons-hot, anchor-awe) and 3.0s per-captain server cooldown, then broadcasts EmoteReceived."
+      },
+      {
+        "method": "RequestRematch",
+        "params": { "matchId": "string" },
+        "returns": "RematchStatusDto",
+        "behavior": "Records captain readiness; when both players confirm, creates linked fresh MatchAggregate in same room code and emits RematchStarted directly into Deploying phase."
+      },
+      {
+        "method": "SyncMatchState",
+        "params": { "matchId": "string", "lastKnownTurnSeq": "number" },
+        "returns": "SyncMatchStateResponseDto",
+        "behavior": "Authoritative reconnect & tab-refresh recovery: re-joins SignalR group room:{matchId}, cancels disconnect grace deadline, returns full viewer-scoped MatchSnapshotDto + missedTurnsDelta."
+      }
+    ],
+    "serverToClientEvents": [
+      { "event": "OpponentJoined", "scope": "OthersInGroup", "fogOfWarSafe": true },
+      { "event": "OpponentFleetReady", "scope": "OthersInGroup", "fogOfWarSafe": true, "note": "Boolean ready flag ONLY — zero ship coordinates." },
+      { "event": "BattleStarted", "scope": "Per-User Individual Send (Clients.Client(connId))", "fogOfWarSafe": true, "note": "NEVER broadcast shared BattleStarted to a group; each captain receives ONLY their own viewer-scoped MatchSnapshotDto." },
+      { "event": "ShotResolved", "scope": "Group(room:{matchId})", "fogOfWarSafe": true, "note": "Contains coordinate, outcome (Miss|Hit|Sunk), turnSeq, nextTurnUserId, and sunkShipReveal ONLY if outcome==Sunk." },
+      { "event": "SalvoResolved", "scope": "Group(room:{matchId})", "fogOfWarSafe": true },
+      { "event": "EmoteReceived", "scope": "Group(room:{matchId})", "fogOfWarSafe": true, "note": "Contains senderCaptainId, emoteId (1..8), serverTimestampUtc. Zero free-text strings." },
+      { "event": "OpponentConnectionChanged", "scope": "OthersInGroup", "fogOfWarSafe": true, "payload": "{ matchId, captainId, state: 'Reconnecting'|'Connected'|'TimedOut', graceSecondsRemaining, graceExpiresAtUtc }" },
+      { "event": "MatchFinished", "scope": "Group(room:{matchId})", "fogOfWarSafe": true, "note": "Post-game summary ONLY after match ends: winnerCaptainId, accuracy, streaks, newlyUnlockedBadges, and full post-match fleet reveal." },
+      { "event": "SessionReplaced", "scope": "PreviousConnectionIdOnly", "fogOfWarSafe": true, "note": "Graceful single-active-tab notification if same captain opens match in a second browser tab." }
+    ]
+  },
+  "fogOfWarAntiCheatContract": {
+    "invariant": "Opponent unhit ship coordinates MUST NEVER exist in any REST response, SignalR hub frame, HTML data attribute, or Angular client store until that individual ship is sunk (revealing ONLY that ship) or Phase == Finished.",
+    "structuralEnforcement": [
+      "Separate Persistence/Domain model (MatchAggregate.Fleets) from Projection DTOs (MatchSnapshotDto, OpponentBoardViewDto, ShotResolvedDto).",
+      "OpponentBoardViewDto physically lacks any 'ships' or 'hiddenCells' property — it ONLY exposes firedShots[], revealedSunkShips[], and shipsRemainingCount.",
+      "BattleStarted and SyncMatchState are emitted via per-connection Clients.Client(connectionId) using FogOfWarProjector.Project(match, viewerCaptainId) — never Clients.Group for full snapshots.",
+      "Automated xUnit serialization test + Playwright 2-Context CDP/WebSocket frame audit assert zero occurrences of unhit opponent coordinates in all client-bound bytes."
+    ],
+    "neverSerializedToOpponentBeforeSink": [
+      "opponentFleet.ships[].cells (unhit ships)",
+      "opponentFleet.ships[].orientation (unhit ships)",
+      "opponentFleet.ships[].row / col (unhit ships)",
+      "botInternalProbabilityHeatmap"
+    ]
+  },
+  "idempotencyAndConcurrencyContract": {
+    "clientActionId": "UUIDv7 generated once per user shot intent on the Angular client and preserved across automatic retries.",
+    "serverSerialization": "Per-match SemaphoreSlim(1, 1) keyed by MatchId ensures strict linearizability across concurrent FireShot retries, turn-timer auto-fire, and disconnect events.",
+    "idempotencyLookupOrder": "Check (MatchId, ClientActionId) in in-memory match cache + SQLite unique index UX_MatchShots_MatchId_ClientActionId BEFORE turn/cell validation.",
+    "replayResponse": "Returns ok=true, isIdempotentReplay=true, and the EXACT cached ShotResolvedDto without mutating board state, re-broadcasting duplicate VFX, or advancing turnSeq.",
+    "optimisticSequenceGuard": "If expectedTurnSeq < match.TurnSeq and ClientActionId is unknown, return ERR_STALE_TURN_SEQ + current turnSeq so Angular triggers automatic SyncMatchState.",
+    "errorCodeTaxonomy": [
+      "ERR_NOT_YOUR_TURN",
+      "ERR_CELL_ALREADY_FIRED",
+      "ERR_INVALID_COORDINATE",
+      "ERR_INVALID_PLACEMENT",
+      "ERR_STALE_TURN_SEQ",
+      "ERR_MATCH_NOT_IN_BATTLE",
+      "ERR_FORBIDDEN_MATCH",
+      "ERR_ROOM_NOT_FOUND",
+      "ERR_ROOM_FULL",
+      "ERR_EMOTE_COOLDOWN",
+      "ERR_INVALID_EMOTE_ID",
+      "ERR_INVALID_OR_REUSED_WS_TICKET",
+      "ERR_SESSION_REPLACED"
+    ]
+  },
+  "disconnectReconnectResyncContract": {
+    "gracePeriodSeconds": 60,
+    "clientReconnectDelaysMs": [0, 1000, 2000, 4000, 8000, 12000],
+    "heartbeat": {
+      "serverKeepAliveSeconds": 10,
+      "serverClientTimeoutSeconds": 20,
+      "clientServerTimeoutSeconds": 25
+    },
+    "criticalSignalRRule": "ASP.NET Core SignalR DOES NOT preserve group memberships across a full disconnect/reconnect (new ConnectionId). SyncMatchState MUST explicitly re-run Groups.AddToGroupAsync(Context.ConnectionId, roomGroup).",
+    "reconnectLifecycle": [
+      "1. Network drops or player reloads browser tab -> Server OnDisconnectedAsync fires within <= 20s (or ~3ms on clean TCP close).",
+      "2. Server verifies disconnecting ConnectionId matches active connection for CaptainId, sets GraceExpiresAtUtc = UtcNow + 60s, and broadcasts OpponentConnectionChanged(Reconnecting, 60s) to opponent.",
+      "3. Turn timer (if enabled) pauses cleanly during the 60s reconnect window so a flaky Wi-Fi hiccup never unfairly auto-fires or forfeits a kid's turn.",
+      "4. Reconnecting client mints a fresh single-use WS ticket via POST /api/auth/ws-ticket (using its session cookie/Bearer token), opens new SignalR WebSocket, and invokes SyncMatchState(matchId, lastKnownTurnSeq).",
+      "5. Server atomically re-binds ConnectionByUser[captainId] = newConnectionId, clears GraceExpiresAtUtc, re-joins SignalR group, notifies opponent OpponentConnectionChanged(Connected), and returns full viewer-scoped MatchSnapshotDto.",
+      "6. Angular MatchStore replaces store state atomically from snapshot, reconciles any pending optimistic shot via clientActionId, and emits a non-jarring Three.js board sync.",
+      "7. If 60s expires with zero reconnect, GraceTimeoutHostedService marks match Finished (AbandonedByTimeout), awards fair victory to connected captain, and emits OpponentConnectionChanged(TimedOut) + MatchFinished."
+    ],
+    "multiTabBehavior": "If the same captain opens the same active match in Tab 2, Tab 2 binds as active ConnectionId and Tab 1 receives SessionReplaced so two tabs never race shots."
+  },
+  "angular20AndThreeJsIntegration": {
+    "changeDetection": "provideZonelessChangeDetection() + ChangeDetectionStrategy.OnPush on every standalone component (eliminates Zone.js monkey-patching overhead over Three.js 60fps requestAnimationFrame!).",
+    "componentFileDiscipline": "Strict 3-file folder per component (.ts, .html, .scss), zero inline templates/styles, strict BEM CSS + R02 atmosphere-tokens.css.",
+    "signalStoreGraph": {
+      "AuthStore": "user = signal<CaptainProfile | null>(null), isAuthenticated = computed(() => !!this.user()), activeMatchId = signal<string | null>(null)",
+      "MatchStore": "snapshot = signal<MatchSnapshotDto | null>(null), pendingOptimisticShot = signal<OptimisticShot | null>(null), connectionState = signal<'connected'|'reconnecting'|'offline'>('offline'), opponentGraceSeconds = signal<number>(0), isMyTurn = computed(() => this.snapshot()?.isMyTurn ?? false)",
+      "HudDerivedSignals": "ownShipsAlive = computed(...), enemyShipsRemaining = computed(...), activeToastEmote = signal<EmoteBubble | null>(null), ariaLiveAnnouncement = signal<string>('')"
+    },
+    "threeJsCanvasBridge": {
+      "initialization": "afterNextRender(() => this.initWebGpuScene()) — guarantees DOM canvas exists, SSR-safe, never runs during constructor.",
+      "renderLoopIsolation": "Three.js renderer.setAnimationLoop(tick) runs completely outside Angular change detection; ONLY discrete user interactions (3D raycast cell click/hover) or discrete animation milestones (splash impact complete) write to Angular signals.",
+      "reactiveSceneUpdates": "effect() bridges discrete MatchStore signal transitions (new ShotResolvedDto, theme token change, reducedMotion toggle, fleet placement preview) into imperative Three.js scene methods (triggerOptimisticLaunch, resolveBallisticImpact, syncBoardFromSnapshot).",
+      "optimisticLatencyMasking": "Click/Enter on cell -> T+0ms (<16ms) write pendingOptimisticShot + invoke battleBoard3d.triggerOptimisticLaunch(row, col) (turret recoil + muzzle flash + Web Audio pop + start 460ms ballistic arc) IN PARALLEL with SignalR FireShot(clientActionId). Real .NET 10 RTT (0.31ms local / 35-140ms WAN) resolves long before the 460ms cannonball lands; if WAN lags >460ms, arc smoothly extends apex hover until ShotResolved arrives. If rejected (rare race), cannonball splashes harmlessly with crisp toast & state resync.",
+      "ariaDomParity": "100 persistent <button role='gridcell'> nodes synchronized 1:1 with 3D raycast coordinates A1..J10 (R05 anti-detachment law) so keyboard, screen readers, touch, and Playwright POM E2E target identical coordinates.",
+      "disposal": "DestroyRef.onDestroy() stops setAnimationLoop(null), disconnects ResizeObserver, disposes all BufferGeometry / Material / Texture / InstancedMesh / WebGPURenderer resources, closes procedural AudioContext gain nodes, and unsubscribes SignalR handlers."
+    }
+  },
+  "empiricalDotNet10ProbeVerification": {
+    "probeScript": "probe-dotnet10-signalr.mjs",
+    "telemetryFile": "dotnet10-signalr-telemetry.json",
+    "dotnetVersion": "10.0.13",
+    "pbkdf2Sha512_310k_MedianMs": 88.97,
+    "wsTicketReplayRejected401": true,
+    "fogOfWarZeroLeakPassed": true,
+    "concurrent10xIdempotencySingleMutationPassed": true,
+    "antiCheatRejectionsAllPassed": true,
+    "signalRLoopbackP50Ms": 0.16,
+    "signalRLoopbackP95Ms": 0.31,
+    "disconnectNotifyMs": 3.16,
+    "reconnectAndSyncHydrateMs": 3.35,
+    "postReconnectGroupBroadcastVerified": true
+  },
+  "twoBrowserContextProbeVerification": {
+    "probeScript": "probe-two-browser-contexts.mjs",
+    "telemetryFile": "two-browser-context-telemetry.json",
+    "contextAViewport": "1280x800",
+    "contextBViewport": "360x800",
+    "distinctAccountsIsolated": true,
+    "httpOnlyCookieHiddenFromJs": true,
+    "cookieSurvivedHardReload": true,
+    "browserAToDotNetToBrowserBBroadcastMs": 8.8,
+    "hardReloadToHydratedSignalRMs": 526.06,
+    "connectionIdRotatedOnReload": true,
+    "leakedUnhitEnemyCellsInBrowserWsA": 0,
+    "postReloadLiveShotReceivedByB": true,
+    "consoleOrPageErrors": 0
+  }
+}

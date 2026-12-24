@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 940" width="1280" height="940" role="img" aria-labelledby="seqTitle seqDesc">
+  <title id="seqTitle">Broadside Bay — 2-Player Cross-Machine .NET 10 + SignalR + Angular 20+ Authoritative Sequence Diagram</title>
+  <desc id="seqDesc">End-to-end sequence diagram covering Cross-Machine Auth and 30s Single-Use WebSocket Ticket, 6-Character Harbor Room Creation and Authoritative Fleet Deployment, Sub-100ms Optimistic Broadside Firing with Strict Fog-of-War Filtering and 10x Idempotent Retry Protection, and 60-Second Disconnect/Reconnect State Resync.</desc>
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0b2239"/>
+      <stop offset="100%" stop-color="#06121f"/>
+    </linearGradient>
+    <linearGradient id="headerGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0d7c8d"/>
+      <stop offset="55%" stop-color="#0a568c"/>
+      <stop offset="100%" stop-color="#153a63"/>
+    </linearGradient>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#4ce3df"/>
+    </marker>
+    <marker id="arrowBrass" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#ffcf6e"/>
+    </marker>
+    <marker id="arrowCoral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#ff7a5c"/>
+    </marker>
+    <marker id="arrowEmerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#6ee7b7"/>
+    </marker>
+    <style>
+      .title { font: 700 22px "Plus Jakarta Sans", Inter, system-ui, sans-serif; fill: #fff6e6; }
+      .subtitle { font: 500 13px "Plus Jakarta Sans", Inter, system-ui, sans-serif; fill: #9cf8f8; }
+      .actor-title { font: 700 13px "Plus Jakarta Sans", Inter, system-ui, sans-serif; fill: #fff6e6; text-anchor: middle; }
+      .actor-sub { font: 500 11px "JetBrains Mono", ui-monospace, monospace; fill: #9db9cf; text-anchor: middle; }
+      .phase-label { font: 700 12px "Plus Jakarta Sans", Inter, system-ui, sans-serif; fill: #152a45; letter-spacing: 0.4px; }
+      .msg { font: 600 12px "JetBrains Mono", ui-monospace, monospace; fill: #f0f8ff; }
+      .msg-sub { font: 500 11px "Plus Jakarta Sans", Inter, system-ui, sans-serif; fill: #bdd4e8; }
+      .badge-text { font: 700 11px "JetBrains Mono", ui-monospace, monospace; fill: #071923; text-anchor: middle; }
+      .note-text { font: 600 11px "Plus Jakarta Sans", Inter, system-ui, sans-serif; fill: #ffe69c; }
+      .lifeline { stroke: #2c4a68; stroke-width: 2; stroke-dasharray: 6 6; }
+    </style>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="1280" height="940" rx="18" fill="url(#bgGrad)"/>
+
+  <!-- Header Banner -->
+  <rect x="24" y="20" width="1232" height="68" rx="12" fill="url(#headerGrad)" stroke="#4ce3df" stroke-opacity="0.35"/>
+  <text x="48" y="50" class="title">Broadside Bay — Cross-Machine 2P Security, Fog-of-War &amp; Reconnect Sequence Contract</text>
+  <text x="48" y="72" class="subtitle">.NET 10.0 Clean Architecture + SignalR (/hubs/match) + Angular 20+ Zoneless Signals + Three.js WebGPU · Empirically Verified on .NET 10.0.13</text>
+  <rect x="1040" y="36" width="196" height="34" rx="17" fill="#ffcf6e"/>
+  <text x="1138" y="57" class="badge-text">0/17 COORD LEAKS VERIFIED</text>
+
+  <!-- Actor Columns -->
+  <!-- Col 1: x=140 (Machine A: Angular + Three.js) -->
+  <!-- Col 2: x=420 (.NET 10 WebApi & Auth) -->
+  <!-- Col 3: x=700 (.NET 10 SignalR MatchHub + Actor Lock) -->
+  <!-- Col 4: x=960 (EF Core SQLite / PostgreSQL) -->
+  <!-- Col 5: x=1160 (Machine B: Angular + Three.js) -->
+
+  <!-- Lifelines -->
+  <line x1="140" y1="164" x2="140" y2="906" class="lifeline"/>
+  <line x1="410" y1="164" x2="410" y2="906" class="lifeline"/>
+  <line x1="690" y1="164" x2="690" y2="906" class="lifeline"/>
+  <line x1="940" y1="164" x2="940" y2="906" class="lifeline"/>
+  <line x1="1150" y1="164" x2="1150" y2="906" class="lifeline"/>
+
+  <!-- Actor Header Boxes -->
+  <g transform="translate(32, 104)">
+    <rect width="216" height="58" rx="10" fill="#172a40" stroke="#4ce3df" stroke-width="2"/>
+    <text x="108" y="25" class="actor-title">Machine A · Captain Coral</text>
+    <text x="108" y="44" class="actor-sub">Angular 20+ Signals + Three.js</text>
+  </g>
+  <g transform="translate(302, 104)">
+    <rect width="216" height="58" rx="10" fill="#172a40" stroke="#ffcf6e" stroke-width="2"/>
+    <text x="108" y="25" class="actor-title">.NET 10 Auth &amp; REST API</text>
+    <text x="108" y="44" class="actor-sub">PBKDF2-SHA512 · WS Tickets</text>
+  </g>
+  <g transform="translate(570, 104)">
+    <rect width="240" height="58" rx="10" fill="#172a40" stroke="#ff7a5c" stroke-width="2"/>
+    <text x="120" y="25" class="actor-title">SignalR MatchHub + Lock</text>
+    <text x="120" y="44" class="actor-sub">SemaphoreSlim · FogOfWarProj</text>
+  </g>
+  <g transform="translate(848, 104)">
+    <rect width="184" height="58" rx="10" fill="#172a40" stroke="#6ee7b7" stroke-width="2"/>
+    <text x="92" y="25" class="actor-title">EF Core Persistence</text>
+    <text x="92" y="44" class="actor-sub">SQLite WAL / PostgreSQL</text>
+  </g>
+  <g transform="translate(1048, 104)">
+    <rect width="204" height="58" rx="10" fill="#172a40" stroke="#4ce3df" stroke-width="2"/>
+    <text x="102" y="25" class="actor-title">Machine B · Skipper Finn</text>
+    <text x="102" y="44" class="actor-sub">Angular 20+ Signals + Three.js</text>
+  </g>
+
+  <!-- PHASE 1: Cross-Machine Auth & Single-Use WS Ticket -->
+  <rect x="28" y="182" width="1224" height="148" rx="10" fill="#0f253b" fill-opacity="0.65" stroke="#2c4a68"/>
+  <rect x="40" y="192" width="474" height="24" rx="12" fill="#4ce3df"/>
+  <text x="54" y="208" class="phase-label">PHASE 1 · CROSS-MACHINE AUTH &amp; 30s SINGLE-USE WS TICKET</text>
+
+  <line x1="140" y1="238" x2="402" y2="238" stroke="#4ce3df" stroke-width="2.2" marker-end="url(#arrowTeal)"/>
+  <text x="154" y="232" class="msg">POST /api/auth/login (username, password)</text>
+
+  <line x1="410" y1="258" x2="932" y2="258" stroke="#6ee7b7" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arrowEmerald)"/>
+  <text x="424" y="252" class="msg-sub">Verify PBKDF2-HMAC-SHA512 (310k iters · 88.97ms median · FixedTimeEquals)</text>
+
+  <line x1="410" y1="282" x2="148" y2="282" stroke="#ffcf6e" stroke-width="2" marker-end="url(#arrowBrass)"/>
+  <text x="154" y="276" class="msg">200 OK · HttpOnly SameSite=Lax cookie + 15m JWT + profile</text>
+
+  <line x1="140" y1="308" x2="402" y2="308" stroke="#4ce3df" stroke-width="2.2" marker-end="url(#arrowTeal)"/>
+  <text x="154" y="302" class="msg">POST /api/auth/ws-ticket → 30s single-use nonce (never leaks JWT in WS URL!)</text>
+
+  <line x1="140" y1="324" x2="682" y2="324" stroke="#4ce3df" stroke-width="2" marker-end="url(#arrowTeal)"/>
+  <text x="424" y="318" class="msg-sub">WSS /hubs/match?wsTicket=nonce → atomic TryRemove (replay = 401)</text>
+
+  <!-- PHASE 2: 6-Char Harbor Room & Authoritative Fleet Deploy -->
+  <rect x="28" y="344" width="1224" height="150" rx="10" fill="#0f253b" fill-opacity="0.65" stroke="#2c4a68"/>
+  <rect x="40" y="354" width="510" height="24" rx="12" fill="#ffcf6e"/>
+  <text x="54" y="370" class="phase-label">PHASE 2 · 6-CHAR HARBOR ROOM &amp; AUTHORITATIVE FLEET DEPLOY</text>
+
+  <line x1="140" y1="400" x2="682" y2="400" stroke="#ffcf6e" stroke-width="2.2" marker-end="url(#arrowBrass)"/>
+  <text x="154" y="394" class="msg">CreateRoom() → Harbor Code "QE5-FNH" (31-char alphabet, zero 0/O/1/I/L)</text>
+
+  <line x1="1150" y1="424" x2="698" y2="424" stroke="#4ce3df" stroke-width="2.2" marker-end="url(#arrowTeal)"/>
+  <text x="720" y="418" class="msg">JoinRoom("QE5FNH") via code or /join/QE5FNH link</text>
+
+  <line x1="140" y1="452" x2="682" y2="452" stroke="#6ee7b7" stroke-width="2" marker-end="url(#arrowEmerald)"/>
+  <line x1="1150" y1="452" x2="698" y2="452" stroke="#6ee7b7" stroke-width="2" marker-end="url(#arrowEmerald)"/>
+  <text x="154" y="446" class="msg">DeployFleet(5-4-3-3-2) · server validates bounds + 0 overlap</text>
+  <text x="720" y="446" class="msg">DeployFleet(5-4-3-3-2) → saved private</text>
+
+  <line x1="690" y1="480" x2="148" y2="480" stroke="#ff7a5c" stroke-width="2.2" marker-end="url(#arrowCoral)"/>
+  <line x1="690" y1="480" x2="1142" y2="480" stroke="#ff7a5c" stroke-width="2.2" marker-end="url(#arrowCoral)"/>
+  <text x="162" y="474" class="msg">BattleStarted(SnapshotForA) — 0/17 enemy coords!</text>
+  <text x="710" y="474" class="msg">BattleStarted(SnapshotForB) — per-client send!</text>
+
+  <!-- PHASE 3: Sub-100ms Optimistic Broadside, Fog-of-War & Idempotent Retry -->
+  <rect x="28" y="508" width="1224" height="184" rx="10" fill="#0f253b" fill-opacity="0.65" stroke="#2c4a68"/>
+  <rect x="40" y="518" width="576" height="24" rx="12" fill="#ff7a5c"/>
+  <text x="54" y="534" class="phase-label">PHASE 3 · SUB-100ms OPTIMISTIC FIRE, FOG-OF-WAR &amp; IDEMPOTENT RETRY</text>
+
+  <rect x="44" y="550" width="210" height="32" rx="6" fill="#2b210e" stroke="#ffcf6e"/>
+  <text x="54" y="570" class="note-text">T+0ms: Muzzle flash + 460ms arc</text>
+
+  <line x1="140" y1="598" x2="682" y2="598" stroke="#4ce3df" stroke-width="2.2" marker-end="url(#arrowTeal)"/>
+  <text x="154" y="592" class="msg">FireShot(clientActionId=UUIDv7, expectedTurnSeq=1, J9) [retry safe]</text>
+
+  <line x1="690" y1="622" x2="932" y2="622" stroke="#6ee7b7" stroke-width="2" marker-end="url(#arrowEmerald)"/>
+  <text x="702" y="616" class="msg-sub">Lock MatchSemaphore → Idempotency check → Persist MatchShot</text>
+
+  <line x1="690" y1="648" x2="148" y2="648" stroke="#ffcf6e" stroke-width="2.2" marker-end="url(#arrowBrass)"/>
+  <line x1="690" y1="648" x2="1142" y2="648" stroke="#ffcf6e" stroke-width="2.2" marker-end="url(#arrowBrass)"/>
+  <text x="156" y="642" class="msg">ShotResolved(J9, Hit/Sunk, seq=2) · 0.31ms p95 (in 460ms arc)</text>
+  <text x="720" y="642" class="msg">ShotResolved(J9) → splash/hit VFX + turn update</text>
+
+  <line x1="140" y1="678" x2="682" y2="678" stroke="#ff7a5c" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arrowCoral)"/>
+  <text x="154" y="672" class="msg-sub">Duplicate retry (same clientActionId) → returns cached ShotResolved (isIdempotentReplay=true, 0 double-mutations!)</text>
+
+  <!-- PHASE 4: 60-Second Disconnect / Reconnect & Authoritative SyncMatchState -->
+  <rect x="28" y="706" width="1224" height="196" rx="10" fill="#0f253b" fill-opacity="0.65" stroke="#2c4a68"/>
+  <rect x="40" y="716" width="546" height="24" rx="12" fill="#6ee7b7"/>
+  <text x="54" y="732" class="phase-label">PHASE 4 · 60-SECOND DISCONNECT GRACE &amp; AUTHORITATIVE RESYNC</text>
+
+  <rect x="1048" y="746" width="194" height="28" rx="6" fill="#3d1b18" stroke="#ff7a5c"/>
+  <text x="1060" y="764" class="note-text">Tab reload / Wi-Fi drop!</text>
+
+  <line x1="1150" y1="786" x2="698" y2="786" stroke="#ff7a5c" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrowCoral)"/>
+  <text x="712" y="780" class="msg-sub">OnDisconnectedAsync (3.16ms) → Start 60s Grace Deadline + Pause Turn Timer</text>
+
+  <line x1="690" y1="812" x2="148" y2="812" stroke="#ff7a5c" stroke-width="2.2" marker-end="url(#arrowCoral)"/>
+  <text x="154" y="806" class="msg">OpponentConnectionChanged(state="Reconnecting", graceSecondsRemaining=60)</text>
+
+  <line x1="1150" y1="842" x2="418" y2="842" stroke="#4ce3df" stroke-width="2" marker-end="url(#arrowTeal)"/>
+  <text x="540" y="836" class="msg">POST /api/auth/ws-ticket → fresh 30s nonce + new WS ConnectionId</text>
+
+  <line x1="1150" y1="868" x2="698" y2="868" stroke="#6ee7b7" stroke-width="2.2" marker-end="url(#arrowEmerald)"/>
+  <text x="708" y="862" class="msg">SyncMatchState(matchId, lastTurnSeq) → re-join SignalR group!</text>
+
+  <line x1="690" y1="892" x2="1142" y2="892" stroke="#6ee7b7" stroke-width="2.2" marker-end="url(#arrowEmerald)"/>
+  <line x1="690" y1="892" x2="148" y2="892" stroke="#6ee7b7" stroke-width="2.2" marker-end="url(#arrowEmerald)"/>
+  <text x="156" y="886" class="msg">OpponentConnectionChanged("Connected") · timer resumes</text>
+  <text x="708" y="886" class="msg">Full Sanitized Snapshot (3.35ms · 0 leaks!)</text>
+</svg>

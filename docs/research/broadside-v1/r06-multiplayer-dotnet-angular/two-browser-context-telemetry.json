@@ -1,0 +1,21 @@
+{
+  "generatedAt": "2026-12-24T09:30:51.361Z",
+  "dotnetVersion": "10.0.13",
+  "contextAViewport": "1280x800",
+  "contextBViewport": "360x800",
+  "distinctAccountsIsolated": true,
+  "httpOnlyCookieHiddenFromJs": true,
+  "cookieSurvivedHardReload": true,
+  "browserAToDotNetToBrowserBBroadcastMs": 8.8,
+  "hardReloadToHydratedSignalRMs": 526.06,
+  "oldConnIdB": "uTlkuwvTa5dUgCdf2LKAsQ",
+  "newConnIdB": "xF7KQMzyGFTVZUXr3Td2-Q",
+  "connectionIdRotatedOnReload": true,
+  "hydratedTurnSeqAfterReload": 3,
+  "wsFramesCapturedA": 9,
+  "wsFramesCapturedB": 7,
+  "leakedUnhitEnemyCellsInBrowserWsA": 0,
+  "postReloadLiveShotReceivedByB": true,
+  "consoleOrPageErrors": 0,
+  "allPassed": true
+}

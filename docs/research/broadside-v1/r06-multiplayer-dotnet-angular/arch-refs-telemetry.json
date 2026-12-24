@@ -1,0 +1,1780 @@
+{
+  "study": "r06-multiplayer-dotnet-angular",
+  "startedAt": "2026-12-24T09:21:13.944Z",
+  "finishedAt": "2026-12-24T09:22:05.120Z",
+  "totalAttempts": 23,
+  "verifiedHttp200Captures": 21,
+  "distinctVerifiedSources": 19,
+  "skippedGatedCount": 0,
+  "skippedGated": [],
+  "results": [
+    {
+      "id": "dotnet10-signalr-auth",
+      "category": "dotnet-signalr",
+      "label": "Microsoft Learn — SignalR Auth & Authorization (.NET 10)",
+      "url": "https://learn.microsoft.com/en-us/aspnet/core/signalr/authn-and-authz?view=aspnetcore-10.0",
+      "viewport": "1280x800",
+      "capturedAt": "2026-12-24T09:21:14.023Z",
+      "status": 200,
+      "gated": false,
+      "gateReason": null,
+      "finalUrl": "https://learn.microsoft.com/en-us/aspnet/core/signalr/authn-and-authz?view=aspnetcore-10.0",
+      "title": "SignalR authentication and authorization | Microsoft Learn",
+      "screenshot": "screenshots/dotnet10-signalr-auth-1280.png",
+      "metrics": {
+        "overflowX": 0,
+        "wordCount": 3091,
+        "headings": [
+          "Authentication and authorization in ASP.NET Core SignalR",
+          "In this article",
+          "Authenticate users connecting to a SignalR hub",
+          "User and role changes during the connection lifetime",
+          "Cookie authentication",
+          "Bearer token authentication",
+          "Authentication refresh",
+          "Cookies versus bearer tokens",
+          "Windows authentication",
+          "Use claims to customize identity handling"
+        ],
+        "aboveFoldButtons": [
+          {
+            "text": "Accept",
+            "w": 150,
+            "h": 36
+          },
+          {
+            "text": "Reject",
+            "w": 150,
+            "h": 36
+          },
+          {
+            "text": "Manage cookies",
+            "w": 150,
+            "h": 36
+          },
+          {
+            "text": "Documentation",
+            "w": 129,
+            "h": 53
+          },
+          {
+            "text": "Training & Labs",
+            "w": 129,
+            "h": 53
+          },
+          {
+            "text": "Q&A",
+            "w": 64,
+            "h": 53
+          },
+          {
+            "text": "Topics",
+            "w": 71,
+            "h": 53
+          },
+          {
+            "text": "",
+            "w": 40,
+            "h": 36
+          },
+          {
+            "text": "Languages",
+            "w": 99,
+            "h": 53
+          },
+          {
+            "text": "Workloads",
+            "w": 98,
+            "h": 53
+          },
+          {
+            "text": "APIs",
+            "w": 59,
+            "h": 53
+          },
+          {
+            "text": "Resources",
+            "w": 95,
+            "h": 53
+          }
+        ],
+        "visibleInputs": [
+          {
+            "type": "text",
+            "placeholder": "Find by title",
+            "w": 226,
+            "h": 32
+          }
+        ],
+        "codeBlocks": 26,
+        "keyExcerpt": "Skip to main content Skip to Ask Learn chat experience We use optional cookies to improve your experience on our websites, such as through social media connections, and to display personalized advertising based on your online activity. If you reject optional cookies, only cookies necessary to provide you the services will be used. You may change your selection by clicking “Manage Cookies” at the bottom of the page. Privacy Statement Third-Party Cookies AcceptRejectManage cookies Learn Documentat"
+      },
+      "error": null
+    },
+    {
+      "id": "dotnet10-signalr-js-client",
+      "category": "dotnet-signalr",
+      "label": "Microsoft Learn — SignalR JS/TS Client & Automatic Reconnect (.NET 10)",
+      "url": "https://learn.microsoft.com/en-us/aspnet/core/signalr/javascript-client?view=aspnetcore-10.0",
+      "viewport": "1280x800",
+      "capturedAt": "2026-12-24T09:21:16.420Z",
+      "status": 200,
+      "gated": false,
+      "gateReason": null,
+      "finalUrl": "https://learn.microsoft.com/en-us/aspnet/core/signalr/javascript-client?view=aspnetcore-10.0",
+      "title": "ASP.NET Core SignalR JavaScript client | Microsoft Learn",
+      "screenshot": "screenshots/dotnet10-signalr-js-client-1280.png",
+      "metrics": {
+        "overflowX": 0,
+        "wordCount": 2536,
+        "headings": [
+          "ASP.NET Core SignalR JavaScript client",
+          "In this article",
+          "Install the SignalR client package",
+          "Install with npm",
+          "Use a CDN",
+          "Install with LibMan",
+          "Connect to a hub",
+          "Cross-origin connections (CORS)",
+          "Call hub methods from the client",
+          "Call client methods from the hub"
+        ],
+        "aboveFoldButtons": [
+          {
+            "text": "Accept",
+            "w": 150,
+            "h": 36
+          },
+          {
+            "text": "Reject",
+            "w": 150,
+            "h": 36
+          },
+          {
+            "text": "Manage cookies",
+            "w": 150,
+            "h": 36
+          },
+          {
+            "text": "Documentation",
+            "w": 129,
+            "h": 53
+          },
+          {
+            "text": "Training & Labs",
+            "w": 129,
+            "h": 53
+          },
+          {
+            "text": "Q&A",
+            "w": 64,
+            "h": 53
+          },
+          {
+            "text": "Topics",
+            "w": 71,
+            "h": 53
+          },
+          {
+            "text": "",
+            "w": 40,
+            "h": 36
+          },
+          {
+            "text": "Languages",
+            "w": 99,
+            "h": 53
+          },
+          {
+            "text": "Workloads",
+            "w": 98,
+            "h": 53
+          },
+          {
+            "text": "APIs",
+            "w": 59,
+            "h": 53
+          },
+          {
+            "text": "Resources",
+            "w": 95,
+            "h": 53
+          }
+        ],
+        "visibleInputs": [
+          {
+            "type": "text",
+            "placeholder": "Find by title",
+            "w": 226,
+            "h": 32
+          }
+        ],
+        "codeBlocks": 21,
+        "keyExcerpt": "Skip to main content Skip to Ask Learn chat experience We use optional cookies to improve your experience on our websites, such as through social media connections, and to display personalized advertising based on your online activity. If you reject optional cookies, only cookies necessary to provide you the services will be used. You may change your selection by clicking “Manage Cookies” at the bottom of the page. Privacy Statement Third-Party Cookies AcceptRejectManage cookies Learn Documentat"
+      },
+      "error": null
+    },
+    {
+      "id": "dotnet10-signalr-groups",
+      "category": "dotnet-signalr",
+      "label": "Microsoft Learn — SignalR Groups & Connection Management (.NET 10)",
+      "url": "https://learn.microsoft.com/en-us/aspnet/core/signalr/groups?view=aspnetcore-10.0",
+      "viewport": "1280x800",
+      "capturedAt": "2026-12-24T09:21:19.008Z",
+      "status": 200,
+      "gated": false,
+      "gateReason": null,
+      "finalUrl": "https://learn.microsoft.com/en-us/aspnet/core/signalr/groups?view=aspnetcore-10.0",
+      "title": "Manage users and groups in SignalR | Microsoft Learn",
+      "screenshot": "screenshots/dotnet10-signalr-groups-1280.png",
+      "metrics": {
+        "overflowX": 0,
+        "wordCount": 881,
+        "headings": [
+          "Manage users and groups in SignalR",
+          "In this article",
+          "Users in SignalR",
+          "Groups in SignalR",
+          "Add or remove connections from a group",
+          "Related content",
+          "Feedback",
+          "Additional resources",
+          "In this article",
+          "Ask Learn"
+        ],
+        "aboveFoldButtons": [
+          {
+            "text": "Accept",
+            "w": 150,
+            "h": 36
+          },
+          {
+            "text": "Reject",
+            "w": 150,
+            "h": 36
+          },
+          {
+            "text": "Manage cookies",
+            "w": 150,
+            "h": 36
+          },
+          {
+            "text": "Documentation",
+            "w": 129,
+            "h": 53
+          },
+          {
+            "text": "Training & Labs",
+            "w": 129,
+            "h": 53
+          },
+          {
+            "text": "Q&A",
+            "w": 64,
+            "h": 53
+          },
+          {
+            "text": "Topics",
+            "w": 71,
+            "h": 53
+          },
+          {
+            "text": "",
+            "w": 40,
+            "h": 36
+          },
+          {
+            "text": "Languages",
+            "w": 99,
+            "h": 53
+          },
+          {
+            "text": "Workloads",
+            "w": 98,
+            "h": 53
+          },
+          {
+            "text": "APIs",
+            "w": 59,
+            "h": 53
+          },
+          {
+            "text": "Resources",
+            "w": 95,
+            "h": 53
+          }
+        ],
+        "visibleInputs": [
+          {
+            "type": "text",
+            "placeholder": "Find by title",
+            "w": 226,
+            "h": 32
+          }
+        ],
+        "codeBlocks": 2,
+        "keyExcerpt": "Skip to main content Skip to Ask Learn chat experience We use optional cookies to improve your experience on our websites, such as through social media connections, and to display personalized advertising based on your online activity. If you reject optional cookies, only cookies necessary to provide you the services will be used. You may change your selection by clicking “Manage Cookies” at the bottom of the page. Privacy Statement Third-Party Cookies AcceptRejectManage cookies Learn Documentat"
+      },
+      "error": null
+    },
+    {
+      "id": "dotnet10-signalr-hubs",
+      "category": "dotnet-signalr",
+      "label": "Microsoft Learn — Strongly-Typed SignalR Hubs (.NET 10)",
+      "url": "https://learn.microsoft.com/en-us/aspnet/core/signalr/hubs?view=aspnetcore-10.0",
+      "viewport": "1280x800",
+      "capturedAt": "2026-12-24T09:21:21.621Z",
+      "status": 200,
+      "gated": false,
+      "gateReason": null,
+      "finalUrl": "https://learn.microsoft.com/en-us/aspnet/core/signalr/hubs?view=aspnetcore-10.0",
+      "title": "Use hubs in ASP.NET Core SignalR | Microsoft Learn",
+      "screenshot": "screenshots/dotnet10-signalr-hubs-1280.png",
+      "metrics": {
+        "overflowX": 0,
+        "wordCount": 3296,
+        "headings": [
+          "Use hubs in ASP.NET Core SignalR",
+          "In this article",
+          "Configure SignalR hubs",
+          "Create and use hubs",
+          "Accept cancellation in a hub method",
+          "Use 'Context' object properties and methods",
+          "Use 'Clients' object properties and methods",
+          "Send messages to clients",
+          "Use strongly typed hubs",
+          "Request client results"
+        ],
+        "aboveFoldButtons": [
+          {
+            "text": "Accept",
+            "w": 150,
+            "h": 36
+          },
+          {
+            "text": "Reject",
+            "w": 150,
+            "h": 36
+          },
+          {
+            "text": "Manage cookies",
+            "w": 150,
+            "h": 36
+          },
+          {
+            "text": "Documentation",
+            "w": 129,
+            "h": 53
+          },
+          {
+            "text": "Training & Labs",
+            "w": 129,
+            "h": 53
+          },
+          {
+            "text": "Q&A",
+            "w": 64,
+            "h": 53
+          },
+          {
+            "text": "Topics",
+            "w": 71,
+            "h": 53
+          },
+          {
+            "text": "",
+            "w": 40,
+            "h": 36
+          },
+          {
+            "text": "Languages",
+            "w": 99,
+            "h": 53
+          },
+          {
+            "text": "Workloads",
+            "w": 98,
+            "h": 53
+          },
+          {
+            "text": "APIs",
+            "w": 59,
+            "h": 53
+          },
+          {
+            "text": "Resources",
+            "w": 95,
+            "h": 53
+          }
+        ],
+        "visibleInputs": [
+          {
+            "type": "text",
+            "placeholder": "Find by title",
+            "w": 226,
+            "h": 32
+          }
+        ],
+        "codeBlocks": 27,
+        "keyExcerpt": "Skip to main content Skip to Ask Learn chat experience We use optional cookies to improve your experience on our websites, such as through social media connections, and to display personalized advertising based on your online activity. If you reject optional cookies, only cookies necessary to provide you the services will be used. You may change your selection by clicking “Manage Cookies” at the bottom of the page. Privacy Statement Third-Party Cookies AcceptRejectManage cookies Learn Documentat"
+      },
+      "error": null
+    },
+    {
+      "id": "dotnet10-whats-new",
+      "category": "dotnet-signalr",
+      "label": "Microsoft Learn — What's New in ASP.NET Core 10.0",
+      "url": "https://learn.microsoft.com/en-us/aspnet/core/release-notes/aspnetcore-10.0",
+      "viewport": "1280x800",
+      "capturedAt": "2026-12-24T09:21:24.808Z",
+      "status": 200,
+      "gated": false,
+      "gateReason": null,
+      "finalUrl": "https://learn.microsoft.com/en-us/aspnet/core/release-notes/aspnetcore-10.0?view=aspnetcore-11.0",
+      "title": "What's new in ASP.NET Core in .NET 10 | Microsoft Learn",
+      "screenshot": "screenshots/dotnet10-whats-new-1280.png",
+      "metrics": {
+        "overflowX": 0,
+        "wordCount": 12448,
+        "headings": [
+          "What's new in ASP.NET Core in .NET 10",
+          "In this article",
+          "Blazor",
+          "New and updated Blazor Web App security samples",
+          "QuickGrid RowClass parameter",
+          "Blazor script as static web asset",
+          "Route template highlights",
+          "NavigateTo no longer scrolls to the top for same-page navigations",
+          "Reconnection UI component added to the Blazor Web App project template",
+          "Ignore the query string and fragment when using NavLinkMatch.All"
+        ],
+        "aboveFoldButtons": [
+          {
+            "text": "Accept",
+            "w": 150,
+            "h": 36
+          },
+          {
+            "text": "Reject",
+            "w": 150,
+            "h": 36
+          },
+          {
+            "text": "Manage cookies",
+            "w": 150,
+            "h": 36
+          },
+          {
+            "text": "Documentation",
+            "w": 129,
+            "h": 53
+          },
+          {
+            "text": "Training & Labs",
+            "w": 129,
+            "h": 53
+          },
+          {
+            "text": "Q&A",
+            "w": 64,
+            "h": 53
+          },
+          {
+            "text": "Topics",
+            "w": 71,
+            "h": 53
+          },
+          {
+            "text": "",
+            "w": 40,
+            "h": 36
+          },
+          {
+            "text": "Languages",
+            "w": 99,
+            "h": 53
+          },
+          {
+            "text": "Workloads",
+            "w": 98,
+            "h": 53
+          },
+          {
+            "text": "APIs",
+            "w": 59,
+            "h": 53
+          },
+          {
+            "text": "Resources",
+            "w": 95,
+            "h": 53
+          }
+        ],
+        "visibleInputs": [
+          {
+            "type": "text",
+            "placeholder": "Find by title",
+            "w": 226,
+            "h": 32
+          }
+        ],
+        "codeBlocks": 73,
+        "keyExcerpt": "Skip to main content Skip to Ask Learn chat experience We use optional cookies to improve your experience on our websites, such as through social media connections, and to display personalized advertising based on your online activity. If you reject optional cookies, only cookies necessary to provide you the services will be used. You may change your selection by clicking “Manage Cookies” at the bottom of the page. Privacy Statement Third-Party Cookies AcceptRejectManage cookies Learn Documentat"
+      },
+      "error": null
+    },
+    {
+      "id": "dotnet10-identity-security",
+      "category": "dotnet-security",
+      "label": "Microsoft Learn — ASP.NET Core Identity & Password Hasher (.NET 10)",
+      "url": "https://learn.microsoft.com/en-us/aspnet/core/security/authentication/identity?view=aspnetcore-10.0",
+      "viewport": "1280x800",
+      "capturedAt": "2026-12-24T09:21:27.504Z",
+      "status": 200,
+      "gated": false,
+      "gateReason": null,
+      "finalUrl": "https://learn.microsoft.com/en-us/aspnet/core/security/authentication/identity?view=aspnetcore-10.0&tabs=visual-studio",
+      "title": "Introduction to Identity on ASP.NET Core | Microsoft Learn",
+      "screenshot": "screenshots/dotnet10-identity-security-1280.png",
+      "metrics": {
+        "overflowX": 0,
+        "wordCount": 2969,
+        "headings": [
+          "Introduction to Identity on ASP.NET Core",
+          "In this article",
+          "Create a Blazor Web App with authentication",
+          "Create a Razor Pages app with authentication",
+          "Create an MVC app with authentication",
+          "Apply migrations",
+          "Test Register and Login",
+          "View the Identity database",
+          "Configure Identity services",
+          "ASP.NET Core Identity metrics"
+        ],
+        "aboveFoldButtons": [
+          {
+            "text": "Accept",
+            "w": 150,
+            "h": 36
+          },
+          {
+            "text": "Reject",
+            "w": 150,
+            "h": 36
+          },
+          {
+            "text": "Manage cookies",
+            "w": 150,
+            "h": 36
+          },
+          {
+            "text": "Documentation",
+            "w": 129,
+            "h": 53
+          },
+          {
+            "text": "Training & Labs",
+            "w": 129,
+            "h": 53
+          },
+          {
+            "text": "Q&A",
+            "w": 64,
+            "h": 53
+          },
+          {
+            "text": "Topics",
+            "w": 71,
+            "h": 53
+          },
+          {
+            "text": "",
+            "w": 40,
+            "h": 36
+          },
+          {
+            "text": "Languages",
+            "w": 99,
+            "h": 53
+          },
+          {
+            "text": "Workloads",
+            "w": 98,
+            "h": 53
+          },
+          {
+            "text": "APIs",
+            "w": 59,
+            "h": 53
+          },
+          {
+            "text": "Resources",
+            "w": 95,
+            "h": 53
+          }
+        ],
+        "visibleInputs": [
+          {
+            "type": "text",
+            "placeholder": "Find by title",
+            "w": 226,
+            "h": 32
+          }
+        ],
+        "codeBlocks": 18,
+        "keyExcerpt": "Skip to main content Skip to Ask Learn chat experience We use optional cookies to improve your experience on our websites, such as through social media connections, and to display personalized advertising based on your online activity. If you reject optional cookies, only cookies necessary to provide you the services will be used. You may change your selection by clicking “Manage Cookies” at the bottom of the page. Privacy Statement Third-Party Cookies AcceptRejectManage cookies Learn Documentat"
+      },
+      "error": null
+    },
+    {
+      "id": "angular-signals",
+      "category": "angular",
+      "label": "Angular.dev — Signals Reactivity Guide",
+      "url": "https://angular.dev/guide/signals",
+      "viewport": "1280x800",
+      "capturedAt": "2026-12-24T09:21:30.137Z",
+      "status": 200,
+      "gated": false,
+      "gateReason": null,
+      "finalUrl": "https://angular.dev/guide/signals",
+      "title": "Signals • Overview • Angular",
+      "screenshot": "screenshots/angular-signals-1280.png",
+      "metrics": {
+        "overflowX": 0,
+        "wordCount": 1888,
+        "headings": [
+          "Angular Signals",
+          "On this page",
+          "What are signals?",
+          "Writable signals",
+          "Computed signals",
+          "Reactive contexts",
+          "Asserts the reactive context",
+          "Reading without tracking dependencies",
+          "Reactive context and async operations",
+          "Advanced derivations"
+        ],
+        "aboveFoldButtons": [
+          {
+            "text": "Skip to main content",
+            "w": 156,
+            "h": 35
+          },
+          {
+            "text": "v22",
+            "w": 56,
+            "h": 19
+          },
+          {
+            "text": "Search docs⌘K",
+            "w": 110,
+            "h": 90
+          },
+          {
+            "text": "more_horiz",
+            "w": 110,
+            "h": 29
+          },
+          {
+            "text": "routine",
+            "w": 110,
+            "h": 29
+          },
+          {
+            "text": "Essentials",
+            "w": 240,
+            "h": 38
+          },
+          {
+            "text": "Signals Updated",
+            "w": 240,
+            "h": 39
+          },
+          {
+            "text": "Components",
+            "w": 240,
+            "h": 38
+          },
+          {
+            "text": "Templates",
+            "w": 240,
+            "h": 38
+          },
+          {
+            "text": "Directives",
+            "w": 240,
+            "h": 38
+          },
+          {
+            "text": "Dependency Injection Updated",
+            "w": 240,
+            "h": 62
+          },
+          {
+            "text": "Routing Updated",
+            "w": 240,
+            "h": 39
+          }
+        ],
+        "visibleInputs": [],
+        "codeBlocks": 17,
+        "keyExcerpt": "Skip to main content v22 Search docs ⌘K Docs Tutorials Playground Reference more_horiz routine Introduction What is Angular? Installation Essentials Start coding! 🚀 In-depth Guides Signals Updated Components Templates Directives Dependency Injection Updated Routing Updated Forms Updated HTTP Client Server-side & hybrid-rendering Testing Angular Aria New Internationalization Animations Drag and drop Build with AI Get Started LLM prompts and AI IDE setup Agent Skills New Angular CLI MCP Server se"
+      },
+      "error": null
+    },
+    {
+      "id": "angular-zoneless",
+      "category": "angular",
+      "label": "Angular.dev — Zoneless Change Detection Guide",
+      "url": "https://angular.dev/guide/zoneless",
+      "viewport": "1280x800",
+      "capturedAt": "2026-12-24T09:21:32.689Z",
+      "status": 200,
+      "gated": false,
+      "gateReason": null,
+      "finalUrl": "https://angular.dev/guide/zoneless",
+      "title": "Zoneless • Angular",
+      "screenshot": "screenshots/angular-zoneless-1280.png",
+      "metrics": {
+        "overflowX": 0,
+        "wordCount": 1673,
+        "headings": [
+          "Angular without ZoneJS (Zoneless)",
+          "On this page",
+          "Why use Zoneless?",
+          "Enabling Zoneless in an application",
+          "standalone bootstrap",
+          "NgModule bootstrap",
+          "Removing ZoneJS",
+          "Requirements for Zoneless compatibility",
+          "OnPush-compatible components",
+          "Remove NgZone.onMicrotaskEmpty, NgZone.onUnstable, NgZone.isStable, or NgZone.onStable"
+        ],
+        "aboveFoldButtons": [
+          {
+            "text": "Skip to main content",
+            "w": 156,
+            "h": 35
+          },
+          {
+            "text": "v22",
+            "w": 56,
+            "h": 19
+          },
+          {
+            "text": "Search docs⌘K",
+            "w": 110,
+            "h": 90
+          },
+          {
+            "text": "more_horiz",
+            "w": 110,
+            "h": 29
+          },
+          {
+            "text": "routine",
+            "w": 110,
+            "h": 29
+          },
+          {
+            "text": "Essentials",
+            "w": 240,
+            "h": 38
+          },
+          {
+            "text": "Signals Updated",
+            "w": 240,
+            "h": 39
+          },
+          {
+            "text": "Components",
+            "w": 240,
+            "h": 38
+          },
+          {
+            "text": "Templates",
+            "w": 240,
+            "h": 38
+          },
+          {
+            "text": "Directives",
+            "w": 240,
+            "h": 38
+          },
+          {
+            "text": "Dependency Injection Updated",
+            "w": 240,
+            "h": 62
+          },
+          {
+            "text": "Routing Updated",
+            "w": 240,
+            "h": 39
+          }
+        ],
+        "visibleInputs": [],
+        "codeBlocks": 7,
+        "keyExcerpt": "Skip to main content v22 Search docs ⌘K Docs Tutorials Playground Reference more_horiz routine Introduction What is Angular? Installation Essentials Start coding! 🚀 In-depth Guides Signals Updated Components Templates Directives Dependency Injection Updated Routing Updated Forms Updated HTTP Client Server-side & hybrid-rendering Testing Angular Aria New Internationalization Animations Drag and drop Build with AI Get Started LLM prompts and AI IDE setup Agent Skills New Angular CLI MCP Server se"
+      },
+      "error": null
+    },
+    {
+      "id": "angular-lifecycle",
+      "category": "angular",
+      "label": "Angular.dev — Component Lifecycle & afterNextRender",
+      "url": "https://angular.dev/guide/components/lifecycle",
+      "viewport": "1280x800",
+      "capturedAt": "2026-12-24T09:21:35.052Z",
+      "status": 200,
+      "gated": false,
+      "gateReason": null,
+      "finalUrl": "https://angular.dev/guide/components/lifecycle",
+      "title": "Lifecycle • Angular",
+      "screenshot": "screenshots/angular-lifecycle-1280.png",
+      "metrics": {
+        "overflowX": 0,
+        "wordCount": 1910,
+        "headings": [
+          "Component Lifecycle",
+          "On this page",
+          "Summary",
+          "ngOnInit",
+          "ngOnChanges",
+          "ngOnDestroy",
+          "ngDoCheck",
+          "ngAfterContentInit",
+          "ngAfterContentChecked",
+          "ngAfterViewInit"
+        ],
+        "aboveFoldButtons": [
+          {
+            "text": "Skip to main content",
+            "w": 156,
+            "h": 35
+          },
+          {
+            "text": "v22",
+            "w": 56,
+            "h": 19
+          },
+          {
+            "text": "Search docs⌘K",
+            "w": 110,
+            "h": 90
+          },
+          {
+            "text": "more_horiz",
+            "w": 110,
+            "h": 29
+          },
+          {
+            "text": "routine",
+            "w": 110,
+            "h": 29
+          },
+          {
+            "text": "Essentials",
+            "w": 240,
+            "h": 38
+          },
+          {
+            "text": "Signals Updated",
+            "w": 240,
+            "h": 39
+          },
+          {
+            "text": "Components",
+            "w": 240,
+            "h": 38
+          },
+          {
+            "text": "Templates",
+            "w": 240,
+            "h": 38
+          },
+          {
+            "text": "Directives",
+            "w": 240,
+            "h": 38
+          },
+          {
+            "text": "Dependency Injection Updated",
+            "w": 240,
+            "h": 62
+          },
+          {
+            "text": "Routing Updated",
+            "w": 240,
+            "h": 39
+          }
+        ],
+        "visibleInputs": [],
+        "codeBlocks": 4,
+        "keyExcerpt": "Skip to main content v22 Search docs ⌘K Docs Tutorials Playground Reference more_horiz routine Introduction What is Angular? Installation Essentials Start coding! 🚀 In-depth Guides Signals Updated Components Templates Directives Dependency Injection Updated Routing Updated Forms Updated HTTP Client Server-side & hybrid-rendering Testing Angular Aria New Internationalization Animations Drag and drop Build with AI Get Started LLM prompts and AI IDE setup Agent Skills New Angular CLI MCP Server se"
+      },
+      "error": null
+    },
+    {
+      "id": "angular-http-interceptors",
+      "category": "angular",
+      "label": "Angular.dev — Functional HTTP Interceptors & Auth",
+      "url": "https://angular.dev/guide/http/interceptors",
+      "viewport": "1280x800",
+      "capturedAt": "2026-12-24T09:21:37.435Z",
+      "status": 200,
+      "gated": false,
+      "gateReason": null,
+      "finalUrl": "https://angular.dev/guide/http/interceptors",
+      "title": "Intercepting requests and responses • Angular",
+      "screenshot": "screenshots/angular-http-interceptors-1280.png",
+      "metrics": {
+        "overflowX": 0,
+        "wordCount": 1878,
+        "headings": [
+          "Interceptors",
+          "On this page",
+          "Interceptors",
+          "Defining an interceptor",
+          "Configuring interceptors",
+          "Intercepting response events",
+          "Modifying requests",
+          "Dependency injection in interceptors",
+          "Request and response metadata",
+          "Defining context tokens"
+        ],
+        "aboveFoldButtons": [
+          {
+            "text": "Skip to main content",
+            "w": 156,
+            "h": 35
+          },
+          {
+            "text": "v22",
+            "w": 56,
+            "h": 19
+          },
+          {
+            "text": "Search docs⌘K",
+            "w": 110,
+            "h": 90
+          },
+          {
+            "text": "more_horiz",
+            "w": 110,
+            "h": 29
+          },
+          {
+            "text": "routine",
+            "w": 110,
+            "h": 29
+          },
+          {
+            "text": "Essentials",
+            "w": 240,
+            "h": 38
+          },
+          {
+            "text": "Signals Updated",
+            "w": 240,
+            "h": 39
+          },
+          {
+            "text": "Components",
+            "w": 240,
+            "h": 38
+          },
+          {
+            "text": "Templates",
+            "w": 240,
+            "h": 38
+          },
+          {
+            "text": "Directives",
+            "w": 240,
+            "h": 38
+          },
+          {
+            "text": "Dependency Injection Updated",
+            "w": 240,
+            "h": 62
+          },
+          {
+            "text": "Routing Updated",
+            "w": 240,
+            "h": 39
+          }
+        ],
+        "visibleInputs": [],
+        "codeBlocks": 14,
+        "keyExcerpt": "Skip to main content v22 Search docs ⌘K Docs Tutorials Playground Reference more_horiz routine Introduction What is Angular? Installation Essentials Start coding! 🚀 In-depth Guides Signals Updated Components Templates Directives Dependency Injection Updated Routing Updated Forms Updated HTTP Client Server-side & hybrid-rendering Testing Angular Aria New Internationalization Animations Drag and drop Build with AI Get Started LLM prompts and AI IDE setup Agent Skills New Angular CLI MCP Server se"
+      },
+      "error": null
+    },
+    {
+      "id": "owasp-password-storage",
+      "category": "security-standard",
+      "label": "OWASP — Password Storage Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html",
+      "viewport": "1280x800",
+      "capturedAt": "2026-12-24T09:21:39.779Z",
+      "status": 200,
+      "gated": false,
+      "gateReason": null,
+      "finalUrl": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html",
+      "title": "Password Storage - OWASP Cheat Sheet Series",
+      "screenshot": "screenshots/owasp-password-storage-1280.png",
+      "metrics": {
+        "overflowX": 0,
+        "wordCount": 3477,
+        "headings": [
+          "Password Storage Cheat Sheet¶",
+          "Introduction¶",
+          "Background¶",
+          "Hashing vs Encryption¶",
+          "When Password Hashes Can Be Cracked¶",
+          "Methods for Enhancing Password Storage¶",
+          "Salting¶",
+          "Peppering¶",
+          "Using Work Factors¶",
+          "Password Hashing Algorithms¶"
+        ],
+        "aboveFoldButtons": [
+          {
+            "text": "",
+            "w": 18,
+            "h": 18
+          }
+        ],
+        "visibleInputs": [
+          {
+            "type": "text",
+            "placeholder": "Search",
+            "w": 234,
+            "h": 36
+          }
+        ],
+        "codeBlocks": 0,
+        "keyExcerpt": "Skip to content OWASP Cheat Sheet Series Password Storage Type to start searching OWASP/CheatSheetSeries 34.6k 4.9k OWASP Cheat Sheet Series Introduction Index Alphabetical Index ASVS Index MASVS Index Proactive Controls Index Top 10 Cheatsheets AI-Powered Advertising Systems Security AI Agent Security AML Sanctions AI Agent Payments Abuse Case Access Control Attack Surface Analysis Authentication Authentication Patterns Authorization Authorization Decisions And Output Handling Authorization Pat"
+      },
+      "error": null
+    },
+    {
+      "id": "owasp-session-management",
+      "category": "security-standard",
+      "label": "OWASP — Session Management Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html",
+      "viewport": "1280x800",
+      "capturedAt": "2026-12-24T09:21:41.831Z",
+      "status": 200,
+      "gated": false,
+      "gateReason": null,
+      "finalUrl": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html",
+      "title": "Session Management - OWASP Cheat Sheet Series",
+      "screenshot": "screenshots/owasp-session-management-1280.png",
+      "metrics": {
+        "overflowX": 0,
+        "wordCount": 8872,
+        "headings": [
+          "Session Management Cheat Sheet¶",
+          "Introduction¶",
+          "Session ID Properties¶",
+          "Session ID Name Fingerprinting¶",
+          "Session ID Entropy¶",
+          "Session ID Length¶",
+          "Session ID Content (or Value)¶",
+          "Session Management Implementation¶",
+          "Built-in Session Management Implementations¶",
+          "Server-Side Session Token Storage¶"
+        ],
+        "aboveFoldButtons": [
+          {
+            "text": "",
+            "w": 18,
+            "h": 18
+          }
+        ],
+        "visibleInputs": [
+          {
+            "type": "text",
+            "placeholder": "Search",
+            "w": 234,
+            "h": 36
+          }
+        ],
+        "codeBlocks": 1,
+        "keyExcerpt": "Skip to content OWASP Cheat Sheet Series Session Management Type to start searching OWASP/CheatSheetSeries 34.6k 4.9k OWASP Cheat Sheet Series Introduction Index Alphabetical Index ASVS Index MASVS Index Proactive Controls Index Top 10 Cheatsheets AI-Powered Advertising Systems Security AI Agent Security AML Sanctions AI Agent Payments Abuse Case Access Control Attack Surface Analysis Authentication Authentication Patterns Authorization Authorization Decisions And Output Handling Authorization P"
+      },
+      "error": null
+    },
+    {
+      "id": "ietf-rfc6455-websocket",
+      "category": "security-standard",
+      "label": "IETF RFC 6455 — The WebSocket Protocol",
+      "url": "https://datatracker.ietf.org/doc/html/rfc6455",
+      "viewport": "1280x800",
+      "capturedAt": "2026-12-24T09:21:43.903Z",
+      "status": 200,
+      "gated": false,
+      "gateReason": null,
+      "finalUrl": "https://datatracker.ietf.org/doc/html/rfc6455",
+      "title": "RFC 6455 - The WebSocket Protocol",
+      "screenshot": "screenshots/ietf-rfc6455-websocket-1280.png",
+      "metrics": {
+        "overflowX": 0,
+        "wordCount": 23155,
+        "headings": [
+          "The WebSocket Protocol",
+          "1. Introduction",
+          "1.1. Background",
+          "1.2. Protocol Overview",
+          "1.3. Opening Handshake",
+          "1.4. Closing Handshake",
+          "1.5. Design Philosophy",
+          "1.6. Security Model",
+          "1.7. Relationship to TCP and HTTP",
+          "1.8. Establishing a Connection"
+        ],
+        "aboveFoldButtons": [
+          {
+            "text": "",
+            "w": 44,
+            "h": 31
+          },
+          {
+            "text": "",
+            "w": 32,
+            "h": 31
+          },
+          {
+            "text": "Info",
+            "w": 84,
+            "h": 39
+          },
+          {
+            "text": "Contents",
+            "w": 119,
+            "h": 39
+          },
+          {
+            "text": "Prefs",
+            "w": 93,
+            "h": 39
+          },
+          {
+            "text": "×",
+            "w": 8,
+            "h": 8
+          },
+          {
+            "text": "×",
+            "w": 8,
+            "h": 8
+          },
+          {
+            "text": "Side-by-side",
+            "w": 104,
+            "h": 31
+          },
+          {
+            "text": "Inline",
+            "w": 53,
+            "h": 31
+          }
+        ],
+        "visibleInputs": [],
+        "codeBlocks": 0,
+        "keyExcerpt": "Internet Engineering Task Force (IETF) I. Fette Request for Comments: 6455 Google, Inc. Category: Standards Track A. Melnikov ISSN: 2070-1721 Isode Ltd. December 2011 The WebSocket Protocol Abstract The WebSocket Protocol enables two-way communication between a client running untrusted code in a controlled environment to a remote host that has opted-in to communications from that code. The security model used for this is the origin-based security model commonly used by web browsers. The protocol"
+      },
+      "error": null
+    },
+    {
+      "id": "socketio-recovery-docs",
+      "category": "multiplayer-pattern",
+      "label": "Socket.IO Docs — Connection State Recovery Pattern",
+      "url": "https://socket.io/docs/v4/connection-state-recovery",
+      "viewport": "1280x800",
+      "capturedAt": "2026-12-24T09:21:45.697Z",
+      "status": 200,
+      "gated": false,
+      "gateReason": null,
+      "finalUrl": "https://socket.io/docs/v4/connection-state-recovery",
+      "title": "Connection state recovery | Socket.IO",
+      "screenshot": "screenshots/socketio-recovery-docs-1280.png",
+      "metrics": {
+        "overflowX": 0,
+        "wordCount": 813,
+        "headings": [
+          "Connection state recovery",
+          "Disclaimer​",
+          "Usage​",
+          "skipMiddlewares option​",
+          "Compatibility with existing adapters​",
+          "How it works under the hood​"
+        ],
+        "aboveFoldButtons": [
+          {
+            "text": "",
+            "w": 50,
+            "h": 32
+          },
+          {
+            "text": "Docs",
+            "w": 55,
+            "h": 18
+          },
+          {
+            "text": "Ecosystem",
+            "w": 98,
+            "h": 18
+          },
+          {
+            "text": "About",
+            "w": 62,
+            "h": 18
+          },
+          {
+            "text": "4.x",
+            "w": 40,
+            "h": 18
+          },
+          {
+            "text": "English",
+            "w": 95,
+            "h": 18
+          },
+          {
+            "text": "",
+            "w": 32,
+            "h": 32
+          },
+          {
+            "text": "Search⌘K",
+            "w": 155,
+            "h": 36
+          },
+          {
+            "text": "",
+            "w": 33,
+            "h": 33
+          }
+        ],
+        "visibleInputs": [],
+        "codeBlocks": 8,
+        "keyExcerpt": "Skip to main content Latest blog post (August 2025): Bun engine Socket.IO Docs Server API Client API Ecosystem About 4.x English Search ⌘ K Socket.IO Documentation Introduction How it works Delivery guarantees Connection state recovery Logging and debugging Troubleshooting TypeScript Memory usage Server Client Events Adapters Advanced Migrations Miscellaneous DocumentationConnection state recovery Version: 4.x Connection state recovery Connection state recovery is a feature which allows restorin"
+      },
+      "error": null
+    },
+    {
+      "id": "colyseus-architecture-docs",
+      "category": "multiplayer-pattern",
+      "label": "Colyseus Docs — Authoritative Multiplayer Room & Reconnection",
+      "url": "https://docs.colyseus.io/",
+      "viewport": "1280x800",
+      "capturedAt": "2026-12-24T09:21:47.673Z",
+      "status": 200,
+      "gated": false,
+      "gateReason": null,
+      "finalUrl": "https://docs.colyseus.io/",
+      "title": "Colyseus - Multiplayer Game Framework for Node.js – Colyseus",
+      "screenshot": "screenshots/colyseus-architecture-docs-1280.png",
+      "metrics": {
+        "overflowX": 0,
+        "wordCount": 925,
+        "headings": [
+          "Key Features",
+          "What does it look like?",
+          "Create a server",
+          "Define your Room State",
+          "Create your Room code",
+          "Expose the Room identifier",
+          "Join the Room from the client SDK",
+          "Explore more"
+        ],
+        "aboveFoldButtons": [
+          {
+            "text": "",
+            "w": 32,
+            "h": 32
+          },
+          {
+            "text": "Versions",
+            "w": 75,
+            "h": 21
+          },
+          {
+            "text": "Unity",
+            "w": 176,
+            "h": 33
+          },
+          {
+            "text": "Babylon.js",
+            "w": 176,
+            "h": 33
+          },
+          {
+            "text": "Cocos Creator",
+            "w": 176,
+            "h": 33
+          },
+          {
+            "text": "System",
+            "w": 188,
+            "h": 28
+          },
+          {
+            "text": "",
+            "w": 28,
+            "h": 28
+          },
+          {
+            "text": "Scroll to top",
+            "w": 92,
+            "h": 18
+          }
+        ],
+        "visibleInputs": [
+          {
+            "type": "search",
+            "placeholder": "Search documentation…",
+            "w": 256,
+            "h": 34
+          }
+        ],
+        "codeBlocks": 11,
+        "keyExcerpt": "Colyseus 0.18 is out! 🚀 - Read the migration guide. v0.18 Documentation Roadmap Sponsors Versions ⌘ K GitHub Discord Overview Introduction Getting Started Create a Server Client SDKs TypeScript React Unity MonoGame Godot Defold Construct 3 GameMaker Cocos Creator Haxe Flutter Swift Native SDK (C) Discord Activity WeChat Learn Tutorials Phaser Tutorial Part 1: Basic Player Movement Part 2: Linear Interpolation Part 3: Client Predicted Input Part 4: Fixed Tickrate Unity MMO Demo Shooting Gallery "
+      },
+      "error": null
+    },
+    {
+      "id": "battleship-game-org",
+      "category": "competitor-lobby",
+      "label": "Battleship-Game.org — Cross-Machine Friend Invite Lobby",
+      "url": "https://en.battleship-game.org/",
+      "viewport": "1280x800",
+      "capturedAt": "2026-12-24T09:21:50.265Z",
+      "status": null,
+      "gated": false,
+      "gateReason": null,
+      "finalUrl": null,
+      "title": null,
+      "screenshot": null,
+      "metrics": null,
+      "error": "page.goto: net::ERR_CERT_COMMON_NAME_INVALID at https://en.battleship-game.org/\nCall log:\n  - navigating to \"https://en.battleship-game.org/\", waiting until \"domcontentloaded\"\n"
+    },
+    {
+      "id": "battleship-game-org",
+      "category": "competitor-lobby",
+      "label": "Battleship-Game.org — Cross-Machine Friend Invite Lobby",
+      "url": "https://en.battleship-game.org/",
+      "viewport": "360x800",
+      "capturedAt": "2026-12-24T09:21:51.086Z",
+      "status": null,
+      "gated": false,
+      "gateReason": null,
+      "finalUrl": null,
+      "title": null,
+      "screenshot": null,
+      "metrics": null,
+      "error": "page.goto: net::ERR_CERT_COMMON_NAME_INVALID at https://en.battleship-game.org/\nCall log:\n  - navigating to \"https://en.battleship-game.org/\", waiting until \"domcontentloaded\"\n"
+    },
+    {
+      "id": "papergames-battleship",
+      "category": "competitor-lobby",
+      "label": "PaperGames.io — Online Battleship Multiplayer & Auth Lobby",
+      "url": "https://papergames.io/en/battleship",
+      "viewport": "1280x800",
+      "capturedAt": "2026-12-24T09:21:51.471Z",
+      "status": 200,
+      "gated": false,
+      "gateReason": null,
+      "finalUrl": "https://papergames.io/en/battleship",
+      "title": "Battleships: Battleship Online, Free Online Battleship Game",
+      "screenshot": "screenshots/papergames-battleship-1280.png",
+      "metrics": {
+        "overflowX": 0,
+        "wordCount": 1144,
+        "headings": [
+          "Battleship Online",
+          "Rules of Battleship game online",
+          "Gifts",
+          "Weapons",
+          "Play Battleship online with friends or against the computer",
+          "Similar games",
+          "Battleships strategy: tactics to win",
+          "Maximizing your chances of a hit when starting a game",
+          "Targeting effectively",
+          "Frequently asked questions"
+        ],
+        "aboveFoldButtons": [
+          {
+            "text": "",
+            "w": 29,
+            "h": 34
+          },
+          {
+            "text": "Login",
+            "w": 66,
+            "h": 38
+          },
+          {
+            "text": "",
+            "w": 36,
+            "h": 36
+          },
+          {
+            "text": "Play with a friend",
+            "w": 326,
+            "h": 60
+          },
+          {
+            "text": "",
+            "w": 36,
+            "h": 36
+          },
+          {
+            "text": "Play vs robot",
+            "w": 326,
+            "h": 60
+          },
+          {
+            "text": "",
+            "w": 36,
+            "h": 36
+          },
+          {
+            "text": "Play online with a random player",
+            "w": 326,
+            "h": 70
+          },
+          {
+            "text": "Remove ads",
+            "w": 80,
+            "h": 22
+          },
+          {
+            "text": "",
+            "w": 36,
+            "h": 36
+          }
+        ],
+        "visibleInputs": [
+          {
+            "type": "range",
+            "placeholder": "",
+            "w": 1,
+            "h": 8
+          }
+        ],
+        "codeBlocks": 0,
+        "keyExcerpt": "Login Home Shop Gruppo Create tournament My tournaments Pricing Games Battleship Tic Tac Toe Connect 4 Gomoku Chess Checkers Backgammon Reversi Dots and Boxes Gin Rummy Mancala Cribbage Sudoku Game guides Pricing API Resources Changelog Developers RANKA Battleship Online First to sink all opponent ships wins Play with a friend Play vs robot Create tournament Play online with a random player 1. Val 2815 2. Teresa 1900 3. Japit and I marry in January 1840 4. JAPIT 1840 5. Rob 1825 6. Ant... 1600 7"
+      },
+      "error": null
+    },
+    {
+      "id": "papergames-battleship",
+      "category": "competitor-lobby",
+      "label": "PaperGames.io — Online Battleship Multiplayer & Auth Lobby",
+      "url": "https://papergames.io/en/battleship",
+      "viewport": "360x800",
+      "capturedAt": "2026-12-24T09:21:54.561Z",
+      "status": 200,
+      "gated": false,
+      "gateReason": null,
+      "finalUrl": "https://papergames.io/en/battleship",
+      "title": "Battleships: Battleship Online, Free Online Battleship Game",
+      "screenshot": "screenshots/papergames-battleship-360.png",
+      "metrics": {
+        "overflowX": 0,
+        "wordCount": 1142,
+        "headings": [
+          "Battleship Online",
+          "Rules of Battleship game online",
+          "Gifts",
+          "Weapons",
+          "Play Battleship online with friends or against the computer",
+          "Similar games",
+          "Battleships strategy: tactics to win",
+          "Maximizing your chances of a hit when starting a game",
+          "Targeting effectively",
+          "Frequently asked questions"
+        ],
+        "aboveFoldButtons": [
+          {
+            "text": "Login",
+            "w": 66,
+            "h": 38
+          },
+          {
+            "text": "",
+            "w": 36,
+            "h": 36
+          },
+          {
+            "text": "",
+            "w": 36,
+            "h": 36
+          },
+          {
+            "text": "",
+            "w": 36,
+            "h": 36
+          },
+          {
+            "text": "Play with a friend",
+            "w": 302,
+            "h": 60
+          },
+          {
+            "text": "",
+            "w": 36,
+            "h": 36
+          },
+          {
+            "text": "Play vs robot",
+            "w": 302,
+            "h": 60
+          },
+          {
+            "text": "",
+            "w": 36,
+            "h": 36
+          },
+          {
+            "text": "Play online with a random player",
+            "w": 302,
+            "h": 70
+          },
+          {
+            "text": "",
+            "w": 36,
+            "h": 36
+          }
+        ],
+        "visibleInputs": [
+          {
+            "type": "range",
+            "placeholder": "",
+            "w": 1,
+            "h": 8
+          }
+        ],
+        "codeBlocks": 0,
+        "keyExcerpt": "Login Home Shop Gruppo Create tournament My tournaments Pricing Games Battleship Tic Tac Toe Connect 4 Gomoku Chess Checkers Backgammon Reversi Dots and Boxes Gin Rummy Mancala Cribbage Sudoku Game guides Pricing API Resources Changelog Developers RANKA Battleship Online First to sink all opponent ships wins Play with a friend Play vs robot Create tournament Play online with a random player 1. Val 2815 2. Teresa 1900 3. Japit and I marry in January 1840 4. JAPIT 1840 5. Rob 1825 6. Ant... 1600 7"
+      },
+      "error": null
+    },
+    {
+      "id": "boardgamearena-lobby",
+      "category": "competitor-lobby",
+      "label": "Board Game Arena — Authoritative Tabletop Multiplayer & Reconnect",
+      "url": "https://en.boardgamearena.com/",
+      "viewport": "1280x800",
+      "capturedAt": "2026-12-24T09:21:56.817Z",
+      "status": 200,
+      "gated": false,
+      "gateReason": null,
+      "finalUrl": "https://en.boardgamearena.com/",
+      "title": "Play boardgames online from your browser • Board Game Arena",
+      "screenshot": "screenshots/boardgamearena-lobby-1280.png",
+      "metrics": {
+        "overflowX": 0,
+        "wordCount": 541,
+        "headings": [
+          "Play your favorite boardgames online. Instantly.",
+          "Start in seconds",
+          "Play your way",
+          "Built-in fun",
+          "Find your people",
+          "Games you love. New favorites waiting.",
+          "Strategy Classics",
+          "Modern Favorites",
+          "Family & Party games",
+          "Pick a game"
+        ],
+        "aboveFoldButtons": [
+          {
+            "text": "Ignore",
+            "w": 71,
+            "h": 33
+          },
+          {
+            "text": "English",
+            "w": 60,
+            "h": 70
+          }
+        ],
+        "visibleInputs": [],
+        "codeBlocks": 0,
+        "keyExcerpt": "Your web browser (Chrome 133) has a serious security vulnerability! To get the best possible experience from BGA, please update your browser. Update browser Ignore English log in BOARD GAME ARENA Play your favorite boardgames online. Instantly. Official games. No download. No setup. Play with friends or players worldwide. Start playing free 280K+ Games played every day 1.5K+ Official games 11M+ Players worldwide Start in seconds Open a game and play. No download, no setup. Play your way Join liv"
+      },
+      "error": null
+    },
+    {
+      "id": "jklm-fun-lobby",
+      "category": "competitor-lobby",
+      "label": "JKLM.FUN — Ultra-Fast 4-Char Room Code Multiplayer Lobby",
+      "url": "https://jklm.fun/",
+      "viewport": "1280x800",
+      "capturedAt": "2026-12-24T09:21:59.744Z",
+      "status": 200,
+      "gated": false,
+      "gateReason": null,
+      "finalUrl": "https://jklm.fun/",
+      "title": "JKLM.FUN Party games for PC & Smartphone. BombParty, Master of the Grid, PopSauce & co.",
+      "screenshot": "screenshots/jklm-fun-lobby-1280.png",
+      "metrics": {
+        "overflowX": 0,
+        "wordCount": 687,
+        "headings": [
+          "JKLM.FUN",
+          "Submission form",
+          "Submit words you want to add here (undesired chars will automatically be converted live)",
+          "Submit words you want to remove here (undesired chars will automatically be converted live)"
+        ],
+        "aboveFoldButtons": [
+          {
+            "text": "Guest3225",
+            "w": 230,
+            "h": 41
+          },
+          {
+            "text": "Play",
+            "w": 65,
+            "h": 40
+          },
+          {
+            "text": "Join",
+            "w": 64,
+            "h": 40
+          },
+          {
+            "text": "Refresh",
+            "w": 79,
+            "h": 34
+          }
+        ],
+        "visibleInputs": [
+          {
+            "type": "text",
+            "placeholder": "Room name",
+            "w": 306,
+            "h": 40
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "w": 129,
+            "h": 40
+          },
+          {
+            "type": "search",
+            "placeholder": "Filter...",
+            "w": 183,
+            "h": 34
+          }
+        ],
+        "codeBlocks": 0,
+        "keyExcerpt": "jklm.fun Guest3225 START A NEW ROOM 🕹️ Game Selector Vote on what to play 💣 BombParty Explosive word game 🥤 PopSauce Blind test for your eyes 🌎 Public 🔒 Private Play JOIN A PRIVATE ROOM Code: Join Discord (11251) · Terms of Service · Frequently Asked Questions Play with 328 players in 80 public rooms and 127 private rooms Refresh Chez clem 16 🥤 PopSauce (French) RHWA 🔶 Saria English 8 💣 BombParty (English) HHHM OGKissh's room 6 🥤 PopSauce (English) TEUH 🐤 BirdBot 🇫🇷 5 💣 BombParty (F"
+      },
+      "error": null
+    },
+    {
+      "id": "jklm-fun-lobby",
+      "category": "competitor-lobby",
+      "label": "JKLM.FUN — Ultra-Fast 4-Char Room Code Multiplayer Lobby",
+      "url": "https://jklm.fun/",
+      "viewport": "360x800",
+      "capturedAt": "2026-12-24T09:22:01.514Z",
+      "status": 200,
+      "gated": false,
+      "gateReason": null,
+      "finalUrl": "https://jklm.fun/",
+      "title": "JKLM.FUN Party games for PC & Smartphone. BombParty, Master of the Grid, PopSauce & co.",
+      "screenshot": "screenshots/jklm-fun-lobby-360.png",
+      "metrics": {
+        "overflowX": 0,
+        "wordCount": 685,
+        "headings": [
+          "JKLM.FUN",
+          "Submission form",
+          "Submit words you want to add here (undesired chars will automatically be converted live)",
+          "Submit words you want to remove here (undesired chars will automatically be converted live)"
+        ],
+        "aboveFoldButtons": [
+          {
+            "text": "Guest1263",
+            "w": 198,
+            "h": 36
+          },
+          {
+            "text": "Play",
+            "w": 58,
+            "h": 36
+          },
+          {
+            "text": "Join",
+            "w": 57,
+            "h": 36
+          },
+          {
+            "text": "Refresh",
+            "w": 70,
+            "h": 30
+          }
+        ],
+        "visibleInputs": [
+          {
+            "type": "text",
+            "placeholder": "Room name",
+            "w": 129,
+            "h": 36
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "w": 178,
+            "h": 36
+          }
+        ],
+        "codeBlocks": 0,
+        "keyExcerpt": "jklm.fun Guest1263 START A NEW ROOM 🕹️ Game Selector Vote on what to play 💣 BombParty Explosive word game 🥤 PopSauce Blind test for your eyes 🌎 🔒 Play JOIN A PRIVATE ROOM Code: Join Discord (11251) · Terms of Service · Frequently Asked Questions Play with 328 players in 80 public rooms and 127 private rooms Refresh Chez clem 16 🥤 PopSauce (French) RHWA 🔶 Saria English 8 💣 BombParty (English) HHHM OGKissh's room 6 🥤 PopSauce (English) TEUH 🐤 BirdBot 🇫🇷 5 💣 BombParty (French) CJDU ple"
+      },
+      "error": null
+    },
+    {
+      "id": "colonist-lobby",
+      "category": "competitor-lobby",
+      "label": "Colonist.io — Cross-Machine Web Tabletop Lobby & Reconnect UX",
+      "url": "https://colonist.io/",
+      "viewport": "1280x800",
+      "capturedAt": "2026-12-24T09:22:03.231Z",
+      "status": 200,
+      "gated": false,
+      "gateReason": null,
+      "finalUrl": "https://colonist.io/",
+      "title": "Colonist: Play Settlers of Catan Alternative - Free Online Game",
+      "screenshot": "screenshots/colonist-lobby-1280.png",
+      "metrics": {
+        "overflowX": 0,
+        "wordCount": 24,
+        "headings": [
+          "#1 Free Online Settlers of Catan Alternative",
+          "1v1",
+          "4 Player",
+          "Colonist Rush",
+          "1v1",
+          "4 Player",
+          "Shuffle",
+          "1v1",
+          "4 Player",
+          "Colonist Rush"
+        ],
+        "aboveFoldButtons": [],
+        "visibleInputs": [],
+        "codeBlocks": 0,
+        "keyExcerpt": "#1 Free Online Settlers of Catan Alternative 4,588 online 236,731 games today Play with Friends Play Online EN Rules Privacy © 2026 Colonist, LLC"
+      },
+      "error": null
+    }
+  ]
+}
