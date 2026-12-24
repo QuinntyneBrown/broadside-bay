@@ -1,0 +1,32 @@
+{
+  "edition": "broadside-v1",
+  "slug": "r05-fast-kid-gameplay",
+  "events": [
+    {
+      "at": "2026-12-24T08:59:33.926Z",
+      "note": "Begin"
+    },
+    {
+      "at": "2026-12-24T09:02:43.124Z",
+      "note": "Captured 16 live Playwright screenshots across 11 verified HTTP 200 kid-strategy/party benchmarks (Kahoot, Codenames, Polytopia, Brawl Stars, Clash Royale, Mario Party Jamboree, Clubhouse Games 51, Among Us, Poki Raft Wars, MDN Web Audio, W3C WCAG 2.2) while cleanly skipping 4 Cloudflare/anti-bot gated domains without bypass. Measured Kahoot 288x48px 1-step PIN card (0px overflow), Codenames 264x64px CTA + 3-step text-size switcher, Brawl Stars floating non-verbal Pin comic speech bubble over live battle, and Poki Raft Wars 554.4K likes hampered by Privacy Center modal + portal clutter."
+    },
+    {
+      "at": "2026-12-24T09:08:49.204Z",
+      "note": "Completed supplemental Playwright benchmark captures (6 more HTTP 200 sources: Party Animals, Overcooked AYCE, Wargroove, Jackbox.tv 1280+360, Playroom Kit docs, MDN AudioContext; total 17 verified HTTP 200 sources, cleanly skipping Lichess 403) plus clean cookie-dismissed Supercell Brawl Stars/Clash Royale heroes and interactive mobile ergonomics probes: Kahoot mobile join uses just 32 total words and a 280x48px input; Codenames mobile stacks app upsell above ENTER GAME; CardGames.io Sea Battle lacks a board-level Quick Deploy button, uses 14px-39px sub-44px controls, and blocks battle launch with a sound modal."
+    },
+    {
+      "at": "2026-12-24T09:12:35.781Z",
+      "note": "Built and verified interactive flow-timing-diagram.html (strict BEM + R02 atmosphere-tokens.css, 54/54 WCAG 2.2 AA contrast pairs). Caught & fixed 3 real UX defects via visual/Playwright audit: (1) innerHTML board teardown on mouseenter detached cells mid-click (fixed via persistent 100-node grid updates), (2) coral/brass button hover washed out CTA contrast, (3) short Gantt bars (<100ms) truncated inline text (fixed with smart left/right callouts). Measured 10.5-13.5ms firing anticipation (<100ms SLA), 1,030ms hit & 1,111ms sink choreography, 0.01s Quick Deploy & 0.17s manual smart-snap deploy, 5.33ms Web Audio baseLatency with M-key mute, 3.0s emote anti-spam cooldown, 0 free-text inputs, 0px overflow & 0/46 sub-44px controls across 1280/768/360px."
+    },
+    {
+      "at": "2026-12-24T09:15:35.242Z",
+      "note": "Completed v3->v4 visual hill-climb on flow-timing-diagram.html (stacked 360px mobile header cleanly, tightened Hit+Combo and Ship Sunk Tilt+Flare Gantt callouts using width>=36% inside / left+width>56% left-callout rule). Final Playwright verification passed 4/4 suites (1280px, 768px, 360px, reduced-motion) with 0 errors, 0px overflow, 9/9 images loaded, 0/46 sub-44px controls, 0 free-text inputs, 9.4-11.5ms firing anticipation, 1,026-1,111ms hit/sink choreography, 0.01s Quick Deploy, 0.166s smart-snap deploy, 5.33ms Web Audio baseLatency, and 54/54 WCAG 2.2 AA contrast pairs."
+    },
+    {
+      "at": "2026-12-24T09:15:53.747Z",
+      "note": "End"
+    }
+  ],
+  "target": 15,
+  "finished": "2026-12-24T09:15:53.747Z"
+}

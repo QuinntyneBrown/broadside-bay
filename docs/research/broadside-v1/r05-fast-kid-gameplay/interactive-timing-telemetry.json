@@ -1,0 +1,96 @@
+{
+  "generatedAt": "2026-12-24T09:03:56.850Z",
+  "results": [
+    {
+      "slug": "codenames-room-flow",
+      "url": "https://codenames.game/",
+      "capturedAt": "2026-12-24T09:03:16.137Z",
+      "landingLoadMs": 2788,
+      "hasOneStepEntry": true,
+      "enterToLobbyMs": 2675,
+      "liveRoomUrl": "https://codenames.game/",
+      "totalFlowMs": 5498,
+      "clicksToLiveRoom": 1,
+      "roomSummary": {
+        "title": "Codenames Online",
+        "hasCopyLink": true,
+        "hasFreeTextChat": false,
+        "hasTimerOption": false,
+        "hasCreateRoomBtn": false
+      }
+    },
+    {
+      "slug": "kahoot-mobile-join-ergonomics",
+      "url": "https://kahoot.it/",
+      "capturedAt": "2026-12-24T09:03:21.784Z",
+      "loadMs": 2519,
+      "ergonomics": {
+        "inputWidth": 280,
+        "inputHeight": 48,
+        "inputPlaceholder": "123 4567",
+        "buttonWidth": 1,
+        "buttonHeight": 1,
+        "buttonText": "Jump to main content",
+        "autofocusActive": false,
+        "totalTextWords": 32
+      }
+    },
+    {
+      "slug": "cardgames-seabattle-timing",
+      "url": "https://cardgames.io/seabattle/",
+      "capturedAt": "2026-12-24T09:03:24.354Z",
+      "loadMs": 2450,
+      "placementControls": [
+        {
+          "text": "NOT SURE?\nRandom game",
+          "w": 316,
+          "h": 58,
+          "visible": true
+        },
+        {
+          "text": "CLOSE GAME MENU",
+          "w": 165,
+          "h": 33,
+          "visible": true
+        },
+        {
+          "text": "",
+          "w": 50,
+          "h": 30,
+          "visible": true
+        },
+        {
+          "text": "Ready to start",
+          "w": 170,
+          "h": 39,
+          "visible": true
+        },
+        {
+          "text": "Multiplayer",
+          "w": 80,
+          "h": 28,
+          "visible": true
+        },
+        {
+          "text": "Do Not Sell My Personal Information",
+          "w": 206,
+          "h": 42,
+          "visible": true
+        },
+        {
+          "text": "Accept Cookies",
+          "w": 135,
+          "h": 42,
+          "visible": true
+        },
+        {
+          "text": "",
+          "w": 44,
+          "h": 44,
+          "visible": true
+        }
+      ],
+      "error": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('button:has-text(\"Random\"), button:has-text(\"Shuffle\"), #random-positions, #randomize').first()\n    - locator resolved to <button t"
+    }
+  ]
+}

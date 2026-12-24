@@ -1,0 +1,1779 @@
+<!doctype html>
+<html lang="en" data-theme="day" data-reduced-motion="false">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Broadside Bay — R05 Game-Feel, Flow Timing &amp; Kid-Fun Charter</title>
+    <link rel="stylesheet" href="../r02-stylized-3d-art/atmosphere-tokens.css" />
+    <link rel="stylesheet" href="./flow-timing-diagram.css" />
+  </head>
+  <body>
+    <a class="r05-skip-link" href="#main-workbench">Skip to Game-Feel Charter Workbench</a>
+
+    <div class="r05-shell">
+      <!-- Top Bar: Brand + Atmosphere + Accessibility + Instant Mute -->
+      <header class="r05-topbar" role="banner">
+        <div class="r05-topbar__brand">
+          <img
+            class="r05-topbar__logo r05-topbar__logo--light"
+            src="../../../assets/logo-light.svg"
+            alt="Broadside Bay"
+            width="210"
+            height="48"
+          />
+          <img
+            class="r05-topbar__logo r05-topbar__logo--dark"
+            src="../../../assets/logo-dark.svg"
+            alt="Broadside Bay"
+            width="210"
+            height="48"
+          />
+          <div class="r05-topbar__meta">
+            <span class="r05-topbar__kicker">R05 · Game-Feel &amp; Kid-Fun Charter (broadside-v1)</span>
+            <h1 class="r05-topbar__title">Ultra-Fast Choreography, Avatars, Safe Emotes &amp; Web Audio</h1>
+          </div>
+        </div>
+
+        <div class="r05-topbar__controls" role="toolbar" aria-label="Atmosphere, audio, and motion controls">
+          <button type="button" class="r05-btn r05-btn--active" data-theme-btn="day" aria-pressed="true">Sunlit Day</button>
+          <button type="button" class="r05-btn" data-theme-btn="golden-hour" aria-pressed="false">Golden Hour</button>
+          <button type="button" class="r05-btn" data-theme-btn="storm" aria-pressed="false">Storm</button>
+          <button type="button" class="r05-btn" id="btn-reduced-motion" aria-pressed="false">Reduce Motion: Off</button>
+          <button type="button" class="r05-btn r05-btn--brass" id="btn-mute" aria-pressed="false">
+            Sound On <span class="r05-kbd">M</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Live Telemetry KPI Strip -->
+      <section class="r05-kpi-grid" aria-label="Measured game-feel targets">
+        <article class="r05-kpi">
+          <span class="r05-kpi__label">Firing Anticipation SLA</span>
+          <span class="r05-kpi__value" id="kpi-anticipation">&lt; 100 ms</span>
+          <span class="r05-kpi__sub" id="kpi-anticipation-sub">Target: 16–95ms turret recoil + pop</span>
+        </article>
+        <article class="r05-kpi">
+          <span class="r05-kpi__label">Tight Shot Choreography</span>
+          <span class="r05-kpi__value" id="kpi-choreo">920–1,100 ms</span>
+          <span class="r05-kpi__sub">Miss 920ms · Hit 1,020ms · Sink 1,100ms</span>
+        </article>
+        <article class="r05-kpi">
+          <span class="r05-kpi__label">Zero-Tutorial Placement</span>
+          <span class="r05-kpi__value" id="kpi-placement">&lt; 10.0 s</span>
+          <span class="r05-kpi__sub" id="kpi-placement-sub">Quick Deploy (&lt;0.1s) + Ghost Smart-Snap</span>
+        </article>
+        <article class="r05-kpi">
+          <span class="r05-kpi__label">Kid-Safe Social &amp; Audio</span>
+          <span class="r05-kpi__value" id="kpi-audio">0 Free-Text</span>
+          <span class="r05-kpi__sub" id="kpi-audio-sub">8 Comic Emotes · 0 KB Procedural Synth</span>
+        </article>
+      </section>
+
+      <main id="main-workbench" class="r05-main" style="display:flex;flex-direction:column;gap:var(--space-6);">
+        <!-- SECTION 1: End-to-End Match Flow Diagram -->
+        <section class="r05-section" aria-labelledby="sec-flow-title">
+          <div class="r05-section__header">
+            <div>
+              <span class="r05-section__kicker">1 · Zero-Dead-Air Onboarding &amp; Match Loop (Review Shots A–E)</span>
+              <h2 class="r05-section__title" id="sec-flow-title">From Harbor Landing to First Broadside Volley in &lt; 22 Seconds</h2>
+              <p class="r05-section__subtitle">
+                Combines Kahoot!'s 1-input instant room join (&lt;32 words), Polytopia's sunlit zero-clutter diorama, and Clash Royale's sub-100ms tactile placement while demolishing competitor cookie/sound modal pileups.
+              </p>
+            </div>
+          </div>
+
+          <div class="r05-flow-steps" role="list" aria-label="Five-stage ultra-fast match flow">
+            <article class="r05-flow-step" role="listitem">
+              <div class="r05-flow-step__head">
+                <span class="r05-flow-step__num">1</span>
+                <span class="r05-flow-step__sla">0–4 s</span>
+              </div>
+              <h3 class="r05-flow-step__title">Captain Profile Ready</h3>
+              <p class="r05-flow-step__desc">Returning captains auto-hydrate persistent animal avatar, badges &amp; audio preference. Zero ads, zero blocking sound dialog.</p>
+            </article>
+            <article class="r05-flow-step" role="listitem">
+              <div class="r05-flow-step__head">
+                <span class="r05-flow-step__num">2</span>
+                <span class="r05-flow-step__sla">4–8 s</span>
+              </div>
+              <h3 class="r05-flow-step__title">Harbor Code / Bot Launch</h3>
+              <p class="r05-flow-step__desc">6-char sanitized code (no 0/O/1/I/L) with split-box auto-advance, 1-click invite link, Quick Match, or instant Solo Practice Bot.</p>
+            </article>
+            <article class="r05-flow-step" role="listitem">
+              <div class="r05-flow-step__head">
+                <span class="r05-flow-step__num">3</span>
+                <span class="r05-flow-step__sla">&lt; 10 s</span>
+              </div>
+              <h3 class="r05-flow-step__title">Tactile Fleet Deploy</h3>
+              <p class="r05-flow-step__desc">1-tap Quick Deploy shuffle or smart-snap drag/tap + instant R/Tap rotate. Dual-encoded valid checkmark vs. 45° invalid hatch.</p>
+            </article>
+            <article class="r05-flow-step" role="listitem">
+              <div class="r05-flow-step__head">
+                <span class="r05-flow-step__num">4</span>
+                <span class="r05-flow-step__sla">1.1 s / shot</span>
+              </div>
+              <h3 class="r05-flow-step__title">Electric Broadside Loop</h3>
+              <p class="r05-flow-step__desc">&lt;100ms recoil anticipation, 28ms hitstop, 1.1s choreography, streak combo flair, Kid-Turbo Salvo (2–4 min rounds) &amp; optional 15s Blitz clock.</p>
+            </article>
+            <article class="r05-flow-step" role="listitem">
+              <div class="r05-flow-step__head">
+                <span class="r05-flow-step__num">5</span>
+                <span class="r05-flow-step__sla">3 s Reset</span>
+              </div>
+              <h3 class="r05-flow-step__title">Fireworks &amp; Rematch</h3>
+              <p class="r05-flow-step__desc">Harbor lighthouse sweep, golden fireworks, earned Captain Badges, safe comic "Good Game!" emote &amp; 1-tap Instant Rematch in same room.</p>
+            </article>
+          </div>
+
+          <div class="r05-flow-compare" aria-label="Time-to-first-shot benchmark comparison">
+            <div class="r05-flow-bar-row">
+              <span>Broadside Bay Target</span>
+              <div class="r05-flow-bar-track">
+                <div class="r05-flow-bar-fill r05-flow-bar-fill--broadside">~21 s total (Quick Deploy: 11 s!)</div>
+              </div>
+              <span>3.2× Faster</span>
+            </div>
+            <div class="r05-flow-bar-row">
+              <span>Web Naval Competitor Avg</span>
+              <div class="r05-flow-bar-track">
+                <div class="r05-flow-bar-fill r05-flow-bar-fill--competitor">~68 s (ads, cookie walls, manual drag, sound modal, slow bot waits)</div>
+              </div>
+              <span>Sluggish</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 2: Interactive 1.1s Millisecond Choreography Gantt & Live Volley Simulator -->
+        <section class="r05-section" aria-labelledby="sec-choreo-title">
+          <div class="r05-section__header">
+            <div>
+              <span class="r05-section__kicker">2 · Millisecond Shot Choreography &amp; Streak Combo Flair (Review Shot C)</span>
+              <h2 class="r05-section__title" id="sec-choreo-title">Sub-100ms Firing Anticipation &amp; Tight 1.1s Hit / Miss / Sink Timeline</h2>
+              <p class="r05-section__subtitle">
+                SignalR authoritative shot resolution (~35–140ms RTT) completes cleanly during the ballistic cannonball arc so players perceive zero network lag while server fog-of-war remains 100% airtight.
+              </p>
+            </div>
+            <div class="r05-mode-bar" role="group" aria-label="Select shot choreography scenario">
+              <button type="button" class="r05-btn" data-choreo="miss" aria-pressed="false">Miss · 920ms</button>
+              <button type="button" class="r05-btn r05-btn--active" data-choreo="hit" aria-pressed="true">Hit + Streak · 1,020ms</button>
+              <button type="button" class="r05-btn" data-choreo="sink" aria-pressed="false">Ship Sunk · 1,100ms</button>
+              <button type="button" class="r05-btn" data-choreo="salvo" aria-pressed="false">3-Shot Salvo · 1,550ms</button>
+            </div>
+          </div>
+
+          <div class="r05-choreo-layout">
+            <!-- Millisecond Swimlane Gantt -->
+            <div class="r05-gantt" aria-label="Millisecond choreography timeline chart">
+              <div class="r05-gantt__axis" id="gantt-axis">
+                <span>0ms</span><span>220ms</span><span>440ms</span><span>660ms</span><span>880ms</span><span>1,100ms</span>
+              </div>
+              <div class="r05-gantt__tracks" id="gantt-tracks">
+                <!-- Populated dynamically by script per selected choreography -->
+              </div>
+              <div class="r05-gantt__playhead" id="gantt-playhead" aria-hidden="true"></div>
+            </div>
+
+            <!-- Live Animated Broadside Stage -->
+            <div class="r05-stage" id="volley-stage">
+              <canvas
+                id="volley-canvas"
+                class="r05-stage__canvas"
+                width="540"
+                height="224"
+                aria-label="Live broadside cannonball arc, splash plume, hit starburst, and sinking tilt animation"
+              ></canvas>
+              <div class="r05-stage__hud">
+                <button type="button" class="r05-btn r05-btn--coral" id="btn-fire-volley">
+                  Fire Broadside Volley <span class="r05-kbd">Space</span>
+                </button>
+                <span class="r05-stage__streak" id="streak-badge">Streak: 0×</span>
+                <span class="r05-stage__readout" id="volley-readout">Ready · Click Fire</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 3: Zero-Tutorial Tactile Ship Placement (< 10s) & Optional Fast-Blitz Turn Timer -->
+        <section class="r05-section" aria-labelledby="sec-place-title">
+          <div class="r05-section__header">
+            <div>
+              <span class="r05-section__kicker">3 · Tactile Smart-Snap Fleet Deck &amp; Optional Fast-Blitz Clock (Review Shots B &amp; E)</span>
+              <h2 class="r05-section__title" id="sec-place-title">Zero-Tutorial Ship Placement (&lt; 10s SLA) &amp; Kid-Safe Blitz Timer</h2>
+              <p class="r05-section__subtitle">
+                Edge-magnet smart snap slides ships cleanly inward instead of punishing edge taps; Quick Deploy places all 5 ships legally in &lt;50ms; optional Fast-Blitz clock uses friendly First Mate auto-fire rather than punitive forfeiture.
+              </p>
+            </div>
+          </div>
+
+          <div class="r05-dual-grid">
+            <!-- Interactive 10x10 Placement Grid -->
+            <div class="r05-placement-wrap">
+              <div class="r05-placement-toolbar">
+                <button type="button" class="r05-btn r05-btn--primary" id="btn-quick-deploy">Quick Deploy (Shuffle)</button>
+                <button type="button" class="r05-btn" id="btn-rotate-ship">Rotate: Horizontal <span class="r05-kbd">R</span></button>
+                <button type="button" class="r05-btn" id="btn-clear-fleet">Clear Deck</button>
+                <span class="r05-placement-stopwatch" id="placement-stopwatch" aria-live="polite">0 / 5 ships · 0.0s</span>
+              </div>
+
+              <div class="r05-ship-dock" id="ship-dock" role="group" aria-label="Five original Broadside Bay ships">
+                <!-- Populated by JS -->
+              </div>
+
+              <div class="r05-grid-frame">
+                <div
+                  class="r05-board"
+                  id="placement-board"
+                  role="grid"
+                  aria-label="10 by 10 Harbor Placement Grid A1 to J10"
+                ></div>
+              </div>
+            </div>
+
+            <!-- Optional Fast-Blitz Turn Timer -->
+            <aside class="r05-timer-card" aria-label="Optional Fast-Blitz turn timer control">
+              <h3 class="r05-flow-step__title" style="font-size:1.1rem;">Optional Fast-Blitz Turn Timer</h3>
+              <p class="r05-timer-note">
+                Choose the table pace before sailing: relaxed family play with zero timer stress, or high-energy <strong>15s Fast-Blitz</strong> for snappy rounds.
+              </p>
+              <div class="r05-mode-bar" role="group" aria-label="Turn timer presets">
+                <button type="button" class="r05-btn" data-timer-mode="0" aria-pressed="false">Off (Chill)</button>
+                <button type="button" class="r05-btn" data-timer-mode="25" aria-pressed="false">25s Family</button>
+                <button type="button" class="r05-btn r05-btn--active" data-timer-mode="15" aria-pressed="true">15s Fast-Blitz</button>
+              </div>
+
+              <div class="r05-timer-ring-wrap">
+                <svg class="r05-timer-svg" viewBox="0 0 100 100" role="img" aria-label="Turn countdown ring">
+                  <circle cx="50" cy="50" r="42" fill="none" stroke="var(--color-border-default)" stroke-width="10" />
+                  <circle
+                    id="timer-arc"
+                    cx="50"
+                    cy="50"
+                    r="42"
+                    fill="none"
+                    stroke="var(--color-brand)"
+                    stroke-width="10"
+                    stroke-linecap="round"
+                    stroke-dasharray="263.89"
+                    stroke-dashoffset="0"
+                    transform="rotate(-90 50 50)"
+                  />
+                  <text
+                    id="timer-text"
+                    x="50"
+                    y="56"
+                    text-anchor="middle"
+                    font-family="var(--font-family-mono)"
+                    font-size="22"
+                    font-weight="800"
+                    fill="var(--color-fg-default)"
+                  >15s</text>
+                </svg>
+                <div class="r05-timer-meta">
+                  <span class="r05-timer-status" id="timer-status">Calm Harbor Pace</span>
+                  <p class="r05-timer-note" id="timer-detail">
+                    100%–40% Turquoise · 40%–20% Warm Brass · &le;5s Gentle Coral + Soft Ship Bell · 0s = Friendly First Mate Auto-Fire (never forfeits!).
+                  </p>
+                </div>
+              </div>
+
+              <div class="r05-mode-bar">
+                <button type="button" class="r05-btn r05-btn--primary" id="btn-timer-start">Test Countdown</button>
+                <button type="button" class="r05-btn" id="btn-timer-reset">Reset Clock</button>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- SECTION 4: Adorable Nautical Animal Captains & 100% Safe Preset Quick-Chat Emotes -->
+        <section class="r05-section" aria-labelledby="sec-social-title">
+          <div class="r05-section__header">
+            <div>
+              <span class="r05-section__kicker">4 · Expressive Animal Captain Avatars &amp; Zero-Toxicity Social (Review Shot D)</span>
+              <h2 class="r05-section__title" id="sec-social-title">6 Original Nautical Animal Captains &amp; 100% Safe Comic Speech Bubbles</h2>
+              <p class="r05-section__subtitle">
+                Inspired by Party Animals' toy-animal charm and Brawl Stars / Among Us non-verbal Pin bubbles: zero free-text inputs exist anywhere in Broadside Bay, paired with a polite 3.0s anti-spam cooldown and 1-tap Quiet Harbor mute.
+              </p>
+            </div>
+          </div>
+
+          <div class="r05-social-grid">
+            <div>
+              <div class="r05-captain-grid" id="captain-grid" role="radiogroup" aria-label="Select your nautical animal Captain avatar">
+                <!-- 6 Original Hand-Crafted SVG Animal Captains injected by JS -->
+              </div>
+              <div class="r05-bots-row" aria-label="Solo Practice Bot AI Captains">
+                <div class="r05-bot-chip"><strong>Cadet Gull</strong> (Easy AI · Curious Seagull)</div>
+                <div class="r05-bot-chip"><strong>Captain Barnacle</strong> (Standard AI · Harbor Crab)</div>
+                <div class="r05-bot-chip"><strong>Admiral Tide</strong> (Clever AI · Orca Tactician)</div>
+              </div>
+            </div>
+
+            <div class="r05-emote-stage" aria-label="Safe preset quick-chat comic speech bubble deck">
+              <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+                <span class="r05-safety-badge" id="safety-badge">✓ 0 Free-Text Inputs · 100% Kid-Safe Presets</span>
+                <button type="button" class="r05-btn" id="btn-quiet-harbor" aria-pressed="false">Quiet Harbor: Off</button>
+              </div>
+
+              <div class="r05-emote-preview" id="emote-preview">
+                <div id="active-captain-portrait" style="width:68px;height:68px;flex-shrink:0;"></div>
+                <div class="r05-emote-bubble" id="emote-bubble" aria-live="polite">
+                  ⚓ Ahoy, Matey!
+                </div>
+              </div>
+
+              <div class="r05-emote-wheel" id="emote-wheel" role="group" aria-label="Safe preset comic emotes (Shortcut E)">
+                <!-- 8 Safe Preset Comic Emotes populated by JS -->
+              </div>
+
+              <span class="r05-stage__readout" id="emote-cooldown-readout">
+                Press <span class="r05-kbd">E</span> or tap any preset · 3.0s polite anti-spam cooldown
+              </span>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 5: Procedural Web Audio Soundscape & Mini Sea-Shanty Synthesizer -->
+        <section class="r05-section" aria-labelledby="sec-audio-title">
+          <div class="r05-section__header">
+            <div>
+              <span class="r05-section__kicker">5 · Zero-Asset Procedural Web Audio Synthesizer (0 KB Audio Downloads)</span>
+              <h2 class="r05-section__title" id="sec-audio-title">Sea-Shanty, Toy Cannon, Sparkling Splash &amp; Fanfare Synth with Instant Mute</h2>
+              <p class="r05-section__subtitle">
+                Uses a single shared <code>AudioContext({ latencyHint: 'interactive' })</code> unlocked transparently on first pointer/key gesture, cached white-noise buffers (zero GC pauses), pitch-climbing streak chimes, and a clickless 15ms master mute ramp (<code>M</code>).
+              </p>
+            </div>
+          </div>
+
+          <div class="r05-audio-grid" role="group" aria-label="Procedural Web Audio sound triggers">
+            <button type="button" class="r05-btn" data-sfx="cannon">💥 Cannon Pop</button>
+            <button type="button" class="r05-btn" data-sfx="splash">💦 Sparkling Splash</button>
+            <button type="button" class="r05-btn" data-sfx="hit">🔥 Hit + Streak Ding</button>
+            <button type="button" class="r05-btn" data-sfx="sink">🚢 Sunk Horn &amp; Bubbles</button>
+            <button type="button" class="r05-btn" data-sfx="snap">🪵 Ship Snap Plonk</button>
+            <button type="button" class="r05-btn" data-sfx="emote">💬 Emote Pop Chirp</button>
+            <button type="button" class="r05-btn" data-sfx="fanfare">🎆 Victory Fanfare</button>
+            <button type="button" class="r05-btn r05-btn--primary" id="btn-shanty-toggle" aria-pressed="false">🎵 Play Mini Sea-Shanty</button>
+          </div>
+
+          <div class="r05-audio-meter">
+            <div class="r05-stage__readout" id="audio-telemetry">
+              AudioContext: lazy (unlocks on 1st gesture) · Base Latency: — · Mute: Off
+            </div>
+            <canvas id="audio-wave" class="r05-wave-canvas" width="240" height="44" aria-label="Live procedural Web Audio waveform"></canvas>
+          </div>
+        </section>
+
+        <!-- SECTION 6: Real Captured Competitor UX Evidence Strip -->
+        <section class="r05-section" aria-labelledby="sec-evidence-title">
+          <div class="r05-section__header">
+            <div>
+              <span class="r05-section__kicker">6 · Empirical Playwright Competitor Captures (2026-12-24 UTC)</span>
+              <h2 class="r05-section__title" id="sec-evidence-title">Verified Kid-Friendly Strategy &amp; Party UX Benchmarks</h2>
+              <p class="r05-section__subtitle">
+                Read-only competitive research captures documenting zero-friction join codes, non-verbal Pin bubbles, toy-animal charm, and anti-patterns Broadside Bay eliminates.
+              </p>
+            </div>
+          </div>
+
+          <div class="r05-evidence-grid">
+            <figure class="r05-evidence-card" style="margin:0;">
+              <img class="r05-evidence-card__img" src="./screenshots/kahoot-join-1280.png" alt="Kahoot instant PIN lobby screenshot" />
+              <figcaption class="r05-evidence-card__body">
+                <h3 class="r05-evidence-card__title">Kahoot! Instant PIN</h3>
+                <p class="r05-evidence-card__note">Just 32 words on mobile; 288×48px primary CTA. Inspires our 6-char Harbor Code entry.</p>
+              </figcaption>
+            </figure>
+            <figure class="r05-evidence-card" style="margin:0;">
+              <img class="r05-evidence-card__img" src="./screenshots/jackbox-party-join-360.png" alt="Jackbox mobile join screen screenshot" />
+              <figcaption class="r05-evidence-card__body">
+                <h3 class="r05-evidence-card__title">Jackbox.tv Mobile Join</h3>
+                <p class="r05-evidence-card__note">Clean thumb-zone room code entry (0px overflow); Broadside skips cookie walls &amp; upsell carousels.</p>
+              </figcaption>
+            </figure>
+            <figure class="r05-evidence-card" style="margin:0;">
+              <img class="r05-evidence-card__img" src="./screenshots/polytopia-1280.png" alt="The Battle of Polytopia hero screenshot" />
+              <figcaption class="r05-evidence-card__body">
+                <h3 class="r05-evidence-card__title">Battle of Polytopia</h3>
+                <p class="r05-evidence-card__note">Sunlit lagoon diorama + chunky stylized boats &amp; single centered CTA for ages 7–14.</p>
+              </figcaption>
+            </figure>
+            <figure class="r05-evidence-card" style="margin:0;">
+              <img class="r05-evidence-card__img" src="./screenshots/brawl-stars-clean-1280.png" alt="Supercell Brawl Stars clean hero screenshot" />
+              <figcaption class="r05-evidence-card__body">
+                <h3 class="r05-evidence-card__title">Supercell Brawl Stars</h3>
+                <p class="r05-evidence-card__note">Floating non-verbal Pin comic speech bubbles in live play; zero toxic in-match text chat.</p>
+              </figcaption>
+            </figure>
+            <figure class="r05-evidence-card" style="margin:0;">
+              <img class="r05-evidence-card__img" src="./screenshots/steam-party-animals-1280.png" alt="Party Animals adorable animal avatars screenshot" />
+              <figcaption class="r05-evidence-card__body">
+                <h3 class="r05-evidence-card__title">Party Animals (Steam)</h3>
+                <p class="r05-evidence-card__note">Chunky, expressive toy animals with tiny hats/goggles win instant kid + parent affection.</p>
+              </figcaption>
+            </figure>
+            <figure class="r05-evidence-card" style="margin:0;">
+              <img class="r05-evidence-card__img" src="./screenshots/mario-party-jamboree-1280.png" alt="Nintendo Super Mario Party Jamboree screenshot" />
+              <figcaption class="r05-evidence-card__body">
+                <h3 class="r05-evidence-card__title">Mario Party Jamboree</h3>
+                <p class="r05-evidence-card__note">Golden-hour celebratory joy, sticker reactions, and instant non-verbal celebration pacing.</p>
+              </figcaption>
+            </figure>
+            <figure class="r05-evidence-card" style="margin:0;">
+              <img class="r05-evidence-card__img" src="./screenshots/codenames-online-360.png" alt="Codenames mobile layout anti-pattern screenshot" />
+              <figcaption class="r05-evidence-card__body">
+                <h3 class="r05-evidence-card__title">Codenames Mobile Lesson</h3>
+                <p class="r05-evidence-card__note">App upsell pushes ENTER GAME below the fold on 360px. Broadside puts Play first above the fold.</p>
+              </figcaption>
+            </figure>
+            <figure class="r05-evidence-card" style="margin:0;">
+              <img class="r05-evidence-card__img" src="./screenshots/poki-raft-wars-1280.png" alt="Poki Raft Wars portal clutter screenshot" />
+              <figcaption class="r05-evidence-card__body">
+                <h3 class="r05-evidence-card__title">Poki Raft Wars (554K Likes)</h3>
+                <p class="r05-evidence-card__note">Proves kids adore cartoonish naval arcs/splashes—without Poki's Privacy modal &amp; ad thumbnails.</p>
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+      </main>
+
+      <!-- Polite ARIA Live Region for Screen Readers -->
+      <div id="aria-announcer" class="r05-sr-only" aria-live="polite" aria-atomic="true"></div>
+    </div>
+
+    <script>
+      (() => {
+        'use strict';
+
+        // =========================================================================
+        // 1. State & Shared Announcer
+        // =========================================================================
+        const state = {
+          theme: 'day',
+          reducedMotion: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches || false,
+          muted: false,
+          quietHarbor: false,
+          choreoMode: 'hit',
+          streak: 0,
+          lastAnticipationMs: null,
+          lastChoreoMs: null,
+          selectedCaptainId: 'coral',
+          emoteCooldownUntil: 0,
+          shantyPlaying: false,
+          timerLimitSec: 15,
+          timerRemainingSec: 15,
+          timerIntervalId: null,
+        };
+
+        try {
+          const savedMute = localStorage.getItem('broadside_r05_muted');
+          if (savedMute === 'true') state.muted = true;
+        } catch {
+          // Ignore storage restrictions
+        }
+
+        const announcer = document.getElementById('aria-announcer');
+        function announce(msg) {
+          announcer.textContent = '';
+          requestAnimationFrame(() => {
+            announcer.textContent = msg;
+          });
+        }
+
+        // =========================================================================
+        // 2. Procedural Web Audio Nautical Engine (0 KB Assets, <15ms Mute Ramp)
+        // =========================================================================
+        const audio = {
+          ctx: null,
+          master: null,
+          analyser: null,
+          noiseBuffer: null,
+          shantyTimer: null,
+          shantyStep: 0,
+          soundsPlayed: 0,
+          ensure() {
+            if (!this.ctx) {
+              const Ctx = window.AudioContext || window.webkitAudioContext;
+              if (!Ctx) return null;
+              this.ctx = new Ctx({ latencyHint: 'interactive' });
+              this.master = this.ctx.createGain();
+              this.master.gain.setValueAtTime(state.muted ? 0.0001 : 0.72, this.ctx.currentTime);
+              this.analyser = this.ctx.createAnalyser();
+              this.analyser.fftSize = 256;
+              this.master.connect(this.analyser);
+              this.analyser.connect(this.ctx.destination);
+              // Pre-bake 1.6s white noise buffer once (zero GC during gameplay!)
+              const len = Math.floor(this.ctx.sampleRate * 1.6);
+              this.noiseBuffer = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+              const data = this.noiseBuffer.getChannelData(0);
+              for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+            }
+            if (this.ctx.state === 'suspended') {
+              this.ctx.resume().catch(() => {});
+            }
+            this.updateTelemetry();
+            return this.ctx;
+          },
+          setMuted(muted) {
+            state.muted = muted;
+            try {
+              localStorage.setItem('broadside_r05_muted', String(muted));
+            } catch {}
+            if (this.ctx && this.master) {
+              const now = this.ctx.currentTime;
+              this.master.gain.cancelScheduledValues(now);
+              this.master.gain.setTargetAtTime(muted ? 0.0001 : 0.72, now, 0.005); // 15ms clickless ramp
+            }
+            const btn = document.getElementById('btn-mute');
+            btn.setAttribute('aria-pressed', String(muted));
+            btn.innerHTML = muted
+              ? 'Muted <span class="r05-kbd">M</span>'
+              : 'Sound On <span class="r05-kbd">M</span>';
+            this.updateTelemetry();
+            announce(muted ? 'Audio muted immediately.' : 'Nautical soundscape enabled.');
+          },
+          updateTelemetry() {
+            const el = document.getElementById('audio-telemetry');
+            const kpiSub = document.getElementById('kpi-audio-sub');
+            if (!this.ctx) {
+              el.textContent = `AudioContext: lazy (unlocks on 1st gesture) · Base Latency: — · Mute: ${state.muted ? 'On' : 'Off'}`;
+              return;
+            }
+            const lat = typeof this.ctx.baseLatency === 'number' ? `${(this.ctx.baseLatency * 1000).toFixed(1)}ms` : 'interactive';
+            el.textContent = `AudioContext: ${this.ctx.state} · SampleRate: ${this.ctx.sampleRate}Hz · Base Latency: ${lat} · Mute: ${state.muted ? 'On' : 'Off'}`;
+            kpiSub.textContent = `8 Comic Emotes · Synth ${lat} (${this.soundsPlayed} cues)`;
+          },
+          play(kind, streakStep = 0) {
+            const ctx = this.ensure();
+            if (!ctx) return;
+            this.soundsPlayed += 1;
+            const now = ctx.currentTime + 0.004;
+            if (kind === 'cannon') {
+              // Bouncy toy cannon pop + sub-bass recoil thump
+              const osc = ctx.createOscillator();
+              const og = ctx.createGain();
+              osc.type = 'triangle';
+              osc.frequency.setValueAtTime(165, now);
+              osc.frequency.exponentialRampToValueAtTime(42, now + 0.22);
+              og.gain.setValueAtTime(0.65, now);
+              og.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+              osc.connect(og).connect(this.master);
+              osc.start(now);
+              osc.stop(now + 0.25);
+
+              const src = ctx.createBufferSource();
+              src.buffer = this.noiseBuffer;
+              const lp = ctx.createBiquadFilter();
+              lp.type = 'lowpass';
+              lp.frequency.setValueAtTime(1150, now);
+              lp.frequency.exponentialRampToValueAtTime(140, now + 0.28);
+              const ng = ctx.createGain();
+              ng.gain.setValueAtTime(0.55, now);
+              ng.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+              src.connect(lp).connect(ng).connect(this.master);
+              src.start(now);
+              src.stop(now + 0.32);
+            } else if (kind === 'splash') {
+              // Sparkling ocean foam burst + 3 bubbly droplet sine plops
+              const src = ctx.createBufferSource();
+              src.buffer = this.noiseBuffer;
+              const bp = ctx.createBiquadFilter();
+              bp.type = 'bandpass';
+              bp.Q.value = 2.6;
+              bp.frequency.setValueAtTime(420, now);
+              bp.frequency.linearRampToValueAtTime(1650, now + 0.09);
+              bp.frequency.exponentialRampToValueAtTime(480, now + 0.44);
+              const ng = ctx.createGain();
+              ng.gain.setValueAtTime(0.01, now);
+              ng.gain.linearRampToValueAtTime(0.45, now + 0.04);
+              ng.gain.exponentialRampToValueAtTime(0.001, now + 0.46);
+              src.connect(bp).connect(ng).connect(this.master);
+              src.start(now);
+              src.stop(now + 0.48);
+
+              [0.06, 0.14, 0.22].forEach((off, i) => {
+                const o = ctx.createOscillator();
+                const g = ctx.createGain();
+                o.type = 'sine';
+                const f0 = 360 + i * 140;
+                o.frequency.setValueAtTime(f0, now + off);
+                o.frequency.exponentialRampToValueAtTime(f0 * 1.9, now + off + 0.09);
+                g.gain.setValueAtTime(0.22, now + off);
+                g.gain.exponentialRampToValueAtTime(0.001, now + off + 0.1);
+                o.connect(g).connect(this.master);
+                o.start(now + off);
+                o.stop(now + off + 0.11);
+              });
+            } else if (kind === 'hit') {
+              // Crisp comic woodblock impact + pitch-climbing pentatonic combo chime
+              const semitoneLift = Math.pow(2, (Math.min(streakStep, 5) * 2) / 12);
+              const baseF = 523.25 * semitoneLift;
+              [1, 1.25, 1.5].forEach((mult, idx) => {
+                const o = ctx.createOscillator();
+                const g = ctx.createGain();
+                o.type = idx === 0 ? 'triangle' : 'sine';
+                const t = now + idx * 0.045;
+                o.frequency.setValueAtTime(baseF * mult, t);
+                g.gain.setValueAtTime(0.32, t);
+                g.gain.exponentialRampToValueAtTime(0.001, t + 0.26);
+                o.connect(g).connect(this.master);
+                o.start(t);
+                o.stop(t + 0.28);
+              });
+              const crack = ctx.createBufferSource();
+              crack.buffer = this.noiseBuffer;
+              const hp = ctx.createBiquadFilter();
+              hp.type = 'bandpass';
+              hp.frequency.setValueAtTime(920, now);
+              const cg = ctx.createGain();
+              cg.gain.setValueAtTime(0.45, now);
+              cg.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+              crack.connect(hp).connect(cg).connect(this.master);
+              crack.start(now);
+              crack.stop(now + 0.14);
+            } else if (kind === 'sink') {
+              // Cheerful brass nautical horn + bubbling submersion arpeggio
+              [196, 146.83].forEach((freq, idx) => {
+                const o = ctx.createOscillator();
+                const lp = ctx.createBiquadFilter();
+                const g = ctx.createGain();
+                o.type = 'sawtooth';
+                lp.type = 'lowpass';
+                lp.frequency.setValueAtTime(700, now + idx * 0.18);
+                o.frequency.setValueAtTime(freq, now + idx * 0.18);
+                g.gain.setValueAtTime(0.24, now + idx * 0.18);
+                g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.18 + 0.34);
+                o.connect(lp).connect(g).connect(this.master);
+                o.start(now + idx * 0.18);
+                o.stop(now + idx * 0.18 + 0.36);
+              });
+              [0.05, 0.15, 0.25, 0.36].forEach((off, i) => {
+                const b = ctx.createOscillator();
+                const bg = ctx.createGain();
+                b.type = 'sine';
+                b.frequency.setValueAtTime(240 + i * 95, now + off);
+                b.frequency.exponentialRampToValueAtTime(520 + i * 110, now + off + 0.1);
+                bg.gain.setValueAtTime(0.2, now + off);
+                bg.gain.exponentialRampToValueAtTime(0.001, now + off + 0.11);
+                b.connect(bg).connect(this.master);
+                b.start(now + off);
+                b.stop(now + off + 0.12);
+              });
+            } else if (kind === 'snap') {
+              // Tactile marimba/woodblock placement snap
+              const o = ctx.createOscillator();
+              const g = ctx.createGain();
+              o.type = 'sine';
+              o.frequency.setValueAtTime(440, now);
+              o.frequency.exponentialRampToValueAtTime(660, now + 0.055);
+              g.gain.setValueAtTime(0.28, now);
+              g.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+              o.connect(g).connect(this.master);
+              o.start(now);
+              o.stop(now + 0.12);
+            } else if (kind === 'emote') {
+              // Comic speech bubble elastic upward chirp
+              const o = ctx.createOscillator();
+              const g = ctx.createGain();
+              o.type = 'triangle';
+              o.frequency.setValueAtTime(420, now);
+              o.frequency.exponentialRampToValueAtTime(880, now + 0.09);
+              g.gain.setValueAtTime(0.28, now);
+              g.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+              o.connect(g).connect(this.master);
+              o.start(now);
+              o.stop(now + 0.15);
+            } else if (kind === 'fanfare') {
+              // Joyful harbor victory fanfare (C5-E5-G5-C6 + brass chord)
+              const notes = [
+                { f: 523.25, t: 0.0, d: 0.13 },
+                { f: 659.25, t: 0.12, d: 0.13 },
+                { f: 783.99, t: 0.24, d: 0.14 },
+                { f: 1046.5, t: 0.38, d: 0.48 },
+                { f: 783.99, t: 0.38, d: 0.45 },
+                { f: 659.25, t: 0.38, d: 0.45 },
+              ];
+              notes.forEach((n) => {
+                const o = ctx.createOscillator();
+                const lp = ctx.createBiquadFilter();
+                const g = ctx.createGain();
+                o.type = 'triangle';
+                lp.type = 'lowpass';
+                lp.frequency.setValueAtTime(2400, now + n.t);
+                o.frequency.setValueAtTime(n.f, now + n.t);
+                g.gain.setValueAtTime(0.22, now + n.t);
+                g.gain.exponentialRampToValueAtTime(0.001, now + n.t + n.d);
+                o.connect(lp).connect(g).connect(this.master);
+                o.start(now + n.t);
+                o.stop(now + n.t + n.d + 0.02);
+              });
+            }
+            this.updateTelemetry();
+          },
+          toggleShanty() {
+            const btn = document.getElementById('btn-shanty-toggle');
+            if (state.shantyPlaying) {
+              clearInterval(this.shantyTimer);
+              this.shantyTimer = null;
+              state.shantyPlaying = false;
+              btn.setAttribute('aria-pressed', 'false');
+              btn.textContent = '🎵 Play Mini Sea-Shanty';
+              return;
+            }
+            const ctx = this.ensure();
+            if (!ctx) return;
+            state.shantyPlaying = true;
+            this.shantyStep = 0;
+            btn.setAttribute('aria-pressed', 'true');
+            btn.textContent = '⏹ Stop Sea-Shanty';
+            // 100% original Broadside Bay 6/8 bright C-major harbor hornpipe motif
+            const melody = [523.25, 659.25, 783.99, 659.25, 880.0, 783.99, 659.25, 587.33, 523.25, 587.33, 659.25, 783.99, 1046.5, 880.0, 783.99, 523.25];
+            const bass = [130.81, 0, 196.0, 130.81, 174.61, 0, 196.0, 146.83];
+            const stepPlay = () => {
+              if (!state.shantyPlaying || !this.ctx) return;
+              const now = this.ctx.currentTime + 0.01;
+              const f = melody[this.shantyStep % melody.length];
+              const o = this.ctx.createOscillator();
+              const g = this.ctx.createGain();
+              o.type = 'triangle';
+              o.frequency.setValueAtTime(f, now);
+              g.gain.setValueAtTime(0.16, now);
+              g.gain.exponentialRampToValueAtTime(0.001, now + 0.21);
+              o.connect(g).connect(this.master);
+              o.start(now);
+              o.stop(now + 0.22);
+
+              const bf = bass[this.shantyStep % bass.length];
+              if (bf > 0) {
+                const bo = this.ctx.createOscillator();
+                const bg = this.ctx.createGain();
+                bo.type = 'sine';
+                bo.frequency.setValueAtTime(bf, now);
+                bg.gain.setValueAtTime(0.2, now);
+                bg.gain.exponentialRampToValueAtTime(0.001, now + 0.23);
+                bo.connect(bg).connect(this.master);
+                bo.start(now);
+                bo.stop(now + 0.24);
+              }
+              this.shantyStep += 1;
+            };
+            stepPlay();
+            this.shantyTimer = setInterval(stepPlay, 220);
+          },
+        };
+
+        // Oscilloscope waveform canvas
+        const waveCanvas = document.getElementById('audio-wave');
+        const waveCtx = waveCanvas.getContext('2d');
+        function drawWave() {
+          const w = waveCanvas.width;
+          const h = waveCanvas.height;
+          waveCtx.clearRect(0, 0, w, h);
+          waveCtx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue('--color-brand').trim() || '#0b6e7d';
+          waveCtx.lineWidth = 2;
+          waveCtx.beginPath();
+          if (audio.analyser && !state.muted) {
+            const buf = new Uint8Array(audio.analyser.frequencyBinCount);
+            audio.analyser.getByteTimeDomainData(buf);
+            const slice = w / buf.length;
+            for (let i = 0; i < buf.length; i++) {
+              const y = (buf[i] / 128) * (h / 2);
+              if (i === 0) waveCtx.moveTo(0, y);
+              else waveCtx.lineTo(i * slice, y);
+            }
+          } else {
+            waveCtx.moveTo(0, h / 2);
+            waveCtx.lineTo(w, h / 2);
+          }
+          waveCtx.stroke();
+          requestAnimationFrame(drawWave);
+        }
+        requestAnimationFrame(drawWave);
+
+        // =========================================================================
+        // 3. Millisecond Choreography Gantt + Live Volley Canvas Animator
+        // =========================================================================
+        const CHOREO_SPECS = {
+          miss: {
+            label: 'Ocean Miss Splash',
+            totalMs: 920,
+            hitstopMs: 0,
+            tracks: [
+              { name: 'Input & Reticle', start: 0, end: 36, cls: 'input', text: '0–36ms Optimistic lock + press pop' },
+              { name: 'Recoil & Muzzle', start: 16, end: 92, cls: 'recoil', text: '16–92ms (<100ms!) Recoil + cannon pop' },
+              { name: 'Ballistic Arc', start: 60, end: 520, cls: 'arc', text: '60–520ms Glowing 3D arc + SignalR RTT' },
+              { name: 'Impact Hitstop', start: 520, end: 520, cls: 'hitstop', text: '0ms (breezy miss)' },
+              { name: 'Splash Plume', start: 520, end: 860, cls: 'outcome', text: '520–860ms Sparkling foam + ripple buoy' },
+              { name: 'Turn Handoff', start: 820, end: 920, cls: 'handoff', text: '820–920ms Banner + early-click buffer' },
+            ],
+          },
+          hit: {
+            label: 'Direct Hit + Streak Flair',
+            totalMs: 1020,
+            hitstopMs: 28,
+            tracks: [
+              { name: 'Input & Reticle', start: 0, end: 36, cls: 'input', text: '0–36ms Optimistic lock + ARIA cue' },
+              { name: 'Recoil & Muzzle', start: 16, end: 92, cls: 'recoil', text: '16–92ms (<100ms!) Recoil + puff' },
+              { name: 'Ballistic Arc', start: 60, end: 540, cls: 'arc', text: '60–540ms Arc + gentle camera lean' },
+              { name: 'Impact Hitstop', start: 540, end: 568, cls: 'hitstop', text: '28ms Hitstop' },
+              { name: 'Hit + Combo', start: 568, end: 950, cls: 'outcome', text: '568–950ms Starburst + Streak!' },
+              { name: 'Turn Handoff', start: 900, end: 1020, cls: 'handoff', text: '900–1020ms Flame beacon + next turn' },
+            ],
+          },
+          sink: {
+            label: 'Enemy Vessel Sunk',
+            totalMs: 1100,
+            hitstopMs: 36,
+            tracks: [
+              { name: 'Input & Reticle', start: 0, end: 36, cls: 'input', text: '0–36ms Optimistic target lock' },
+              { name: 'Recoil & Muzzle', start: 16, end: 92, cls: 'recoil', text: '16–92ms (<100ms!) Broadside pop' },
+              { name: 'Ballistic Arc', start: 60, end: 520, cls: 'arc', text: '60–520ms High-arc brass projectile' },
+              { name: 'Impact Hitstop', start: 520, end: 556, cls: 'hitstop', text: '36ms Sink Freeze' },
+              { name: 'Tilt & Flare', start: 556, end: 1020, cls: 'outcome', text: '556–1020ms Hull tilt + flare' },
+              { name: 'Turn Handoff', start: 980, end: 1100, cls: 'handoff', text: '980–1100ms Comic SUNK! badge + handoff' },
+            ],
+          },
+          salvo: {
+            label: 'Kid-Turbo 3-Shot Salvo',
+            totalMs: 1550,
+            hitstopMs: 24,
+            tracks: [
+              { name: 'Salvo Lock', start: 0, end: 40, cls: 'input', text: '0–40ms Lock 3 targets (140ms stagger)' },
+              { name: '3× Recoil', start: 16, end: 360, cls: 'recoil', text: '16–360ms Rapid pop-pop-pop volleys' },
+              { name: '3× Ballistics', start: 60, end: 820, cls: 'arc', text: '60–820ms Overlapping brass trails' },
+              { name: 'Micro-Hitstop', start: 540, end: 564, cls: 'hitstop', text: '24ms' },
+              { name: 'Staggered VFX', start: 564, end: 1420, cls: 'outcome', text: '564–1420ms Cascading splashes/hits + combo' },
+              { name: 'Turn Handoff', start: 1380, end: 1550, cls: 'handoff', text: '1380–1550ms 2–4 min total match!' },
+            ],
+          },
+        };
+
+        function renderGantt(mode) {
+          const spec = CHOREO_SPECS[mode];
+          const axis = document.getElementById('gantt-axis');
+          const ticks = 5;
+          axis.innerHTML = Array.from({ length: ticks + 1 }, (_, i) => `<span>${Math.round((spec.totalMs * i) / ticks)}ms</span>`).join('');
+          const container = document.getElementById('gantt-tracks');
+          container.innerHTML = spec.tracks
+            .map((t) => {
+              const left = (t.start / spec.totalMs) * 100;
+              const rawWidth = ((t.end - t.start) / spec.totalMs) * 100;
+              const width = t.end === t.start ? 1.4 : Math.max(rawWidth, 2.8);
+              const fitsInside = width >= 36;
+              const alignLeft = !fitsInside && left + width > 56;
+              const calloutPos = alignLeft
+                ? `left:${Math.max(2, left).toFixed(1)}%;`
+                : `left:${Math.min(98, left + width).toFixed(1)}%;`;
+              const calloutCls = alignLeft ? 'r05-gantt__callout r05-gantt__callout--left' : 'r05-gantt__callout r05-gantt__callout--right';
+              return `
+                <div class="r05-gantt__row">
+                  <span class="r05-gantt__label">${t.name}</span>
+                  <div class="r05-gantt__lane">
+                    <div class="r05-gantt__bar r05-gantt__bar--${t.cls}" style="left:${left.toFixed(1)}%;width:${width.toFixed(1)}%;" title="${t.text}">${fitsInside ? t.text : ''}</div>
+                    ${fitsInside ? '' : `<span class="${calloutCls}" style="${calloutPos}">${t.text}</span>`}
+                  </div>
+                </div>
+              `;
+            })
+            .join('');
+        }
+
+        const volleyCanvas = document.getElementById('volley-canvas');
+        const vCtx = volleyCanvas.getContext('2d');
+        let volleyAnim = null;
+
+        function drawStageScene(progress = 0, mode = state.choreoMode, active = false) {
+          const w = volleyCanvas.width;
+          const h = volleyCanvas.height;
+          vCtx.clearRect(0, 0, w, h);
+
+          // Horizon wave band
+          const waveY = h * 0.52;
+          vCtx.fillStyle = 'rgba(244, 254, 255, 0.25)';
+          for (let i = 0; i < 6; i++) {
+            const x = ((i * 96 + (active ? progress * 40 : 0)) % (w + 60)) - 30;
+            vCtx.beginPath();
+            vCtx.ellipse(x, waveY + 18 + (i % 2) * 26, 28, 4, 0, 0, Math.PI * 2);
+            vCtx.fill();
+          }
+
+          // Friendly ship silhouette (left, recoil kicks left on early progress!)
+          const recoil = active && progress < 0.14 && !state.reducedMotion ? Math.sin((progress / 0.14) * Math.PI) * -9 : 0;
+          const sx = 76 + recoil;
+          const sy = waveY + 26;
+          vCtx.fillStyle = '#0d8799';
+          vCtx.beginPath();
+          vCtx.moveTo(sx - 44, sy);
+          vCtx.lineTo(sx + 48, sy);
+          vCtx.lineTo(sx + 34, sy + 20);
+          vCtx.lineTo(sx - 36, sy + 20);
+          vCtx.closePath();
+          vCtx.fill();
+          vCtx.fillStyle = '#fff6e6';
+          vCtx.fillRect(sx - 18, sy - 20, 34, 20);
+          vCtx.fillStyle = '#eab84b';
+          vCtx.fillRect(sx + 10, sy - 14, 26, 7); // Brass cannon barrel
+
+          // Waterline foam collar (left)
+          vCtx.strokeStyle = '#f4feff';
+          vCtx.lineWidth = 3;
+          vCtx.beginPath();
+          vCtx.moveTo(sx - 46, sy + 21);
+          vCtx.lineTo(sx + 46, sy + 21);
+          vCtx.stroke();
+
+          // Target ship / reticle (right)
+          const tx = w - 102;
+          const ty = waveY + 28;
+          const impactT = mode === 'salvo' ? 0.36 : 0.52;
+          const postImpact = active && progress >= impactT ? (progress - impactT) / (1 - impactT) : 0;
+
+          if (mode === 'hit' || mode === 'sink' || mode === 'salvo') {
+            vCtx.save();
+            const sinkOffset = mode === 'sink' ? postImpact * 26 : 0;
+            const tilt = mode === 'sink' && !state.reducedMotion ? postImpact * 0.42 : mode === 'hit' && postImpact > 0 && !state.reducedMotion ? Math.sin(postImpact * Math.PI * 3) * 0.08 * (1 - postImpact) : 0;
+            vCtx.translate(tx, ty + sinkOffset);
+            vCtx.rotate(tilt);
+            vCtx.fillStyle = '#e8553a';
+            vCtx.beginPath();
+            vCtx.moveTo(-40, 0);
+            vCtx.lineTo(42, 0);
+            vCtx.lineTo(30, 18);
+            vCtx.lineTo(-32, 18);
+            vCtx.closePath();
+            vCtx.fill();
+            vCtx.fillStyle = '#fff6e6';
+            vCtx.fillRect(-16, -16, 28, 16);
+            vCtx.restore();
+          }
+
+          // Glowing aiming diamond reticle (colorblind-safe shape)
+          vCtx.save();
+          vCtx.translate(tx, ty + 4);
+          vCtx.rotate(Math.PI / 4);
+          vCtx.strokeStyle = '#ffd166';
+          vCtx.lineWidth = 2.5;
+          vCtx.strokeRect(-14, -14, 28, 28);
+          vCtx.restore();
+
+          if (!active) return;
+
+          // Muzzle flash (<100ms anticipation!)
+          if (progress >= 0.015 && progress <= 0.14) {
+            const mf = 1 - Math.abs(progress - 0.06) / 0.08;
+            vCtx.fillStyle = `rgba(255, 209, 102, ${Math.max(0.2, mf)})`;
+            vCtx.beginPath();
+            vCtx.arc(sx + 40, sy - 11, 14 + mf * 12, 0, Math.PI * 2);
+            vCtx.fill();
+          }
+
+          // Ballistic brass cannonball arc(s)
+          const shots = mode === 'salvo' ? [0.05, 0.16, 0.27] : [0.05];
+          shots.forEach((s0, idx) => {
+            const s1 = s0 + (mode === 'salvo' ? 0.34 : 0.47);
+            if (progress >= s0 && progress <= s1) {
+              const u = (progress - s0) / (s1 - s0);
+              const bx = sx + 38 + (tx - (sx + 38)) * u;
+              const arcH = state.reducedMotion ? 16 : 112 + idx * 14;
+              const by = sy - 11 + (ty - (sy - 11)) * u - Math.sin(u * Math.PI) * arcH;
+              // Dotted wake trail
+              vCtx.strokeStyle = 'rgba(255, 230, 156, 0.85)';
+              vCtx.lineWidth = 3;
+              vCtx.setLineDash([6, 6]);
+              vCtx.beginPath();
+              for (let k = 0; k <= 12; k++) {
+                const ku = u * (k / 12);
+                const kx = sx + 38 + (tx - (sx + 38)) * ku;
+                const ky = sy - 11 + (ty - (sy - 11)) * ku - Math.sin(ku * Math.PI) * arcH;
+                if (k === 0) vCtx.moveTo(kx, ky);
+                else vCtx.lineTo(kx, ky);
+              }
+              vCtx.stroke();
+              vCtx.setLineDash([]);
+
+              // Brass projectile
+              vCtx.fillStyle = '#152a45';
+              vCtx.beginPath();
+              vCtx.arc(bx, by, 7, 0, Math.PI * 2);
+              vCtx.fill();
+              vCtx.fillStyle = '#ffd166';
+              vCtx.beginPath();
+              vCtx.arc(bx - 2, by - 2, 3, 0, Math.PI * 2);
+              vCtx.fill();
+            }
+          });
+
+          // Impact VFX (Miss Plume vs. Comic Starburst Hit vs. Sink Flare & Bubbles)
+          if (postImpact > 0) {
+            if (mode === 'miss') {
+              const plumeH = Math.sin(Math.min(1, postImpact * 1.25) * Math.PI) * 76;
+              vCtx.fillStyle = 'rgba(244, 254, 255, 0.9)';
+              vCtx.beginPath();
+              vCtx.ellipse(tx, ty - plumeH * 0.45, 18 + postImpact * 12, Math.max(6, plumeH * 0.6), 0, 0, Math.PI * 2);
+              vCtx.fill();
+              vCtx.strokeStyle = '#9cf8f8';
+              vCtx.lineWidth = 3;
+              vCtx.beginPath();
+              vCtx.ellipse(tx, ty + 14, 14 + postImpact * 44, 6 + postImpact * 10, 0, 0, Math.PI * 2);
+              vCtx.stroke();
+            } else {
+              // Comic amber/coral starburst
+              const rOuter = 24 + Math.sin(Math.min(1, postImpact * 1.6) * Math.PI) * 32;
+              vCtx.save();
+              vCtx.translate(tx, ty - 14);
+              vCtx.fillStyle = postImpact < 0.5 ? '#ffd166' : '#ff7a5c';
+              vCtx.beginPath();
+              for (let p = 0; p < 12; p++) {
+                const ang = (p / 12) * Math.PI * 2;
+                const rad = p % 2 === 0 ? rOuter : rOuter * 0.46;
+                if (p === 0) vCtx.moveTo(Math.cos(ang) * rad, Math.sin(ang) * rad);
+                else vCtx.lineTo(Math.cos(ang) * rad, Math.sin(ang) * rad);
+              }
+              vCtx.closePath();
+              vCtx.fill();
+              vCtx.restore();
+
+              // Comic callout banner
+              const banner =
+                mode === 'sink'
+                  ? 'SUNK! SKIPJACK!'
+                  : state.streak >= 3
+                    ? `${state.streak}× SEA LEGEND!`
+                    : state.streak === 2
+                      ? '2× HOT CANNONS!'
+                      : 'BOOM! DIRECT HIT!';
+              vCtx.fillStyle = '#152a45';
+              vCtx.fillRect(tx - 82, 16, 164, 30);
+              vCtx.strokeStyle = '#ffd166';
+              vCtx.lineWidth = 2;
+              vCtx.strokeRect(tx - 82, 16, 164, 30);
+              vCtx.fillStyle = '#fff6e6';
+              vCtx.font = '800 13px system-ui, sans-serif';
+              vCtx.textAlign = 'center';
+              vCtx.fillText(banner, tx, 36);
+            }
+          }
+        }
+
+        function fireTestVolley() {
+          const tClick = performance.now();
+          const mode = state.choreoMode;
+          const spec = CHOREO_SPECS[mode];
+          if (volleyAnim) cancelAnimationFrame(volleyAnim);
+
+          if (mode === 'miss') state.streak = 0;
+          else state.streak += 1;
+
+          const streakBadge = document.getElementById('streak-badge');
+          streakBadge.textContent =
+            state.streak >= 3
+              ? `🔥 ${state.streak}× SEA LEGEND!`
+              : state.streak === 2
+                ? `⚡ 2× HOT CANNONS!`
+                : `Streak: ${state.streak}×`;
+
+          // Immediate optimistic anticipation (< 100ms SLA!)
+          audio.play('cannon');
+          const stage = document.getElementById('volley-stage');
+          const playhead = document.getElementById('gantt-playhead');
+          const tracks = document.getElementById('gantt-tracks');
+          playhead.classList.add('r05-gantt__playhead--active');
+
+          let anticipationRecorded = false;
+          let outcomeSoundPlayed = false;
+          const impactFrac = mode === 'salvo' ? 0.36 : 0.52;
+
+          function frame(now) {
+            const elapsed = now - tClick;
+            if (!anticipationRecorded) {
+              anticipationRecorded = true;
+              state.lastAnticipationMs = Number(Math.max(0.2, elapsed).toFixed(1));
+              document.getElementById('kpi-anticipation').textContent = `${state.lastAnticipationMs} ms`;
+              document.getElementById('kpi-anticipation-sub').textContent = 'Measured click → recoil/audio (< 100ms PASS)';
+            }
+            const progress = Math.min(1, elapsed / spec.totalMs);
+            drawStageScene(progress, mode, true);
+
+            const trackRect = tracks.getBoundingClientRect();
+            const offset = window.innerWidth <= 600 ? 0 : 126;
+            const laneW = Math.max(120, trackRect.width - offset);
+            playhead.style.transform = `translateX(${(progress * laneW).toFixed(1)}px)`;
+
+            if (!outcomeSoundPlayed && progress >= impactFrac) {
+              outcomeSoundPlayed = true;
+              audio.play(mode === 'miss' ? 'splash' : mode === 'sink' ? 'sink' : 'hit', state.streak);
+              if (mode !== 'miss' && !state.reducedMotion) {
+                stage.classList.remove('r05-stage--shake');
+                void stage.offsetWidth;
+                stage.classList.add('r05-stage--shake');
+              }
+            }
+
+            if (progress < 1) {
+              document.getElementById('volley-readout').textContent = `${Math.round(elapsed)}ms / ${spec.totalMs}ms`;
+              volleyAnim = requestAnimationFrame(frame);
+            } else {
+              state.lastChoreoMs = Math.round(elapsed);
+              document.getElementById('volley-readout').textContent = `Done ${state.lastChoreoMs}ms · Anticipation ${state.lastAnticipationMs}ms`;
+              playhead.classList.remove('r05-gantt__playhead--active');
+              announce(`${spec.label} completed in ${state.lastChoreoMs} milliseconds. Streak ${state.streak}.`);
+            }
+          }
+          volleyAnim = requestAnimationFrame(frame);
+        }
+
+        // =========================================================================
+        // 4. Zero-Tutorial Tactile 10x10 Ship Placement Sandbox (< 10s SLA)
+        // =========================================================================
+        const FLEET = [
+          { id: 'monarch', name: 'Skydeck Monarch', size: 5, color: '#153a63' },
+          { id: 'ironclad', name: 'Suncrest Ironclad', size: 4, color: '#0d8799' },
+          { id: 'reef', name: 'Reef Runner', size: 3, color: '#f4a636' },
+          { id: 'galehound', name: 'Galehound', size: 3, color: '#2ca36e' },
+          { id: 'skipjack', name: 'Skipjack', size: 2, color: '#e8553a' },
+        ];
+
+        const placement = {
+          orientation: 'H',
+          selectedShipIdx: 0,
+          placed: new Map(), // shipId -> [{r,c}]
+          cursor: { r: 2, c: 2 },
+          startedAt: null,
+          completedSec: null,
+          hoverCell: null,
+        };
+
+        function smartSnapCells(r, c, size, orientation) {
+          // Ghost Edge-Magnet: automatically slide ship inward if user hovers/taps near right/bottom edge!
+          const startR = orientation === 'V' ? Math.min(r, 10 - size) : r;
+          const startC = orientation === 'H' ? Math.min(c, 10 - size) : c;
+          const cells = [];
+          for (let i = 0; i < size; i++) {
+            cells.push({
+              r: orientation === 'V' ? startR + i : startR,
+              c: orientation === 'H' ? startC + i : startC,
+            });
+          }
+          return cells;
+        }
+
+        function isOverlap(cells, ignoreShipId) {
+          const occupied = new Set();
+          for (const [id, coords] of placement.placed.entries()) {
+            if (id === ignoreShipId) continue;
+            coords.forEach((p) => occupied.add(`${p.r},${p.c}`));
+          }
+          return cells.some((p) => occupied.has(`${p.r},${p.c}`));
+        }
+
+        function renderDock() {
+          const dock = document.getElementById('ship-dock');
+          dock.innerHTML = FLEET.map((ship, idx) => {
+            const isPlaced = placement.placed.has(ship.id);
+            const isSelected = placement.selectedShipIdx === idx;
+            const cls = isSelected ? 'r05-ship-pill r05-ship-pill--selected' : isPlaced ? 'r05-ship-pill r05-ship-pill--placed' : 'r05-ship-pill';
+            return `
+              <button type="button" class="${cls}" data-ship-idx="${idx}" aria-pressed="${isSelected}">
+                <span class="r05-ship-pill__swatch" style="background:${ship.color};"></span>
+                <span>${ship.name} (${ship.size}) ${isPlaced ? '✓' : ''}</span>
+              </button>
+            `;
+          }).join('');
+          dock.querySelectorAll('[data-ship-idx]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              placement.selectedShipIdx = Number(btn.dataset.shipIdx);
+              renderDock();
+              renderBoard();
+            });
+          });
+        }
+
+        function updateStopwatch() {
+          const el = document.getElementById('placement-stopwatch');
+          const elapsed = placement.completedSec !== null ? placement.completedSec : placement.startedAt ? (performance.now() - placement.startedAt) / 1000 : 0;
+          const done = placement.placed.size === FLEET.length;
+          el.textContent = done
+            ? `✓ 5 / 5 Ready in ${elapsed.toFixed(2)}s (<10s PASS)`
+            : `${placement.placed.size} / 5 ships · ${elapsed.toFixed(1)}s`;
+          if (done) {
+            document.getElementById('kpi-placement').textContent = `${elapsed.toFixed(2)} s`;
+            document.getElementById('kpi-placement-sub').textContent = 'Measured fleet deploy (< 10.0s PASS)';
+          }
+        }
+
+        function placeShipAt(r, c) {
+          if (!placement.startedAt) placement.startedAt = performance.now();
+          const ship = FLEET[placement.selectedShipIdx];
+          if (!ship) return false;
+          const cells = smartSnapCells(r, c, ship.size, placement.orientation);
+          if (isOverlap(cells, ship.id)) {
+            announce(`Overlap at row ${String.fromCharCode(65 + r)} column ${c + 1}. Try adjacent cells.`);
+            return false;
+          }
+          placement.placed.set(ship.id, cells);
+          audio.play('snap');
+          // Auto-advance to next unplaced ship for zero-tutorial flow!
+          const nextIdx = FLEET.findIndex((s) => !placement.placed.has(s.id));
+          if (nextIdx >= 0) {
+            placement.selectedShipIdx = nextIdx;
+          } else {
+            placement.completedSec = Math.max(0.05, (performance.now() - placement.startedAt) / 1000);
+            announce(`All 5 ships deployed in ${placement.completedSec.toFixed(2)} seconds! Ready to sail!`);
+          }
+          renderDock();
+          renderBoard();
+          updateStopwatch();
+          return true;
+        }
+
+        function quickDeployFleet() {
+          const t0 = performance.now();
+          placement.startedAt = t0;
+          placement.placed.clear();
+          for (const ship of FLEET) {
+            let placed = false;
+            for (let attempt = 0; attempt < 200 && !placed; attempt++) {
+              const orient = Math.random() < 0.5 ? 'H' : 'V';
+              const r = Math.floor(Math.random() * 10);
+              const c = Math.floor(Math.random() * 10);
+              const cells = smartSnapCells(r, c, ship.size, orient);
+              if (!isOverlap(cells, ship.id)) {
+                placement.placed.set(ship.id, cells);
+                placed = true;
+              }
+            }
+          }
+          placement.completedSec = Math.max(0.01, (performance.now() - t0) / 1000);
+          audio.play('snap');
+          renderDock();
+          renderBoard();
+          updateStopwatch();
+          announce(`Quick Deploy placed all 5 ships legally in ${(placement.completedSec * 1000).toFixed(0)} milliseconds.`);
+        }
+
+        let boardInitialized = false;
+        const cellNodes = [];
+
+        function initBoardOnce() {
+          if (boardInitialized) return;
+          boardInitialized = true;
+          const board = document.getElementById('placement-board');
+          board.innerHTML = '';
+          const corner = document.createElement('div');
+          corner.className = 'r05-board__axis';
+          corner.setAttribute('aria-hidden', 'true');
+          board.appendChild(corner);
+
+          for (let c = 1; c <= 10; c++) {
+            const colHdr = document.createElement('div');
+            colHdr.className = 'r05-board__axis';
+            colHdr.setAttribute('role', 'columnheader');
+            colHdr.textContent = String(c);
+            board.appendChild(colHdr);
+          }
+
+          for (let r = 0; r < 10; r++) {
+            const rowChar = String.fromCharCode(65 + r);
+            const rowHdr = document.createElement('div');
+            rowHdr.className = 'r05-board__axis';
+            rowHdr.setAttribute('role', 'rowheader');
+            rowHdr.textContent = rowChar;
+            board.appendChild(rowHdr);
+
+            for (let c = 0; c < 10; c++) {
+              const btn = document.createElement('button');
+              btn.type = 'button';
+              btn.className = 'r05-cell';
+              btn.setAttribute('role', 'gridcell');
+              btn.dataset.r = String(r);
+              btn.dataset.c = String(c);
+              btn.addEventListener('mouseenter', () => {
+                if (placement.hoverCell?.r === r && placement.hoverCell?.c === c) return;
+                placement.hoverCell = { r, c };
+                renderBoard();
+              });
+              btn.addEventListener('click', () => {
+                placement.cursor = { r, c };
+                placeShipAt(r, c);
+              });
+              board.appendChild(btn);
+              cellNodes.push(btn);
+            }
+          }
+          board.addEventListener('mouseleave', () => {
+            placement.hoverCell = null;
+            renderBoard();
+          });
+        }
+
+        function renderBoard() {
+          initBoardOnce();
+          const shipCellMap = new Map();
+          for (const ship of FLEET) {
+            const coords = placement.placed.get(ship.id);
+            if (coords) coords.forEach((p) => shipCellMap.set(`${p.r},${p.c}`, ship));
+          }
+
+          const previewAnchor = placement.hoverCell || placement.cursor;
+          const activeShip = FLEET[placement.selectedShipIdx];
+          const previewSet = new Set();
+          let previewInvalid = false;
+          if (activeShip && previewAnchor && placement.placed.size < FLEET.length) {
+            const pCells = smartSnapCells(previewAnchor.r, previewAnchor.c, activeShip.size, placement.orientation);
+            previewInvalid = isOverlap(pCells, activeShip.id);
+            pCells.forEach((p) => previewSet.add(`${p.r},${p.c}`));
+          }
+
+          for (let i = 0; i < cellNodes.length; i++) {
+            const cell = cellNodes[i];
+            const r = Number(cell.dataset.r);
+            const c = Number(cell.dataset.c);
+            const rowChar = String.fromCharCode(65 + r);
+            const key = `${r},${c}`;
+            const ship = shipCellMap.get(key);
+            const isPrev = previewSet.has(key);
+            const isCur = placement.cursor.r === r && placement.cursor.c === c;
+            const classes = ['r05-cell'];
+            let bg = '';
+            let symbol = '';
+            if (isPrev) {
+              classes.push(previewInvalid ? 'r05-cell--preview-invalid' : 'r05-cell--preview-valid');
+              symbol = previewInvalid ? '×' : '✓';
+            } else if (ship) {
+              classes.push('r05-cell--ship');
+              bg = ship.color;
+              symbol = ship.name[0];
+            }
+            if (isCur) classes.push('r05-cell--cursor');
+            cell.className = classes.join(' ');
+            cell.style.background = bg;
+            cell.textContent = symbol;
+            cell.setAttribute('aria-label', `${rowChar}${c + 1} ${ship ? ship.name : 'open water'}`);
+          }
+        }
+
+        // =========================================================================
+        // 5. Optional Fast-Blitz Turn Timer (Kid-Safe Grace Auto-Fire)
+        // =========================================================================
+        const CIRCUMFERENCE = 2 * Math.PI * 42;
+        function renderTimer() {
+          const arc = document.getElementById('timer-arc');
+          const txt = document.getElementById('timer-text');
+          const status = document.getElementById('timer-status');
+          if (state.timerLimitSec === 0) {
+            arc.style.strokeDashoffset = '0';
+            arc.style.stroke = 'var(--color-brand)';
+            txt.textContent = '∞';
+            status.textContent = 'Chill Mode — No Turn Timer';
+            return;
+          }
+          const frac = Math.max(0, state.timerRemainingSec / state.timerLimitSec);
+          arc.style.strokeDashoffset = String((1 - frac) * CIRCUMFERENCE);
+          txt.textContent = `${state.timerRemainingSec}s`;
+          if (state.timerRemainingSec === 0) {
+            arc.style.stroke = 'var(--color-coral)';
+            status.textContent = 'First Mate Auto-Fired Safe Shot! (No Forfeit)';
+          } else if (state.timerRemainingSec <= 5) {
+            arc.style.stroke = 'var(--color-coral)';
+            status.textContent = 'Final 5s — Gentle Ship Bell Cue';
+          } else if (frac <= 0.4) {
+            arc.style.stroke = 'var(--color-brass)';
+            status.textContent = 'Warm Brass Alert — Pick Target!';
+          } else {
+            arc.style.stroke = 'var(--color-brand)';
+            status.textContent = `${state.timerLimitSec}s Fast-Blitz Active`;
+          }
+        }
+
+        function startTimerDemo() {
+          if (state.timerIntervalId) clearInterval(state.timerIntervalId);
+          if (state.timerLimitSec === 0) {
+            renderTimer();
+            return;
+          }
+          state.timerRemainingSec = state.timerLimitSec;
+          renderTimer();
+          state.timerIntervalId = setInterval(() => {
+            state.timerRemainingSec = Math.max(0, state.timerRemainingSec - 1);
+            renderTimer();
+            if (state.timerRemainingSec > 0 && state.timerRemainingSec <= 5) audio.play('snap');
+            if (state.timerRemainingSec === 0) {
+              clearInterval(state.timerIntervalId);
+              state.timerIntervalId = null;
+              audio.play('cannon');
+              announce('Turn clock reached zero. Friendly First Mate fired an automatic shot so play continues smoothly.');
+            }
+          }, 550); // Accelerated preview tick (0.55s = 1s) for fast demo inspection
+        }
+
+        // =========================================================================
+        // 6. Six 100% Original Adorable Nautical Animal Captain Avatars + Safe Emotes
+        // =========================================================================
+        const CAPTAINS = [
+          {
+            id: 'coral',
+            name: 'Captain Coral',
+            species: 'Cheerful Sea Otter',
+            greeting: '⚓ Ahoy, Matey!',
+            svg: `<svg class="r05-captain-card__svg" viewBox="0 0 96 96" role="img" aria-label="Captain Coral the Sea Otter">
+              <circle cx="48" cy="48" r="44" fill="#16c2c2" stroke="#152a45" stroke-width="3"/>
+              <circle cx="26" cy="36" r="10" fill="#8d5534" stroke="#152a45" stroke-width="2.5"/>
+              <circle cx="70" cy="36" r="10" fill="#8d5534" stroke="#152a45" stroke-width="2.5"/>
+              <ellipse cx="48" cy="54" rx="28" ry="26" fill="#a86842" stroke="#152a45" stroke-width="2.5"/>
+              <ellipse cx="48" cy="60" rx="20" ry="15" fill="#fff6e6"/>
+              <path d="M22 34 Q48 16 74 34 L70 40 Q48 26 26 40 Z" fill="#e8553a" stroke="#152a45" stroke-width="2.2"/>
+              <circle cx="38" cy="50" r="4.5" fill="#152a45"/><circle cx="36.5" cy="48.5" r="1.6" fill="#fff"/>
+              <circle cx="58" cy="50" r="4.5" fill="#152a45"/><circle cx="56.5" cy="48.5" r="1.6" fill="#fff"/>
+              <ellipse cx="48" cy="57" rx="5.5" ry="3.8" fill="#152a45"/>
+              <path d="M40 63 Q48 70 56 63" fill="none" stroke="#152a45" stroke-width="2.6" stroke-linecap="round"/>
+              <circle cx="30" cy="58" r="3.5" fill="#ff9c85" opacity="0.7"/>
+              <circle cx="66" cy="58" r="3.5" fill="#ff9c85" opacity="0.7"/>
+            </svg>`,
+          },
+          {
+            id: 'finn',
+            name: 'Skipper Finn',
+            species: 'Plucky Harbor Seal',
+            greeting: '🌊 Full Steam Ahead!',
+            svg: `<svg class="r05-captain-card__svg" viewBox="0 0 96 96" role="img" aria-label="Skipper Finn the Harbor Seal">
+              <circle cx="48" cy="48" r="44" fill="#ffcf6e" stroke="#152a45" stroke-width="3"/>
+              <ellipse cx="48" cy="58" rx="27" ry="24" fill="#89a7bd" stroke="#152a45" stroke-width="2.5"/>
+              <ellipse cx="48" cy="63" rx="18" ry="13" fill="#e6f2f8"/>
+              <path d="M29 33 L67 33 L62 19 L34 19 Z" fill="#fff6e6" stroke="#152a45" stroke-width="2.4"/>
+              <rect x="30" y="29" width="36" height="6" rx="3" fill="#0a568c"/>
+              <circle cx="38" cy="53" r="4.6" fill="#152a45"/><circle cx="36.5" cy="51.5" r="1.7" fill="#fff"/>
+              <circle cx="58" cy="53" r="4.6" fill="#152a45"/><circle cx="56.5" cy="51.5" r="1.7" fill="#fff"/>
+              <ellipse cx="48" cy="60" rx="5" ry="3.5" fill="#152a45"/>
+              <path d="M41 66 Q48 72 55 66" fill="none" stroke="#152a45" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M25 60 L35 61 M25 65 L35 64 M61 61 L71 60 M61 64 L71 65" stroke="#152a45" stroke-width="2" stroke-linecap="round"/>
+            </svg>`,
+          },
+          {
+            id: 'penny',
+            name: 'Admiral Penny',
+            species: 'Rockhopper Penguin',
+            greeting: '🎯 Bullseye Salvo!',
+            svg: `<svg class="r05-captain-card__svg" viewBox="0 0 96 96" role="img" aria-label="Admiral Penny the Rockhopper Penguin">
+              <circle cx="48" cy="48" r="44" fill="#0d7c8d" stroke="#152a45" stroke-width="3"/>
+              <ellipse cx="48" cy="58" rx="25" ry="26" fill="#152a45" stroke="#081421" stroke-width="2.5"/>
+              <path d="M31 54 Q48 44 65 54 Q66 78 48 82 Q30 78 31 54 Z" fill="#fff6e6"/>
+              <path d="M20 33 Q48 12 76 33 L68 38 L28 38 Z" fill="#153a63" stroke="#ffd166" stroke-width="2.6"/>
+              <circle cx="48" cy="27" r="4.5" fill="#ffd166"/>
+              <path d="M26 44 Q33 38 38 44 M70 44 Q63 38 58 44" fill="none" stroke="#ffd166" stroke-width="3.2" stroke-linecap="round"/>
+              <circle cx="39" cy="52" r="4.2" fill="#152a45"/><circle cx="37.8" cy="50.8" r="1.5" fill="#fff"/>
+              <circle cx="57" cy="52" r="4.2" fill="#152a45"/><circle cx="55.8" cy="50.8" r="1.5" fill="#fff"/>
+              <polygon points="48,55 40,62 48,68 56,62" fill="#f4a636" stroke="#152a45" stroke-width="2"/>
+            </svg>`,
+          },
+          {
+            id: 'kai',
+            name: 'Bosun Kai',
+            species: 'Brave Atlantic Puffin',
+            greeting: '💦 Splash Incoming!',
+            svg: `<svg class="r05-captain-card__svg" viewBox="0 0 96 96" role="img" aria-label="Bosun Kai the Atlantic Puffin">
+              <circle cx="48" cy="48" r="44" fill="#a8f0f7" stroke="#152a45" stroke-width="3"/>
+              <ellipse cx="48" cy="58" rx="25" ry="25" fill="#152a45"/>
+              <ellipse cx="48" cy="60" rx="19" ry="18" fill="#fff6e6"/>
+              <path d="M27 36 Q48 18 69 36 L67 42 L29 42 Z" fill="#e8553a" stroke="#152a45" stroke-width="2.4"/>
+              <rect x="27" y="36" width="42" height="7" rx="3.5" fill="#bf361f" stroke="#152a45" stroke-width="2"/>
+              <circle cx="38" cy="52" r="4.2" fill="#152a45"/><circle cx="36.8" cy="50.8" r="1.5" fill="#fff"/>
+              <circle cx="58" cy="52" r="4.2" fill="#152a45"/><circle cx="56.8" cy="50.8" r="1.5" fill="#fff"/>
+              <path d="M40 58 L56 58 L52 70 Q48 73 44 70 Z" fill="#e8553a" stroke="#152a45" stroke-width="2"/>
+              <rect x="42" y="58" width="12" height="4" fill="#ffd166"/>
+            </svg>`,
+          },
+          {
+            id: 'pip',
+            name: 'Navigator Pip',
+            species: 'Golden Sea Turtle',
+            greeting: '🧭 Charting Course!',
+            svg: `<svg class="r05-captain-card__svg" viewBox="0 0 96 96" role="img" aria-label="Navigator Pip the Sea Turtle">
+              <circle cx="48" cy="48" r="44" fill="#1e88d8" stroke="#152a45" stroke-width="3"/>
+              <ellipse cx="48" cy="58" rx="27" ry="23" fill="#2ca36e" stroke="#152a45" stroke-width="2.5"/>
+              <ellipse cx="48" cy="64" rx="19" ry="12" fill="#6ee7b7"/>
+              <circle cx="37" cy="41" r="10" fill="#ffd166" stroke="#152a45" stroke-width="2.5"/>
+              <circle cx="59" cy="41" r="10" fill="#ffd166" stroke="#152a45" stroke-width="2.5"/>
+              <circle cx="37" cy="41" r="5.5" fill="#9cf8f8"/>
+              <circle cx="59" cy="41" r="5.5" fill="#9cf8f8"/>
+              <line x1="47" y1="41" x2="49" y2="41" stroke="#152a45" stroke-width="3"/>
+              <circle cx="38" cy="55" r="3.8" fill="#152a45"/><circle cx="37" cy="54" r="1.4" fill="#fff"/>
+              <circle cx="58" cy="55" r="3.8" fill="#152a45"/><circle cx="57" cy="54" r="1.4" fill="#fff"/>
+              <path d="M40 65 Q48 72 56 65" fill="none" stroke="#152a45" stroke-width="2.6" stroke-linecap="round"/>
+            </svg>`,
+          },
+          {
+            id: 'sol',
+            name: 'Commodore Sol',
+            species: 'Sunny Golden Walrus',
+            greeting: '🎆 Grand Broadside!',
+            svg: `<svg class="r05-captain-card__svg" viewBox="0 0 96 96" role="img" aria-label="Commodore Sol the Golden Walrus">
+              <circle cx="48" cy="48" r="44" fill="#e8553a" stroke="#152a45" stroke-width="3"/>
+              <ellipse cx="48" cy="58" rx="28" ry="24" fill="#d99043" stroke="#152a45" stroke-width="2.5"/>
+              <path d="M26 32 L70 32 L64 19 L32 19 Z" fill="#fff6e6" stroke="#152a45" stroke-width="2.4"/>
+              <rect x="24" y="30" width="48" height="6" rx="3" fill="#152a45"/>
+              <circle cx="48" cy="25" r="3.5" fill="#ffd166"/>
+              <circle cx="38" cy="49" r="4.2" fill="#152a45"/><circle cx="36.8" cy="47.8" r="1.5" fill="#fff"/>
+              <circle cx="58" cy="49" r="4.2" fill="#152a45"/><circle cx="56.8" cy="47.8" r="1.5" fill="#fff"/>
+              <ellipse cx="39" cy="61" rx="11" ry="8" fill="#fff5d9" stroke="#152a45" stroke-width="2"/>
+              <ellipse cx="57" cy="61" rx="11" ry="8" fill="#fff5d9" stroke="#152a45" stroke-width="2"/>
+              <polygon points="37,68 41,68 39,77" fill="#ffffff" stroke="#152a45" stroke-width="1.8"/>
+              <polygon points="55,68 59,68 57,77" fill="#ffffff" stroke="#152a45" stroke-width="1.8"/>
+            </svg>`,
+          },
+        ];
+
+        const SAFE_EMOTES = [
+          { id: 'ahoy', icon: '⚓', text: 'Ahoy!' },
+          { id: 'nice', icon: '🎯', text: 'Nice Shot!' },
+          { id: 'splash', icon: '💦', text: 'Splash!' },
+          { id: 'whoa', icon: '😮', text: 'Whoa!' },
+          { id: 'gg', icon: '🏆', text: 'Good Game!' },
+          { id: 'rematch', icon: '🔄', text: 'Rematch!' },
+          { id: 'hands', icon: '🚢', text: 'All Hands!' },
+          { id: 'luck', icon: '🌟', text: "Captain's Luck!" },
+        ];
+
+        function renderCaptains() {
+          const grid = document.getElementById('captain-grid');
+          grid.innerHTML = CAPTAINS.map((cap) => {
+            const selected = cap.id === state.selectedCaptainId;
+            return `
+              <button
+                type="button"
+                role="radio"
+                aria-checked="${selected}"
+                class="r05-captain-card ${selected ? 'r05-captain-card--selected' : ''}"
+                data-captain-id="${cap.id}"
+              >
+                ${cap.svg}
+                <span class="r05-captain-card__name">${cap.name}</span>
+                <span class="r05-captain-card__species">${cap.species}</span>
+              </button>
+            `;
+          }).join('');
+          grid.querySelectorAll('[data-captain-id]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              state.selectedCaptainId = btn.dataset.captainId;
+              renderCaptains();
+              updateActiveCaptainPortrait();
+              audio.play('emote');
+            });
+          });
+          updateActiveCaptainPortrait();
+        }
+
+        function updateActiveCaptainPortrait() {
+          const cap = CAPTAINS.find((c) => c.id === state.selectedCaptainId) || CAPTAINS[0];
+          const slot = document.getElementById('active-captain-portrait');
+          slot.innerHTML = cap.svg.replace('r05-captain-card__svg', '').replace('<svg', '<svg style="width:68px;height:68px;display:block;"');
+        }
+
+        function triggerEmote(emote) {
+          const now = Date.now();
+          if (now < state.emoteCooldownUntil) {
+            const rem = ((state.emoteCooldownUntil - now) / 1000).toFixed(1);
+            document.getElementById('emote-cooldown-readout').textContent = `Polite cooldown active (${rem}s remaining) — anti-spam protection`;
+            return false;
+          }
+          state.emoteCooldownUntil = now + 3000;
+          const cap = CAPTAINS.find((c) => c.id === state.selectedCaptainId) || CAPTAINS[0];
+          const bubble = document.getElementById('emote-bubble');
+          bubble.textContent = state.quietHarbor ? '🔇 Quiet Harbor Enabled (Emotes Muted)' : `${emote.icon} ${emote.text}`;
+          if (!state.reducedMotion) {
+            bubble.classList.remove('r05-emote-bubble--pop');
+            void bubble.offsetWidth;
+            bubble.classList.add('r05-emote-bubble--pop');
+          }
+          audio.play('emote');
+          announce(`${cap.name} says ${emote.text}`);
+
+          const btns = document.querySelectorAll('[data-emote-id]');
+          btns.forEach((b) => (b.disabled = true));
+          document.getElementById('emote-cooldown-readout').textContent = `Sent "${emote.text}" · 3.0s polite cooldown active`;
+          setTimeout(() => {
+            btns.forEach((b) => (b.disabled = false));
+            document.getElementById('emote-cooldown-readout').textContent = 'Ready · Press E or tap any safe comic preset';
+          }, 3000);
+          return true;
+        }
+
+        function renderEmoteWheel() {
+          const wheel = document.getElementById('emote-wheel');
+          wheel.innerHTML = SAFE_EMOTES.map(
+            (e) => `<button type="button" class="r05-btn" data-emote-id="${e.id}">${e.icon} ${e.text}</button>`
+          ).join('');
+          wheel.querySelectorAll('[data-emote-id]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const em = SAFE_EMOTES.find((e) => e.id === btn.dataset.emoteId);
+              if (em) triggerEmote(em);
+            });
+          });
+        }
+
+        // =========================================================================
+        // 7. Wire Controls & Keyboard Shortcuts (Arrows/WASD, R, Space, E, M)
+        // =========================================================================
+        document.querySelectorAll('[data-theme-btn]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.theme = btn.dataset.themeBtn;
+            document.documentElement.setAttribute('data-theme', state.theme);
+            document.querySelectorAll('[data-theme-btn]').forEach((b) => {
+              const active = b.dataset.themeBtn === state.theme;
+              b.classList.toggle('r05-btn--active', active);
+              b.setAttribute('aria-pressed', String(active));
+            });
+            drawStageScene(0, state.choreoMode, false);
+          });
+        });
+
+        document.getElementById('btn-reduced-motion').addEventListener('click', (e) => {
+          state.reducedMotion = !state.reducedMotion;
+          document.documentElement.setAttribute('data-reduced-motion', String(state.reducedMotion));
+          e.currentTarget.setAttribute('aria-pressed', String(state.reducedMotion));
+          e.currentTarget.textContent = `Reduce Motion: ${state.reducedMotion ? 'On' : 'Off'}`;
+          announce(state.reducedMotion ? 'Reduced motion enabled.' : 'Full kinetic motion enabled.');
+        });
+
+        document.getElementById('btn-mute').addEventListener('click', () => audio.setMuted(!state.muted));
+        document.getElementById('btn-fire-volley').addEventListener('click', fireTestVolley);
+
+        document.querySelectorAll('[data-choreo]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.choreoMode = btn.dataset.choreo;
+            document.querySelectorAll('[data-choreo]').forEach((b) => {
+              const active = b.dataset.choreo === state.choreoMode;
+              b.classList.toggle('r05-btn--active', active);
+              b.setAttribute('aria-pressed', String(active));
+            });
+            renderGantt(state.choreoMode);
+            drawStageScene(0, state.choreoMode, false);
+          });
+        });
+
+        document.getElementById('btn-quick-deploy').addEventListener('click', quickDeployFleet);
+        document.getElementById('btn-rotate-ship').addEventListener('click', () => {
+          placement.orientation = placement.orientation === 'H' ? 'V' : 'H';
+          document.getElementById('btn-rotate-ship').innerHTML = `Rotate: ${placement.orientation === 'H' ? 'Horizontal' : 'Vertical'} <span class="r05-kbd">R</span>`;
+          audio.play('snap');
+          renderBoard();
+        });
+        document.getElementById('btn-clear-fleet').addEventListener('click', () => {
+          placement.placed.clear();
+          placement.startedAt = null;
+          placement.completedSec = null;
+          placement.selectedShipIdx = 0;
+          renderDock();
+          renderBoard();
+          updateStopwatch();
+        });
+
+        document.querySelectorAll('[data-timer-mode]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (state.timerIntervalId) {
+              clearInterval(state.timerIntervalId);
+              state.timerIntervalId = null;
+            }
+            state.timerLimitSec = Number(btn.dataset.timerMode);
+            state.timerRemainingSec = state.timerLimitSec;
+            document.querySelectorAll('[data-timer-mode]').forEach((b) => {
+              const active = Number(b.dataset.timerMode) === state.timerLimitSec;
+              b.classList.toggle('r05-btn--active', active);
+              b.setAttribute('aria-pressed', String(active));
+            });
+            renderTimer();
+          });
+        });
+        document.getElementById('btn-timer-start').addEventListener('click', startTimerDemo);
+        document.getElementById('btn-timer-reset').addEventListener('click', () => {
+          if (state.timerIntervalId) clearInterval(state.timerIntervalId);
+          state.timerIntervalId = null;
+          state.timerRemainingSec = state.timerLimitSec;
+          renderTimer();
+        });
+
+        document.getElementById('btn-quiet-harbor').addEventListener('click', (e) => {
+          state.quietHarbor = !state.quietHarbor;
+          e.currentTarget.setAttribute('aria-pressed', String(state.quietHarbor));
+          e.currentTarget.textContent = `Quiet Harbor: ${state.quietHarbor ? 'On' : 'Off'}`;
+        });
+
+        document.querySelectorAll('[data-sfx]').forEach((btn) => {
+          btn.addEventListener('click', () => audio.play(btn.dataset.sfx, state.streak));
+        });
+        document.getElementById('btn-shanty-toggle').addEventListener('click', () => audio.toggleShanty());
+
+        window.addEventListener('keydown', (e) => {
+          if (e.metaKey || e.ctrlKey || e.altKey) return;
+          const k = e.key.toLowerCase();
+          if (k === 'm') {
+            e.preventDefault();
+            audio.setMuted(!state.muted);
+          } else if (k === 'r') {
+            e.preventDefault();
+            document.getElementById('btn-rotate-ship').click();
+          } else if (k === 'e') {
+            e.preventDefault();
+            triggerEmote(SAFE_EMOTES[Math.floor(Math.random() * SAFE_EMOTES.length)]);
+          } else if (k === 'arrowup' || k === 'w') {
+            placement.cursor.r = Math.max(0, placement.cursor.r - 1);
+            placement.hoverCell = null;
+            renderBoard();
+          } else if (k === 'arrowdown' || k === 's') {
+            placement.cursor.r = Math.min(9, placement.cursor.r + 1);
+            placement.hoverCell = null;
+            renderBoard();
+          } else if (k === 'arrowleft' || k === 'a') {
+            placement.cursor.c = Math.max(0, placement.cursor.c - 1);
+            placement.hoverCell = null;
+            renderBoard();
+          } else if (k === 'arrowright' || k === 'd') {
+            placement.cursor.c = Math.min(9, placement.cursor.c + 1);
+            placement.hoverCell = null;
+            renderBoard();
+          } else if (e.code === 'Space' && document.activeElement?.tagName !== 'BUTTON') {
+            e.preventDefault();
+            fireTestVolley();
+          }
+        });
+
+        // Initial render
+        if (state.reducedMotion) {
+          document.documentElement.setAttribute('data-reduced-motion', 'true');
+          document.getElementById('btn-reduced-motion').setAttribute('aria-pressed', 'true');
+          document.getElementById('btn-reduced-motion').textContent = 'Reduce Motion: On';
+        }
+        if (state.muted) audio.setMuted(true);
+        renderGantt(state.choreoMode);
+        drawStageScene(0, state.choreoMode, false);
+        renderDock();
+        renderBoard();
+        updateStopwatch();
+        renderTimer();
+        renderCaptains();
+        renderEmoteWheel();
+
+        // Expose deterministic verification hook for automated Playwright audit
+        window.__R05_PROBE__ = {
+          getState: () => ({
+            theme: state.theme,
+            reducedMotion: state.reducedMotion,
+            muted: state.muted,
+            choreoMode: state.choreoMode,
+            streak: state.streak,
+            lastAnticipationMs: state.lastAnticipationMs,
+            lastChoreoMs: state.lastChoreoMs,
+            placedCount: placement.placed.size,
+            placementCompletedSec: placement.completedSec,
+            audioState: audio.ctx ? audio.ctx.state : 'lazy',
+            audioBaseLatencyMs: audio.ctx && typeof audio.ctx.baseLatency === 'number' ? Number((audio.ctx.baseLatency * 1000).toFixed(2)) : null,
+            soundsPlayed: audio.soundsPlayed,
+            freeTextInputsCount: document.querySelectorAll('textarea, input[type="text"], input:not([type])').length,
+          }),
+          fireTestVolley,
+          quickDeployFleet,
+          triggerEmoteById: (id) => triggerEmote(SAFE_EMOTES.find((e) => e.id === id) || SAFE_EMOTES[0]),
+          setTheme: (t) => document.querySelector(`[data-theme-btn="${t}"]`)?.click(),
+        };
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,1201 @@
+{
+  "generatedAt": "2026-12-24T09:02:13.598Z",
+  "targetCount": 15,
+  "capturedDesktopCount": 11,
+  "capturedMobileCount": 5,
+  "gatedCount": 4,
+  "results": [
+    {
+      "slug": "kahoot-join",
+      "name": "Kahoot! — Instant PIN Lobby",
+      "category": "fast-party-lobby",
+      "url": "https://kahoot.it/",
+      "desktop": {
+        "viewport": "1280x800",
+        "capturedAt": "2026-12-24T09:01:05.379Z",
+        "status": 200,
+        "finalUrl": "https://kahoot.it/",
+        "loadMs": 3127,
+        "gated": false,
+        "screenshot": "screenshots/kahoot-join-1280.png",
+        "consoleErrorCount": 0,
+        "pageErrorCount": 0,
+        "metrics": {
+          "title": "Enter PIN - Kahoot!",
+          "heading": "Accept cookies from Kahoot!?",
+          "overflowX": 0,
+          "visibleInteractiveCount": 15,
+          "sub44Count": 13,
+          "sub44Pct": 86.7,
+          "sub24Count": 7,
+          "minTargetPx": 1,
+          "primaryButtons": [
+            {
+              "text": "Jump to main content",
+              "w": 1,
+              "h": 1,
+              "visible": true
+            },
+            {
+              "text": "EN\nEnglish (US)",
+              "w": 64,
+              "h": 32,
+              "visible": true
+            },
+            {
+              "text": "Join",
+              "w": 288,
+              "h": 48,
+              "visible": true
+            }
+          ],
+          "inputs": [
+            {
+              "type": "text",
+              "placeholder": "123 4567"
+            },
+            {
+              "type": "checkbox",
+              "placeholder": ""
+            },
+            {
+              "type": "checkbox",
+              "placeholder": ""
+            },
+            {
+              "type": "checkbox",
+              "placeholder": ""
+            },
+            {
+              "type": "text",
+              "placeholder": "Search…"
+            },
+            {
+              "type": "checkbox",
+              "placeholder": ""
+            }
+          ],
+          "textInputCount": 2,
+          "hasMuteWord": false,
+          "hasReduceMotionWord": false,
+          "hasAriaLive": true
+        }
+      },
+      "mobile": {
+        "viewport": "360x800",
+        "capturedAt": "2026-12-24T09:01:08.291Z",
+        "status": 200,
+        "finalUrl": "https://kahoot.it/",
+        "loadMs": 2882,
+        "gated": false,
+        "screenshot": "screenshots/kahoot-join-360.png",
+        "consoleErrorCount": 0,
+        "pageErrorCount": 0,
+        "metrics": {
+          "title": "Enter PIN - Kahoot!",
+          "heading": "Accept cookies from Kahoot!?",
+          "overflowX": 0,
+          "visibleInteractiveCount": 16,
+          "sub44Count": 8,
+          "sub44Pct": 50,
+          "sub24Count": 7,
+          "minTargetPx": 1,
+          "primaryButtons": [
+            {
+              "text": "Jump to main content",
+              "w": 1,
+              "h": 1,
+              "visible": true
+            },
+            {
+              "text": "English (US)",
+              "w": 32,
+              "h": 32,
+              "visible": true
+            },
+            {
+              "text": "Join",
+              "w": 280,
+              "h": 48,
+              "visible": true
+            }
+          ],
+          "inputs": [
+            {
+              "type": "text",
+              "placeholder": "123 4567"
+            },
+            {
+              "type": "checkbox",
+              "placeholder": ""
+            },
+            {
+              "type": "checkbox",
+              "placeholder": ""
+            },
+            {
+              "type": "checkbox",
+              "placeholder": ""
+            },
+            {
+              "type": "text",
+              "placeholder": "Search…"
+            },
+            {
+              "type": "checkbox",
+              "placeholder": ""
+            }
+          ],
+          "textInputCount": 2,
+          "hasMuteWord": false,
+          "hasReduceMotionWord": false,
+          "hasAriaLive": true
+        }
+      }
+    },
+    {
+      "slug": "blooket-play",
+      "name": "Blooket — Kid Avatar Party Join",
+      "category": "kid-avatars-party",
+      "url": "https://play.blooket.com/play",
+      "desktop": {
+        "viewport": "1280x800",
+        "capturedAt": "2026-12-24T09:01:11.951Z",
+        "status": 403,
+        "finalUrl": "https://play.blooket.com/play?__cf_chl_rt_tk=CufnNjK2nJt4-D17B2HV0asPSYr-KoQ2N-Q5Hj6Mpl08ZYcLkrprMZHOiQR1QxokdzaS48u-ogT8oUlWwqtxpqUjYD4KG82XPT20Xy9OJLEL-fg2LXVMl02WmKKtwxsrr1w5v9ls2xFj_AzOHJ3zslKrIAFfTgJ9fgkQjXAG2SDWj9uC2TetpRXjE43n5L4ByC16VCoxBCwMwzigln8",
+        "loadMs": 3627,
+        "gated": true,
+        "gateTitle": "Just a moment...",
+        "screenshot": null
+      },
+      "mobile": null
+    },
+    {
+      "slug": "blooket-home",
+      "name": "Blooket — Home & Animal Avatars",
+      "category": "kid-avatars-party",
+      "url": "https://www.blooket.com/",
+      "desktop": {
+        "viewport": "1280x800",
+        "capturedAt": "2026-12-24T09:01:15.099Z",
+        "status": 403,
+        "finalUrl": "https://www.blooket.com/?__cf_chl_rt_tk=CqCjXxrCbHibsxbPJ1WurDxVLxhIXxZ3A49pVCGOqEEvc823lEvN0k3gAakkweudzVNoTzIaqEG525W06yf3T63P1p5ayuCKn5qsK6MqxL6pi5YhODGgxS0XRs_X24FOYlQKt7uiBfZqMAojPFIyRsbjlNm13Jtn2qBb5dCOaU7tVm90ldOnC7bJLHuz7GoH1SFemE76MU8KyMmZL-E",
+        "loadMs": 3112,
+        "gated": true,
+        "gateTitle": "Just a moment...",
+        "screenshot": null
+      },
+      "mobile": null
+    },
+    {
+      "slug": "codenames-online",
+      "name": "Codenames Online — Instant Strategy Room",
+      "category": "fast-web-strategy",
+      "url": "https://codenames.game/",
+      "desktop": {
+        "viewport": "1280x800",
+        "capturedAt": "2026-12-24T09:01:18.683Z",
+        "status": 200,
+        "finalUrl": "https://codenames.game/",
+        "loadMs": 3548,
+        "gated": false,
+        "screenshot": "screenshots/codenames-online-1280.png",
+        "consoleErrorCount": 0,
+        "pageErrorCount": 0,
+        "metrics": {
+          "title": "Codenames Online",
+          "heading": "How to play:",
+          "overflowX": 0,
+          "visibleInteractiveCount": 23,
+          "sub44Count": 20,
+          "sub44Pct": 87,
+          "sub24Count": 1,
+          "minTargetPx": 20,
+          "primaryButtons": [
+            {
+              "text": "A",
+              "w": 40,
+              "h": 40,
+              "visible": true
+            },
+            {
+              "text": "A",
+              "w": 40,
+              "h": 40,
+              "visible": true
+            },
+            {
+              "text": "A",
+              "w": 40,
+              "h": 40,
+              "visible": true
+            },
+            {
+              "text": "English",
+              "w": 103,
+              "h": 36,
+              "visible": true
+            },
+            {
+              "text": "Previous slide",
+              "w": 32,
+              "h": 32,
+              "visible": true
+            },
+            {
+              "text": "Next slide",
+              "w": 32,
+              "h": 32,
+              "visible": true
+            },
+            {
+              "text": "GET THE APP",
+              "w": 185,
+              "h": 40,
+              "visible": true
+            },
+            {
+              "text": "ENTER GAME",
+              "w": 264,
+              "h": 64,
+              "visible": true
+            }
+          ],
+          "inputs": [
+            {
+              "type": "text",
+              "placeholder": "Nickname"
+            }
+          ],
+          "textInputCount": 1,
+          "hasMuteWord": true,
+          "hasReduceMotionWord": false,
+          "hasAriaLive": false
+        }
+      },
+      "mobile": {
+        "viewport": "360x800",
+        "capturedAt": "2026-12-24T09:01:21.656Z",
+        "status": 200,
+        "finalUrl": "https://codenames.game/",
+        "loadMs": 2947,
+        "gated": false,
+        "screenshot": "screenshots/codenames-online-360.png",
+        "consoleErrorCount": 0,
+        "pageErrorCount": 0,
+        "metrics": {
+          "title": "Codenames Online",
+          "heading": "How to play:",
+          "overflowX": 0,
+          "visibleInteractiveCount": 13,
+          "sub44Count": 10,
+          "sub44Pct": 76.9,
+          "sub24Count": 2,
+          "minTargetPx": 20,
+          "primaryButtons": [
+            {
+              "text": "English",
+              "w": 91,
+              "h": 32,
+              "visible": true
+            },
+            {
+              "text": "ENJOY CODENAMES EVEN MORE THANKS TO NEW GAME MOD",
+              "w": 300,
+              "h": 91,
+              "visible": true
+            },
+            {
+              "text": "TRAIN YOUR SKILLS,\nSOLVE THE CHALLENGES EVERY DA",
+              "w": 300,
+              "h": 91,
+              "visible": true
+            },
+            {
+              "text": "Previous slide",
+              "w": 28,
+              "h": 28,
+              "visible": true
+            },
+            {
+              "text": "Next slide",
+              "w": 28,
+              "h": 28,
+              "visible": true
+            },
+            {
+              "text": "GET THE APP",
+              "w": 163,
+              "h": 35,
+              "visible": true
+            },
+            {
+              "text": "ENTER GAME",
+              "w": 228,
+              "h": 56,
+              "visible": true
+            }
+          ],
+          "inputs": [
+            {
+              "type": "text",
+              "placeholder": "Nickname"
+            }
+          ],
+          "textInputCount": 1,
+          "hasMuteWord": true,
+          "hasReduceMotionWord": false,
+          "hasAriaLive": false
+        }
+      }
+    },
+    {
+      "slug": "gartic-phone",
+      "name": "Gartic Phone — Expressive Party Lobby",
+      "category": "fast-party-lobby",
+      "url": "https://garticphone.com/",
+      "desktop": {
+        "viewport": "1280x800",
+        "capturedAt": "2026-12-24T09:01:24.223Z",
+        "status": 403,
+        "finalUrl": "https://garticphone.com/",
+        "loadMs": 2541,
+        "gated": true,
+        "gateTitle": "Attention Required! | Cloudflare",
+        "screenshot": null
+      },
+      "mobile": null
+    },
+    {
+      "slug": "skribbl-io",
+      "name": "Skribbl.io — Avatar Picker & Chat Anti-Pattern",
+      "category": "fast-party-lobby",
+      "url": "https://skribbl.io/",
+      "desktop": {
+        "viewport": "1280x800",
+        "capturedAt": "2026-12-24T09:01:28.912Z",
+        "status": 200,
+        "finalUrl": "https://skribbl.io/",
+        "loadMs": 4656,
+        "gated": true,
+        "gateTitle": "skribbl - Free Multiplayer Drawing & Guessing Game",
+        "screenshot": null
+      },
+      "mobile": null
+    },
+    {
+      "slug": "polytopia",
+      "name": "The Battle of Polytopia — Stylized Fast Strategy",
+      "category": "kid-strategy-craft",
+      "url": "https://polytopia.io/",
+      "desktop": {
+        "viewport": "1280x800",
+        "capturedAt": "2026-12-24T09:01:33.270Z",
+        "status": 200,
+        "finalUrl": "https://polytopia.com/",
+        "loadMs": 4327,
+        "gated": false,
+        "screenshot": "screenshots/polytopia-1280.png",
+        "consoleErrorCount": 0,
+        "pageErrorCount": 1,
+        "metrics": {
+          "title": "The Battle of Polytopia — Award-winning 4X strategy",
+          "heading": "THE AWARD-WINNING\nSTRATEGY GAME",
+          "overflowX": 0,
+          "visibleInteractiveCount": 1,
+          "sub44Count": 1,
+          "sub44Pct": 100,
+          "sub24Count": 0,
+          "minTargetPx": 36,
+          "primaryButtons": [],
+          "inputs": [
+            {
+              "type": "email",
+              "placeholder": "your@email.com"
+            }
+          ],
+          "textInputCount": 0,
+          "hasMuteWord": false,
+          "hasReduceMotionWord": false,
+          "hasAriaLive": false
+        }
+      },
+      "mobile": {
+        "viewport": "360x800",
+        "capturedAt": "2026-12-24T09:01:36.888Z",
+        "status": 200,
+        "finalUrl": "https://polytopia.com/",
+        "loadMs": 3586,
+        "gated": false,
+        "screenshot": "screenshots/polytopia-360.png",
+        "consoleErrorCount": 0,
+        "pageErrorCount": 1,
+        "metrics": {
+          "title": "The Battle of Polytopia — Award-winning 4X strategy",
+          "heading": "THE AWARD-WINNING\nSTRATEGY GAME",
+          "overflowX": 0,
+          "visibleInteractiveCount": 5,
+          "sub44Count": 5,
+          "sub44Pct": 100,
+          "sub24Count": 4,
+          "minTargetPx": 20,
+          "primaryButtons": [],
+          "inputs": [
+            {
+              "type": "email",
+              "placeholder": "your@email.com"
+            }
+          ],
+          "textInputCount": 0,
+          "hasMuteWord": false,
+          "hasReduceMotionWord": false,
+          "hasAriaLive": false
+        }
+      }
+    },
+    {
+      "slug": "brawl-stars",
+      "name": "Supercell — Brawl Stars (Pin Emotes & 2-Min Pace)",
+      "category": "kid-emotes-juice",
+      "url": "https://supercell.com/en/games/brawlstars/",
+      "desktop": {
+        "viewport": "1280x800",
+        "capturedAt": "2026-12-24T09:01:40.110Z",
+        "status": 200,
+        "finalUrl": "https://supercell.com/brawlstars/en/",
+        "loadMs": 3192,
+        "gated": false,
+        "screenshot": "screenshots/brawl-stars-1280.png",
+        "consoleErrorCount": 0,
+        "pageErrorCount": 0,
+        "metrics": {
+          "title": "Brawl Stars × Supercell",
+          "heading": "Play now",
+          "overflowX": 0,
+          "visibleInteractiveCount": 38,
+          "sub44Count": 28,
+          "sub44Pct": 73.7,
+          "sub24Count": 26,
+          "minTargetPx": 17,
+          "primaryButtons": [
+            {
+              "text": "Manage Cookies",
+              "w": 111,
+              "h": 45,
+              "visible": true
+            },
+            {
+              "text": "Accept All Cookies",
+              "w": 155,
+              "h": 43,
+              "visible": true
+            }
+          ],
+          "inputs": [
+            {
+              "type": "checkbox",
+              "placeholder": ""
+            },
+            {
+              "type": "checkbox",
+              "placeholder": ""
+            },
+            {
+              "type": "text",
+              "placeholder": "Search vendors"
+            },
+            {
+              "type": "checkbox",
+              "placeholder": ""
+            },
+            {
+              "type": "checkbox",
+              "placeholder": ""
+            },
+            {
+              "type": "checkbox",
+              "placeholder": ""
+            }
+          ],
+          "textInputCount": 1,
+          "hasMuteWord": false,
+          "hasReduceMotionWord": false,
+          "hasAriaLive": true
+        }
+      },
+      "mobile": {
+        "viewport": "360x800",
+        "capturedAt": "2026-12-24T09:01:43.131Z",
+        "status": 200,
+        "finalUrl": "https://supercell.com/brawlstars/en/",
+        "loadMs": 2991,
+        "gated": false,
+        "screenshot": "screenshots/brawl-stars-360.png",
+        "consoleErrorCount": 0,
+        "pageErrorCount": 0,
+        "metrics": {
+          "title": "Brawl Stars × Supercell",
+          "heading": "Play now",
+          "overflowX": 0,
+          "visibleInteractiveCount": 12,
+          "sub44Count": 6,
+          "sub44Pct": 50,
+          "sub24Count": 2,
+          "minTargetPx": 20,
+          "primaryButtons": [
+            {
+              "text": "Manage Cookies",
+              "w": 320,
+              "h": 22,
+              "visible": true
+            },
+            {
+              "text": "Accept All Cookies",
+              "w": 320,
+              "h": 42,
+              "visible": true
+            }
+          ],
+          "inputs": [
+            {
+              "type": "checkbox",
+              "placeholder": ""
+            },
+            {
+              "type": "checkbox",
+              "placeholder": ""
+            },
+            {
+              "type": "text",
+              "placeholder": "Search vendors"
+            },
+            {
+              "type": "checkbox",
+              "placeholder": ""
+            },
+            {
+              "type": "checkbox",
+              "placeholder": ""
+            },
+            {
+              "type": "checkbox",
+              "placeholder": ""
+            }
+          ],
+          "textInputCount": 1,
+          "hasMuteWord": false,
+          "hasReduceMotionWord": false,
+          "hasAriaLive": true
+        }
+      }
+    },
+    {
+      "slug": "clash-royale",
+      "name": "Supercell — Clash Royale (Tactile Drag & Emotes)",
+      "category": "kid-emotes-juice",
+      "url": "https://supercell.com/en/games/clashroyale/",
+      "desktop": {
+        "viewport": "1280x800",
+        "capturedAt": "2026-12-24T09:01:47.559Z",
+        "status": 200,
+        "finalUrl": "https://supercell.com/en/games/clashroyale/",
+        "loadMs": 4397,
+        "gated": false,
+        "screenshot": "screenshots/clash-royale-1280.png",
+        "consoleErrorCount": 0,
+        "pageErrorCount": 0,
+        "metrics": {
+          "title": "Clash Royale × Supercell",
+          "heading": "Clash Royale",
+          "overflowX": 0,
+          "visibleInteractiveCount": 36,
+          "sub44Count": 28,
+          "sub44Pct": 77.8,
+          "sub24Count": 26,
+          "minTargetPx": 17,
+          "primaryButtons": [
+            {
+              "text": "Manage Cookies",
+              "w": 111,
+              "h": 45,
+              "visible": true
+            },
+            {
+              "text": "Accept All Cookies",
+              "w": 155,
+              "h": 43,
+              "visible": true
+            }
+          ],
+          "inputs": [
+            {
+              "type": "checkbox",
+              "placeholder": ""
+            },
+            {
+              "type": "checkbox",
+              "placeholder": ""
+            },
+            {
+              "type": "text",
+              "placeholder": "Search vendors"
+            },
+            {
+              "type": "checkbox",
+              "placeholder": ""
+            },
+            {
+              "type": "checkbox",
+              "placeholder": ""
+            },
+            {
+              "type": "checkbox",
+              "placeholder": ""
+            }
+          ],
+          "textInputCount": 1,
+          "hasMuteWord": false,
+          "hasReduceMotionWord": false,
+          "hasAriaLive": true
+        }
+      },
+      "mobile": null
+    },
+    {
+      "slug": "mario-party-jamboree",
+      "name": "Nintendo — Super Mario Party Jamboree",
+      "category": "family-party-craft",
+      "url": "https://www.nintendo.com/us/store/products/super-mario-party-jamboree-switch/",
+      "desktop": {
+        "viewport": "1280x800",
+        "capturedAt": "2026-12-24T09:01:52.250Z",
+        "status": 200,
+        "finalUrl": "https://www.nintendo.com/us/store/products/super-mario-party-jamboree-switch/",
+        "loadMs": 4664,
+        "gated": false,
+        "screenshot": "screenshots/mario-party-jamboree-1280.png",
+        "consoleErrorCount": 1,
+        "pageErrorCount": 0,
+        "metrics": {
+          "title": "Super Mario Party™ Jamboree for Nintendo Switch - Nintendo Official Site",
+          "heading": "",
+          "overflowX": 0,
+          "visibleInteractiveCount": 79,
+          "sub44Count": 40,
+          "sub44Pct": 50.6,
+          "sub24Count": 10,
+          "minTargetPx": 0,
+          "primaryButtons": [
+            {
+              "text": "Explore",
+              "w": 103,
+              "h": 48,
+              "visible": true
+            },
+            {
+              "text": "Shop",
+              "w": 86,
+              "h": 48,
+              "visible": true
+            },
+            {
+              "text": "Support",
+              "w": 107,
+              "h": 48,
+              "visible": true
+            },
+            {
+              "text": "Search",
+              "w": 16,
+              "h": 16,
+              "visible": true
+            },
+            {
+              "text": "submit",
+              "w": 63,
+              "h": 20,
+              "visible": true
+            },
+            {
+              "text": "Close",
+              "w": 24,
+              "h": 59,
+              "visible": true
+            },
+            {
+              "text": "Search",
+              "w": 97,
+              "h": 32,
+              "visible": true
+            },
+            {
+              "text": "Log in / Sign up",
+              "w": 155,
+              "h": 30,
+              "visible": true
+            }
+          ],
+          "inputs": [
+            {
+              "type": "text",
+              "placeholder": "Search games, hardware, news, support, and more"
+            },
+            {
+              "type": "submit",
+              "placeholder": ""
+            },
+            {
+              "type": "text",
+              "placeholder": "Search games, hardware, news, support, and more"
+            },
+            {
+              "type": "submit",
+              "placeholder": ""
+            },
+            {
+              "type": "search",
+              "placeholder": ""
+            },
+            {
+              "type": "text",
+              "placeholder": ""
+            }
+          ],
+          "textInputCount": 4,
+          "hasMuteWord": false,
+          "hasReduceMotionWord": false,
+          "hasAriaLive": true
+        }
+      },
+      "mobile": null
+    },
+    {
+      "slug": "clubhouse-games-51",
+      "name": "Nintendo — Clubhouse Games: 51 Worldwide Classics",
+      "category": "family-tabletop-craft",
+      "url": "https://www.nintendo.com/us/store/products/clubhouse-games-51-worldwide-classics-switch/",
+      "desktop": {
+        "viewport": "1280x800",
+        "capturedAt": "2026-12-24T09:01:58.277Z",
+        "status": 200,
+        "finalUrl": "https://www.nintendo.com/us/store/products/clubhouse-games-51-worldwide-classics-switch/",
+        "loadMs": 5994,
+        "gated": false,
+        "screenshot": "screenshots/clubhouse-games-51-1280.png",
+        "consoleErrorCount": 1,
+        "pageErrorCount": 0,
+        "metrics": {
+          "title": "Clubhouse Games™: 51 Worldwide Classics for Nintendo Switch - Nintendo Official Site",
+          "heading": "",
+          "overflowX": 0,
+          "visibleInteractiveCount": 71,
+          "sub44Count": 35,
+          "sub44Pct": 49.3,
+          "sub24Count": 8,
+          "minTargetPx": 1,
+          "primaryButtons": [
+            {
+              "text": "Explore",
+              "w": 103,
+              "h": 48,
+              "visible": true
+            },
+            {
+              "text": "Shop",
+              "w": 86,
+              "h": 48,
+              "visible": true
+            },
+            {
+              "text": "Support",
+              "w": 107,
+              "h": 48,
+              "visible": true
+            },
+            {
+              "text": "Search",
+              "w": 16,
+              "h": 16,
+              "visible": true
+            },
+            {
+              "text": "submit",
+              "w": 63,
+              "h": 20,
+              "visible": true
+            },
+            {
+              "text": "Close",
+              "w": 24,
+              "h": 59,
+              "visible": true
+            },
+            {
+              "text": "Search",
+              "w": 97,
+              "h": 32,
+              "visible": true
+            },
+            {
+              "text": "Log in / Sign up",
+              "w": 155,
+              "h": 30,
+              "visible": true
+            }
+          ],
+          "inputs": [
+            {
+              "type": "text",
+              "placeholder": "Search games, hardware, news, support, and more"
+            },
+            {
+              "type": "submit",
+              "placeholder": ""
+            },
+            {
+              "type": "text",
+              "placeholder": "Search games, hardware, news, support, and more"
+            },
+            {
+              "type": "submit",
+              "placeholder": ""
+            },
+            {
+              "type": "search",
+              "placeholder": ""
+            },
+            {
+              "type": "checkbox",
+              "placeholder": ""
+            }
+          ],
+          "textInputCount": 3,
+          "hasMuteWord": false,
+          "hasReduceMotionWord": false,
+          "hasAriaLive": true
+        }
+      },
+      "mobile": null
+    },
+    {
+      "slug": "among-us-innersloth",
+      "name": "Innersloth — Among Us (Quick Chat Safety Ref)",
+      "category": "kid-safe-chat",
+      "url": "https://www.innersloth.com/games/among-us/",
+      "desktop": {
+        "viewport": "1280x800",
+        "capturedAt": "2026-12-24T09:02:01.866Z",
+        "status": 200,
+        "finalUrl": "https://www.innersloth.com/games/among-us/",
+        "loadMs": 3557,
+        "gated": false,
+        "screenshot": "screenshots/among-us-innersloth-1280.png",
+        "consoleErrorCount": 1,
+        "pageErrorCount": 0,
+        "metrics": {
+          "title": "Among Us | Innersloth - Creators of Among Us and The Henry Stickmin Collection!",
+          "heading": "Among Us is a party game of\nteamwork and betrayal.",
+          "overflowX": 0,
+          "visibleInteractiveCount": 21,
+          "sub44Count": 12,
+          "sub44Pct": 57.1,
+          "sub24Count": 7,
+          "minTargetPx": 17,
+          "primaryButtons": [],
+          "inputs": [
+            {
+              "type": "email",
+              "placeholder": ""
+            },
+            {
+              "type": "hidden",
+              "placeholder": ""
+            },
+            {
+              "type": "hidden",
+              "placeholder": ""
+            },
+            {
+              "type": "hidden",
+              "placeholder": ""
+            },
+            {
+              "type": "hidden",
+              "placeholder": ""
+            },
+            {
+              "type": "hidden",
+              "placeholder": ""
+            }
+          ],
+          "textInputCount": 0,
+          "hasMuteWord": false,
+          "hasReduceMotionWord": false,
+          "hasAriaLive": true
+        }
+      },
+      "mobile": null
+    },
+    {
+      "slug": "poki-raft-wars",
+      "name": "Poki — Raft Wars (Cartoon Ballistic Naval Arc)",
+      "category": "kid-naval-juice",
+      "url": "https://poki.com/en/g/raft-wars",
+      "desktop": {
+        "viewport": "1280x800",
+        "capturedAt": "2026-12-24T09:02:05.667Z",
+        "status": 200,
+        "finalUrl": "https://poki.com/en/g/raft-wars",
+        "loadMs": 3772,
+        "gated": false,
+        "screenshot": "screenshots/poki-raft-wars-1280.png",
+        "consoleErrorCount": 5,
+        "pageErrorCount": 0,
+        "metrics": {
+          "title": "Raft Wars - Play Online for Free! | Poki",
+          "heading": "Raft Wars",
+          "overflowX": 0,
+          "visibleInteractiveCount": 37,
+          "sub44Count": 8,
+          "sub44Pct": 21.6,
+          "sub24Count": 0,
+          "minTargetPx": 28,
+          "primaryButtons": [
+            {
+              "text": "Profile",
+              "w": 46,
+              "h": 38,
+              "visible": true
+            },
+            {
+              "text": "What are you playing today?",
+              "w": 47,
+              "h": 38,
+              "visible": true
+            },
+            {
+              "text": "554.4K\nLike",
+              "w": 41,
+              "h": 40,
+              "visible": true
+            },
+            {
+              "text": "114.4K\nDislike",
+              "w": 40,
+              "h": 40,
+              "visible": true
+            },
+            {
+              "text": "Report a bug",
+              "w": 40,
+              "h": 40,
+              "visible": true
+            },
+            {
+              "text": "Fullscreen",
+              "w": 40,
+              "h": 40,
+              "visible": true
+            },
+            {
+              "text": "Close",
+              "w": 32,
+              "h": 46,
+              "visible": true
+            },
+            {
+              "text": "To Privacy Center",
+              "w": 206,
+              "h": 48,
+              "visible": true
+            }
+          ],
+          "inputs": [
+            {
+              "type": "search",
+              "placeholder": "What are you playing today?"
+            }
+          ],
+          "textInputCount": 1,
+          "hasMuteWord": false,
+          "hasReduceMotionWord": false,
+          "hasAriaLive": false
+        }
+      },
+      "mobile": {
+        "viewport": "360x800",
+        "capturedAt": "2026-12-24T09:02:09.162Z",
+        "status": 200,
+        "finalUrl": "https://poki.com/en/g/raft-wars",
+        "loadMs": 3466,
+        "gated": false,
+        "screenshot": "screenshots/poki-raft-wars-360.png",
+        "consoleErrorCount": 1,
+        "pageErrorCount": 0,
+        "metrics": {
+          "title": "Raft Wars - Play Online for Free! | Poki",
+          "heading": "",
+          "overflowX": 0,
+          "visibleInteractiveCount": 21,
+          "sub44Count": 2,
+          "sub44Pct": 9.5,
+          "sub24Count": 0,
+          "minTargetPx": 30,
+          "primaryButtons": [
+            {
+              "text": "Search",
+              "w": 44,
+              "h": 44,
+              "visible": true
+            },
+            {
+              "text": "Profile",
+              "w": 44,
+              "h": 44,
+              "visible": true
+            },
+            {
+              "text": "Close",
+              "w": 32,
+              "h": 46,
+              "visible": true
+            },
+            {
+              "text": "To Privacy Center",
+              "w": 214,
+              "h": 48,
+              "visible": true
+            }
+          ],
+          "inputs": [
+            {
+              "type": "search",
+              "placeholder": "What do you play?"
+            }
+          ],
+          "textInputCount": 1,
+          "hasMuteWord": false,
+          "hasReduceMotionWord": false,
+          "hasAriaLive": false
+        }
+      }
+    },
+    {
+      "slug": "mdn-web-audio-best-practices",
+      "name": "MDN — Web Audio API Best Practices",
+      "category": "audio-standard",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API/Best_practices",
+      "desktop": {
+        "viewport": "1280x800",
+        "capturedAt": "2026-12-24T09:02:11.422Z",
+        "status": 200,
+        "finalUrl": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API/Best_practices",
+        "loadMs": 2231,
+        "gated": false,
+        "screenshot": "screenshots/mdn-web-audio-best-practices-1280.png",
+        "consoleErrorCount": 0,
+        "pageErrorCount": 0,
+        "metrics": {
+          "title": "Web Audio API best practices - Web APIs | MDN",
+          "heading": "Web Audio API best practices",
+          "overflowX": 0,
+          "visibleInteractiveCount": 35,
+          "sub44Count": 26,
+          "sub44Pct": 74.3,
+          "sub24Count": 4,
+          "minTargetPx": 20,
+          "primaryButtons": [
+            {
+              "text": "HTML",
+              "w": 88,
+              "h": 37,
+              "visible": true
+            },
+            {
+              "text": "CSS",
+              "w": 74,
+              "h": 37,
+              "visible": true
+            },
+            {
+              "text": "JavaScript",
+              "w": 122,
+              "h": 37,
+              "visible": true
+            },
+            {
+              "text": "Web APIs",
+              "w": 117,
+              "h": 37,
+              "visible": true
+            },
+            {
+              "text": "All",
+              "w": 62,
+              "h": 37,
+              "visible": true
+            },
+            {
+              "text": "Learn",
+              "w": 107,
+              "h": 37,
+              "visible": true
+            },
+            {
+              "text": "Tools",
+              "w": 105,
+              "h": 37,
+              "visible": true
+            },
+            {
+              "text": "About",
+              "w": 87,
+              "h": 37,
+              "visible": true
+            }
+          ],
+          "inputs": [],
+          "textInputCount": 0,
+          "hasMuteWord": true,
+          "hasReduceMotionWord": false,
+          "hasAriaLive": false
+        }
+      },
+      "mobile": null
+    },
+    {
+      "slug": "wcag22-target-size",
+      "name": "W3C — WCAG 2.2 Target Size Minimum",
+      "category": "accessibility-standard",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html",
+      "desktop": {
+        "viewport": "1280x800",
+        "capturedAt": "2026-12-24T09:02:13.580Z",
+        "status": 200,
+        "finalUrl": "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html",
+        "loadMs": 2130,
+        "gated": false,
+        "screenshot": "screenshots/wcag22-target-size-1280.png",
+        "consoleErrorCount": 0,
+        "pageErrorCount": 0,
+        "metrics": {
+          "title": "Understanding Success Criterion 2.5.8: Target Size (Minimum) | WAI | W3C",
+          "heading": "Understanding SC 2.5.8\nTarget Size (Minimum) (Level AA)",
+          "overflowX": 0,
+          "visibleInteractiveCount": 22,
+          "sub44Count": 16,
+          "sub44Pct": 72.7,
+          "sub24Count": 0,
+          "minTargetPx": 24,
+          "primaryButtons": [],
+          "inputs": [],
+          "textInputCount": 0,
+          "hasMuteWord": false,
+          "hasReduceMotionWord": false,
+          "hasAriaLive": false
+        }
+      },
+      "mobile": null
+    }
+  ]
+}

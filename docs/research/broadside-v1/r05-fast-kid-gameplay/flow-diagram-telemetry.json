@@ -1,0 +1,101 @@
+{
+  "generatedAt": "2026-12-24T09:14:56.359Z",
+  "url": "http://127.0.0.1:53501/docs/research/broadside-v1/r05-fast-kid-gameplay/flow-timing-diagram.html",
+  "cases": [
+    {
+      "name": "Desktop 1280x800 Full Interactive Audit",
+      "consoleErrors": [],
+      "layout": {
+        "vw": 1280,
+        "overflowX": 0,
+        "visibleImages": 9,
+        "brokenImages": [],
+        "controlCount": 46,
+        "sub44Controls": [],
+        "freeTextInputsCount": 0,
+        "ariaGridCells": 100
+      },
+      "quickDeploy": {
+        "placedCount": 5,
+        "completedSec": 0.01
+      },
+      "manualSmartSnapDeploy": {
+        "placedCount": 5,
+        "elapsedSec": 0.166
+      },
+      "hit1": {
+        "anticipationMs": 11.5,
+        "totalMs": 1028,
+        "streak": 1
+      },
+      "hit2": {
+        "anticipationMs": 9.4,
+        "totalMs": 1026,
+        "streak": 2
+      },
+      "sink": {
+        "anticipationMs": 10.8,
+        "totalMs": 1111,
+        "streak": 3
+      },
+      "emoteSafety": {
+        "firstEmoteSent": true,
+        "spamBlocked": true,
+        "freeTextInputsCount": 0
+      },
+      "webAudio": {
+        "state": "running",
+        "baseLatencyMs": 5.33,
+        "soundsPlayed": 16,
+        "mutedAfterMKey": true
+      }
+    },
+    {
+      "name": "Tablet 768x1024",
+      "consoleErrors": [],
+      "layout": {
+        "vw": 768,
+        "overflowX": 0,
+        "visibleImages": 9,
+        "brokenImages": [],
+        "controlCount": 46,
+        "sub44Controls": [],
+        "freeTextInputsCount": 0,
+        "ariaGridCells": 100
+      }
+    },
+    {
+      "name": "Mobile Portrait 360x800",
+      "consoleErrors": [],
+      "layout": {
+        "vw": 360,
+        "overflowX": 0,
+        "visibleImages": 9,
+        "brokenImages": [],
+        "controlCount": 46,
+        "sub44Controls": [],
+        "freeTextInputsCount": 0,
+        "ariaGridCells": 100
+      }
+    },
+    {
+      "name": "Reduced Motion Media Query Parity",
+      "reducedMotionAttr": "true",
+      "probeState": {
+        "theme": "day",
+        "reducedMotion": true,
+        "muted": false,
+        "choreoMode": "hit",
+        "streak": 1,
+        "lastAnticipationMs": 10.1,
+        "lastChoreoMs": null,
+        "placedCount": 0,
+        "placementCompletedSec": null,
+        "audioState": "running",
+        "audioBaseLatencyMs": 5.33,
+        "soundsPlayed": 1,
+        "freeTextInputsCount": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "generatedAt": "2026-12-24T09:05:33.457Z",
+  "cardgames": {
+    "url": "https://cardgames.io/seabattle/",
+    "capturedAt": "2026-12-24T09:04:53.194Z",
+    "placementLinks": [
+      {
+        "text": "Change player...",
+        "w": 200,
+        "h": 14
+      },
+      {
+        "text": "Ready to start",
+        "w": 170,
+        "h": 39
+      },
+      {
+        "text": "Multiplayer",
+        "w": 80,
+        "h": 28
+      }
+    ],
+    "blockingSoundModalDetected": true,
+    "error": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('button:has-text(\"No\")').first()\n    - locator resolved to <button type=\"button\" id=\"random-game\" class=\"menu-feature-card random-m"
+  },
+  "supercell": [
+    {
+      "slug": "brawl-stars",
+      "url": "https://supercell.com/en/games/brawlstars/",
+      "capturedAt": "2026-12-24T09:05:26.789Z",
+      "dismissedCookies": true,
+      "screenshot": "screenshots/brawl-stars-clean-1280.png"
+    },
+    {
+      "slug": "clash-royale",
+      "url": "https://supercell.com/en/games/clashroyale/",
+      "capturedAt": "2026-12-24T09:05:30.166Z",
+      "dismissedCookies": true,
+      "screenshot": "screenshots/clash-royale-clean-1280.png"
+    }
+  ]
+}
