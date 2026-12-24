@@ -1,0 +1,2157 @@
+<!doctype html>
+<html lang="en" data-theme="day">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Broadside Bay — R03 Three.js WebGPU Ocean &amp; WebGL2 Fallback Probe</title>
+  <link rel="stylesheet" href="../r02-stylized-3d-art/atmosphere-tokens.css" />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --probe-hud-bg: rgb(255 255 255 / 0.90);
+      --probe-hud-border: rgb(14 36 57 / 0.16);
+      --probe-chip-bg: rgb(231 243 249 / 0.94);
+      --probe-shadow: 0 12px 30px rgb(10 42 74 / 0.18);
+    }
+
+    [data-theme="golden-hour"] {
+      --probe-hud-bg: rgb(16 30 46 / 0.88);
+      --probe-hud-border: rgb(255 207 110 / 0.28);
+      --probe-chip-bg: rgb(28 51 76 / 0.92);
+      --probe-shadow: 0 14px 34px rgb(3 10 20 / 0.52);
+    }
+
+    [data-theme="storm"] {
+      --probe-hud-bg: rgb(8 20 33 / 0.90);
+      --probe-hud-border: rgb(92 242 238 / 0.28);
+      --probe-chip-bg: rgb(18 40 64 / 0.92);
+      --probe-shadow: 0 14px 36px rgb(0 5 14 / 0.62);
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: var(--font-family-sans, ui-sans-serif, system-ui, -apple-system, sans-serif);
+      background: var(--ocean-water-deep, #0a568c);
+      color: var(--color-fg-default, #0e2439);
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--color-focus-ring, #0a568c);
+      outline-offset: 2px;
+    }
+
+    .probe-app {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .probe-stage {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .probe-stage canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+    }
+
+    /* --- Top HUD Header Bar (Non-obstructive, strict BEM) --- */
+    .probe-topbar {
+      position: absolute;
+      top: var(--space-3, 0.75rem);
+      left: var(--space-3, 0.75rem);
+      right: var(--space-3, 0.75rem);
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2, 0.5rem);
+      padding: var(--space-2, 0.5rem) var(--space-3, 0.75rem);
+      border-radius: var(--radius-lg, 1rem);
+      background: var(--probe-hud-bg);
+      border: 1px solid var(--probe-hud-border);
+      box-shadow: var(--probe-shadow);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .probe-brand {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2, 0.5rem);
+      min-width: 0;
+    }
+
+    .probe-brand__crest {
+      width: 30px;
+      height: 30px;
+      border-radius: var(--radius-sm, 0.375rem);
+      background: var(--color-brand, #0b6e7d);
+      color: var(--color-fg-on-accent, #ffffff);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+      border: 2px solid var(--color-brass, #ffcf6e);
+    }
+
+    .probe-brand__title {
+      margin: 0;
+      font-family: var(--font-family-display, Georgia, serif);
+      font-size: 1rem;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .probe-brand__subtitle {
+      margin: 0;
+      font-size: 0.72rem;
+      color: var(--color-fg-muted, #355068);
+      font-weight: 600;
+    }
+
+    .probe-telemetry {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .probe-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.3rem 0.6rem;
+      border-radius: var(--radius-full, 9999px);
+      background: var(--probe-chip-bg);
+      border: 1px solid var(--probe-hud-border);
+      font-family: var(--font-family-mono, ui-monospace, monospace);
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+      color: var(--color-fg-default, #0e2439);
+    }
+
+    .probe-chip--webgpu {
+      background: var(--color-valid-bg, #e7f8ef);
+      color: var(--color-valid-fg, #126341);
+      border-color: var(--color-valid-border, #1d8055);
+    }
+
+    .probe-chip--webgl2 {
+      background: var(--color-miss-bg, #e7f6fa);
+      color: var(--color-miss-fg, #095569);
+      border-color: var(--color-miss-border, #0d7c8d);
+    }
+
+    .probe-chip--warn {
+      background: var(--color-invalid-bg, #ffeae5);
+      color: var(--color-invalid-fg, #a62b17);
+      border-color: var(--color-invalid-border, #bf361f);
+    }
+
+    .probe-chip__dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+      flex-shrink: 0;
+    }
+
+    /* --- Bottom Control Dock --- */
+    .probe-dock {
+      position: absolute;
+      left: var(--space-3, 0.75rem);
+      right: var(--space-3, 0.75rem);
+      bottom: var(--space-3, 0.75rem);
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2, 0.5rem);
+      padding: var(--space-2, 0.5rem) var(--space-3, 0.75rem);
+      border-radius: var(--radius-lg, 1rem);
+      background: var(--probe-hud-bg);
+      border: 1px solid var(--probe-hud-border);
+      box-shadow: var(--probe-shadow);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .probe-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .probe-group__label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--color-fg-muted, #355068);
+      margin-right: 0.2rem;
+    }
+
+    .probe-btn {
+      appearance: none;
+      border: 1.5px solid var(--color-border-strong, #62829c);
+      background: var(--color-bg-surface-sunken, #e2eff6);
+      color: var(--color-fg-default, #0e2439);
+      font-family: var(--font-family-sans, sans-serif);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.45rem 0.78rem;
+      min-height: 44px;
+      border-radius: var(--radius-full, 9999px);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      white-space: nowrap;
+      transition: transform var(--duration-fast, 140ms) var(--ease-spring, ease),
+        background var(--duration-fast, 140ms) ease,
+        border-color var(--duration-fast, 140ms) ease;
+    }
+
+    .probe-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .probe-btn--active {
+      background: var(--color-brand, #0b6e7d);
+      color: var(--color-fg-on-accent, #ffffff);
+      border-color: var(--color-brand, #0b6e7d);
+    }
+
+    .probe-btn--fire {
+      background: var(--color-coral, #bf361f);
+      color: var(--color-fg-on-coral, #ffffff);
+      border-color: var(--color-coral, #bf361f);
+    }
+
+    .probe-btn--compact {
+      padding: 0.4rem 0.65rem;
+    }
+
+    /* --- Compact Tactical Coordinate & Hardware Drawer (Desktop corner) --- */
+    .probe-badge-card {
+      position: absolute;
+      left: var(--space-3, 0.75rem);
+      top: 5.2rem;
+      z-index: 15;
+      max-width: 280px;
+      padding: 0.65rem 0.85rem;
+      border-radius: var(--radius-md, 0.625rem);
+      background: var(--probe-hud-bg);
+      border: 1px solid var(--probe-hud-border);
+      box-shadow: var(--probe-shadow);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      font-size: 0.74rem;
+      line-height: 1.45;
+    }
+
+    .probe-badge-card__heading {
+      margin: 0 0 0.35rem;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--color-fg-accent, #095b69);
+    }
+
+    .probe-badge-card__row {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.14rem 0;
+      border-bottom: 1px dashed var(--probe-hud-border);
+    }
+
+    .probe-badge-card__row:last-child {
+      border-bottom: 0;
+    }
+
+    .probe-badge-card__key {
+      color: var(--color-fg-muted, #355068);
+      font-weight: 600;
+    }
+
+    .probe-badge-card__val {
+      font-family: var(--font-family-mono, monospace);
+      font-weight: 700;
+      text-align: right;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 165px;
+    }
+
+    .probe-controls-toggle {
+      display: none;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* --- Synchronized Keyboard ARIA Grid (visually non-intrusive, focusable) --- */
+    .probe-aria-grid {
+      position: absolute;
+      bottom: 5.4rem;
+      right: var(--space-3, 0.75rem);
+      z-index: 15;
+      padding: 0.45rem 0.65rem;
+      border-radius: var(--radius-md, 0.625rem);
+      background: var(--probe-hud-bg);
+      border: 1px solid var(--probe-hud-border);
+      box-shadow: var(--probe-shadow);
+      font-size: 0.74rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .probe-aria-grid__cell {
+      font-family: var(--font-family-mono, monospace);
+      padding: 0.22rem 0.5rem;
+      border-radius: var(--radius-sm, 0.375rem);
+      background: var(--color-brass, #ffcf6e);
+      color: var(--color-fg-on-brass, #152a45);
+      font-weight: 800;
+    }
+
+    @media (max-width: 820px) {
+      .probe-badge-card {
+        display: none;
+      }
+
+      .probe-aria-grid {
+        display: none;
+      }
+
+      .probe-brand__subtitle {
+        display: none;
+      }
+
+      .probe-topbar {
+        top: 0.5rem;
+        left: 0.5rem;
+        right: 0.5rem;
+        padding: 0.45rem 0.6rem;
+      }
+
+      .probe-dock {
+        left: 0.5rem;
+        right: 0.5rem;
+        bottom: 0.5rem;
+        padding: 0.45rem 0.55rem;
+      }
+
+      .probe-controls-toggle {
+        display: inline-flex;
+      }
+
+      .probe-dock--collapsed .probe-dock__collapsible {
+        display: none;
+      }
+
+      .probe-group__label {
+        display: none;
+      }
+
+      .probe-chip--detail {
+        display: none;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .probe-brand__title {
+        font-size: 0.88rem;
+      }
+
+      .probe-chip {
+        font-size: 0.66rem;
+        padding: 0.22rem 0.46rem;
+      }
+
+      .probe-btn {
+        font-size: 0.72rem;
+        padding: 0.36rem 0.62rem;
+      }
+    }
+  </style>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.webgpu.js",
+        "three/webgpu": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.webgpu.js",
+        "three/tsl": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.tsl.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <main class="probe-app" aria-label="Broadside Bay 3D Ocean WebGPU Probe">
+    <div id="stage" class="probe-stage" role="application" aria-label="Interactive 3D Broadside Bay Ocean & Toy-Armada Diorama"></div>
+
+    <header class="probe-topbar">
+      <div class="probe-brand">
+        <div class="probe-brand__crest" aria-hidden="true">BB</div>
+        <div>
+          <h1 class="probe-brand__title">Broadside Bay · R03 Ocean Probe</h1>
+          <p class="probe-brand__subtitle">Three.js v0.188.0 WebGPURenderer + TSL · Auto WebGL2 Fallback</p>
+        </div>
+      </div>
+
+      <div class="probe-telemetry" aria-label="Live Renderer Telemetry">
+        <span id="chip-backend" class="probe-chip probe-chip--webgl2">
+          <span class="probe-chip__dot" aria-hidden="true"></span>
+          <span id="val-backend">Detecting…</span>
+        </span>
+        <span id="chip-fps" class="probe-chip">
+          <span id="val-fps">-- FPS</span>
+        </span>
+        <span id="chip-framems" class="probe-chip">
+          <span id="val-framems">-- ms</span>
+        </span>
+        <span id="chip-draws" class="probe-chip">
+          <span id="val-draws">-- draws</span>
+        </span>
+        <span class="probe-chip probe-chip--detail">
+          <span id="val-tris">-- tris</span>
+        </span>
+      </div>
+    </header>
+
+    <aside class="probe-badge-card" aria-label="Hardware Capabilities and Shader Budget">
+      <h2 class="probe-badge-card__heading">Hardware &amp; Budget Diagnostics</h2>
+      <div class="probe-badge-card__row">
+        <span class="probe-badge-card__key">Adapter</span>
+        <span id="diag-adapter" class="probe-badge-card__val">Probing…</span>
+      </div>
+      <div class="probe-badge-card__row">
+        <span class="probe-badge-card__key">Quality Tier</span>
+        <span id="diag-tier" class="probe-badge-card__val">--</span>
+      </div>
+      <div class="probe-badge-card__row">
+        <span class="probe-badge-card__key">Ocean Grid</span>
+        <span id="diag-grid" class="probe-badge-card__val">--</span>
+      </div>
+      <div class="probe-badge-card__row">
+        <span class="probe-badge-card__key">Gerstner Octaves</span>
+        <span id="diag-octaves" class="probe-badge-card__val">--</span>
+      </div>
+      <div class="probe-badge-card__row">
+        <span class="probe-badge-card__key">Pixel Ratio</span>
+        <span id="diag-dpr" class="probe-badge-card__val">--</span>
+      </div>
+      <div class="probe-badge-card__row">
+        <span class="probe-badge-card__key">Timestamp Query</span>
+        <span id="diag-ts" class="probe-badge-card__val">--</span>
+      </div>
+    </aside>
+
+    <div
+      id="tactical-cursor"
+      class="probe-aria-grid"
+      tabindex="0"
+      role="grid"
+      aria-label="10 by 10 Broadside Bay Tactical Ocean Grid. Use Arrow keys or WASD to move coordinates and Enter or Space to fire a broadside volley."
+    >
+      <span>Target Cell</span>
+      <span id="val-coord" class="probe-aria-grid__cell">E5</span>
+      <span id="val-coord-hint">Click water or press Enter</span>
+    </div>
+
+    <section id="dock" class="probe-dock probe-dock--collapsed" aria-label="Ocean Probe Controls">
+      <div class="probe-group">
+        <button id="btn-fire" class="probe-btn probe-btn--fire" type="button">
+          Fire Volley
+        </button>
+        <button
+          id="btn-motion"
+          class="probe-btn probe-btn--compact"
+          type="button"
+          aria-pressed="false"
+        >
+          Reduce Motion
+        </button>
+        <button
+          id="btn-toggle-dock"
+          class="probe-btn probe-btn--compact probe-controls-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="dock-controls"
+        >
+          Controls
+        </button>
+      </div>
+
+      <div id="dock-controls" class="probe-group probe-dock__collapsible">
+        <span class="probe-group__label">Atmosphere</span>
+        <button class="probe-btn probe-btn--active" data-theme-btn="day" type="button" aria-pressed="true">Day</button>
+        <button class="probe-btn" data-theme-btn="golden-hour" type="button" aria-pressed="false">Golden Hour</button>
+        <button class="probe-btn" data-theme-btn="storm" type="button" aria-pressed="false">Storm</button>
+      </div>
+
+      <div class="probe-group probe-dock__collapsible">
+        <span class="probe-group__label">Tier</span>
+        <button class="probe-btn" data-tier-btn="ultra" type="button" aria-pressed="false">Ultra</button>
+        <button class="probe-btn" data-tier-btn="balanced" type="button" aria-pressed="false">Balanced</button>
+        <button class="probe-btn" data-tier-btn="low-power" type="button" aria-pressed="false">Low-Power</button>
+      </div>
+    </section>
+
+    <div id="live-region" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+  </main>
+
+  <script type="module">
+    import * as THREE from 'three/webgpu';
+    import {
+      Fn,
+      uniform,
+      float,
+      vec2,
+      vec3,
+      color,
+      positionLocal,
+      positionWorld,
+      cameraPosition,
+      sin,
+      cos,
+      dot,
+      normalize,
+      pow,
+      max,
+      clamp,
+      mix,
+      smoothstep,
+      step,
+      fract,
+      abs,
+      length,
+      exp,
+      mx_noise_float,
+      transformNormalToView,
+      varying,
+    } from 'three/tsl';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+
+    // =========================================================================
+    // 1. URL Parameters & Feature Detection (Secure Context + Adapter Probe)
+    // =========================================================================
+    const params = new URLSearchParams(window.location.search);
+    const requestedBackend = params.get('backend') || 'auto'; // 'auto' | 'webgl2'
+    const requestedTier = params.get('tier') || 'auto'; // 'auto' | 'ultra' | 'balanced' | 'low-power'
+    const requestedTheme = params.get('theme') || 'day'; // 'day' | 'golden-hour' | 'storm'
+    const requestedMotion = params.get('motion'); // 'reduced' | 'full' | null
+    const triggerDemoVolley = params.get('volley') === '1';
+
+    const mediaReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let reducedMotion =
+      requestedMotion === 'reduced' ? true : requestedMotion === 'full' ? false : mediaReducedMotion.matches;
+
+    async function probeHardwareCapabilities() {
+      const caps = {
+        isSecureContext: Boolean(window.isSecureContext),
+        hasNavigatorGpu: Boolean(navigator.gpu),
+        adapterFound: false,
+        isFallbackAdapter: false,
+        adapterLabel: 'Unknown GPU',
+        vendor: null,
+        architecture: null,
+        featuresCount: 0,
+        timestampQuery: false,
+        maxTextureDimension2D: 0,
+        webgl2Supported: false,
+        webgl2Renderer: null,
+        deviceMemory: navigator.deviceMemory ?? null,
+        hardwareConcurrency: navigator.hardwareConcurrency ?? null,
+      };
+
+      if (navigator.gpu) {
+        try {
+          const adapter = await navigator.gpu.requestAdapter({ powerPreference: 'high-performance' });
+          if (adapter) {
+            caps.adapterFound = true;
+            caps.isFallbackAdapter = Boolean(adapter.isFallbackAdapter);
+            const info = adapter.info ?? {};
+            caps.vendor = info.vendor || null;
+            caps.architecture = info.architecture || null;
+            caps.featuresCount = adapter.features.size;
+            caps.timestampQuery = adapter.features.has('timestamp-query');
+            caps.maxTextureDimension2D = adapter.limits.maxTextureDimension2D;
+            caps.adapterLabel = [info.vendor, info.architecture].filter(Boolean).join(' · ') || 'WebGPU Hardware';
+          }
+        } catch (err) {
+          caps.gpuProbeError = String(err);
+        }
+      }
+
+      const probeCanvas = document.createElement('canvas');
+      const gl = probeCanvas.getContext('webgl2');
+      if (gl) {
+        caps.webgl2Supported = true;
+        const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+        caps.webgl2Renderer = dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER);
+        if (!caps.adapterFound && caps.webgl2Renderer) {
+          const shortMatch = caps.webgl2Renderer.match(/Apple M\d[^,)]*|SwiftShader|NVIDIA[^,)]*|AMD[^,)]*|Intel[^,)]*/i);
+          caps.adapterLabel = shortMatch ? shortMatch[0] : caps.webgl2Renderer.slice(0, 28);
+        }
+      }
+      return caps;
+    }
+
+    // =========================================================================
+    // 2. Quality Tier Matrix & R02 Atmosphere Presets
+    // =========================================================================
+    const QUALITY_TIERS = {
+      ultra: {
+        id: 'ultra',
+        label: 'Ultra (WebGPU)',
+        segments: 160,
+        octaves: 4,
+        maxDpr: 2.0,
+        shadows: true,
+        shadowMapSize: 2048,
+        causticsStrength: 1.0,
+        splashCount: 112,
+      },
+      balanced: {
+        id: 'balanced',
+        label: 'Balanced (WebGL2)',
+        segments: 112,
+        octaves: 3,
+        maxDpr: 1.5,
+        shadows: true,
+        shadowMapSize: 1024,
+        causticsStrength: 0.85,
+        splashCount: 72,
+      },
+      'low-power': {
+        id: 'low-power',
+        label: 'Low-Power (Mobile)',
+        segments: 64,
+        octaves: 2,
+        maxDpr: 1.25,
+        shadows: false,
+        shadowMapSize: 512,
+        causticsStrength: 0.55,
+        splashCount: 36,
+      },
+    };
+
+    // Exact Broadside Bay R02 Atmosphere Contract (Jewel-Lagoon Golden-Hour + Elevated Shadow Floor Law)
+    const ATMOSPHERES = {
+      day: {
+        id: 'day',
+        skyZenith: '#1e88d8',
+        skyMid: '#58c7e8',
+        skyHorizon: '#a8f0f7',
+        waterDeep: '#0a568c',
+        waterMid: '#0d7c8d',
+        waterShallow: '#16c2c2',
+        caustics: '#9cf8f8',
+        foam: '#f4feff',
+        gridLine: '#e8ffff',
+        sunColor: '#fff7e4',
+        sunIntensity: 2.65,
+        sunDir: new THREE.Vector3(0.55, 0.72, 0.42).normalize(), // ~36 deg high sunlit day
+        hemiSky: '#a8f0f7',
+        hemiGround: '#32b8c4',
+        hemiIntensity: 1.25,
+        fillColor: '#6fe8ee',
+        fillIntensity: 0.75,
+        beaconIntensity: 1.2,
+        beamOpacity: 0.08,
+        sunGlint: 0.72,
+        fogColor: '#9be8f3',
+        fogNear: 58,
+        fogFar: 138,
+        exposure: 1.08,
+      },
+      'golden-hour': {
+        id: 'golden-hour',
+        skyZenith: '#165a8e',
+        skyMid: '#4fb6d6', // Jewel-Lagoon Golden-Hour Rule: sapphire-teal upper reflection dome
+        skyHorizon: '#ffd07a', // Warm honey-gold confined to lower horizon band
+        waterDeep: '#0a4a7c',
+        waterMid: '#0d6c8a',
+        waterShallow: '#12a8b2',
+        caustics: '#ffe69c',
+        foam: '#fff6dc',
+        gridLine: '#ffe69c',
+        sunColor: '#ffba5a',
+        sunIntensity: 3.05,
+        sunDir: new THREE.Vector3(-0.62, 0.48, 0.62).normalize(), // 3/4 warm golden raking light (lights lighthouse & hulls cleanly!)
+        hemiSky: '#98e0ee',
+        hemiGround: '#1d7690',
+        hemiIntensity: 1.18,
+        fillColor: '#38d6d4',
+        fillIntensity: 0.95,
+        beaconIntensity: 4.8,
+        beamOpacity: 0.28,
+        sunGlint: 0.78,
+        fogColor: '#9ed5dc',
+        fogNear: 52,
+        fogFar: 132,
+        exposure: 1.07,
+      },
+      storm: {
+        id: 'storm',
+        skyZenith: '#0e2640',
+        skyMid: '#245273',
+        skyHorizon: '#4c829e',
+        waterDeep: '#092948',
+        waterMid: '#0e4d70',
+        waterShallow: '#13718a',
+        caustics: '#7cf0f0',
+        foam: '#ebfcff',
+        gridLine: '#7cf0f0',
+        sunColor: '#cbeaff',
+        sunIntensity: 1.85,
+        sunDir: new THREE.Vector3(0.42, 0.62, -0.66).normalize(), // 32 deg diffused storm break
+        hemiSky: '#68a4c4',
+        hemiGround: '#11425e',
+        hemiIntensity: 1.02,
+        fillColor: '#38e4de',
+        fillIntensity: 0.85,
+        beaconIntensity: 9.0,
+        beamOpacity: 0.42,
+        sunGlint: 0.65,
+        fogColor: '#2d5c78',
+        fogNear: 46,
+        fogFar: 122,
+        exposure: 1.02,
+      },
+    };
+
+    // =========================================================================
+    // 3. Shared Analytic 4-Octave Gerstner Wave Spec (GPU TSL == CPU Buoyancy)
+    // =========================================================================
+    const GERSTNER_WAVES = [
+      { dx: 0.86, dz: 0.51, amp: 0.145, k: 0.34, speed: 1.35, q: 0.42 },
+      { dx: -0.44, dz: 0.90, amp: 0.092, k: 0.56, speed: 1.72, q: 0.38 },
+      { dx: 0.96, dz: -0.28, amp: 0.056, k: 0.92, speed: 2.15, q: 0.32 },
+      { dx: -0.78, dz: -0.62, amp: 0.034, k: 1.48, speed: 2.68, q: 0.28 },
+    ];
+
+    function sampleGerstnerCpu(x, z, tSec, activeOctaves, motionScale) {
+      const r = Math.hypot(x, z);
+      const tEdge = Math.max(0, Math.min(1, (r - 28) / (58 - 28)));
+      const atten = (1 - tEdge * tEdge * (3 - 2 * tEdge)) * motionScale;
+
+      let y = 0;
+      let dYdX = 0;
+      let dYdZ = 0;
+      for (let i = 0; i < activeOctaves; i++) {
+        const w = GERSTNER_WAVES[i];
+        const phase = w.k * (w.dx * x + w.dz * z) - w.speed * tSec;
+        const s = Math.sin(phase);
+        const c = Math.cos(phase);
+        y += w.amp * s * atten;
+        dYdX += w.k * w.amp * w.dx * c * atten;
+        dYdZ += w.k * w.amp * w.dz * c * atten;
+      }
+      return { y, pitch: -dYdZ * 0.72, roll: dYdX * 0.72 };
+    }
+
+    // =========================================================================
+    // 4. Sculpted Procedural Toybox Geometry Helpers (Single Draw Call / Ship!)
+    // =========================================================================
+    const _tmpMat = new THREE.Matrix4();
+    const _tmpPos = new THREE.Vector3();
+    const _tmpQuat = new THREE.Quaternion();
+    const _tmpEuler = new THREE.Euler();
+    const _tmpScale = new THREE.Vector3();
+    const _tmpColor = new THREE.Color();
+
+    function bakePart(list, rawGeom, hexColor, pos = [0, 0, 0], rot = [0, 0, 0], scale = [1, 1, 1]) {
+      const g = rawGeom.index ? rawGeom.toNonIndexed() : rawGeom.clone();
+      rawGeom.dispose();
+      _tmpEuler.set(rot[0], rot[1], rot[2]);
+      _tmpQuat.setFromEuler(_tmpEuler);
+      _tmpPos.set(pos[0], pos[1], pos[2]);
+      _tmpScale.set(scale[0], scale[1], scale[2]);
+      _tmpMat.compose(_tmpPos, _tmpQuat, _tmpScale);
+      g.applyMatrix4(_tmpMat);
+      g.computeVertexNormals();
+      if (g.attributes.uv) g.deleteAttribute('uv');
+      const count = g.attributes.position.count;
+      const colors = new Float32Array(count * 3);
+      _tmpColor.set(hexColor);
+      for (let i = 0; i < count; i++) {
+        colors[i * 3] = _tmpColor.r;
+        colors[i * 3 + 1] = _tmpColor.g;
+        colors[i * 3 + 2] = _tmpColor.b;
+      }
+      g.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+      list.push(g);
+    }
+
+    function createTaperedHullGeom(lengthZ, widthX, heightY, bowSharpness = 0.22) {
+      // Custom beveled nautical hull along Z axis (+Z is bow)
+      const shape = new THREE.Shape();
+      const hw = widthX * 0.5;
+      const hl = lengthZ * 0.5;
+      shape.moveTo(-hw * 0.74, -hl);
+      shape.quadraticCurveTo(-hw, -hl * 0.4, -hw, hl * 0.25);
+      shape.quadraticCurveTo(-hw * 0.92, hl * 0.78, 0, hl);
+      shape.quadraticCurveTo(hw * 0.92, hl * 0.78, hw, hl * 0.25);
+      shape.quadraticCurveTo(hw, -hl * 0.4, hw * 0.74, -hl);
+      shape.quadraticCurveTo(0, -hl * (1 + bowSharpness * 0.15), -hw * 0.74, -hl);
+
+      const geom = new THREE.ExtrudeGeometry(shape, {
+        depth: heightY,
+        bevelEnabled: true,
+        bevelThickness: Math.min(0.09, heightY * 0.22),
+        bevelSize: Math.min(0.08, widthX * 0.08),
+        bevelSegments: 2,
+        curveSegments: 10,
+      });
+      // Extrude builds in XY with +Z depth -> rotate so shape lies in XZ and height is +Y
+      geom.rotateX(Math.PI * 0.5);
+      geom.translate(0, heightY * 0.65, 0);
+      return geom;
+    }
+
+    function buildShipMesh(spec, sharedEnamelMat) {
+      const parts = [];
+      const cell = 1.8;
+      const hullLen = spec.cells * cell * 0.88;
+
+      if (spec.id === 'skydeck-monarch') {
+        // 5-cell Flagship Carrier (Navy + Slate Flight Deck + Coral Island + Mini Jets)
+        bakePart(parts, createTaperedHullGeom(hullLen, 1.55, 0.72), '#153a63', [0, 0.05, 0]);
+        bakePart(parts, new THREE.BoxGeometry(1.72, 0.14, hullLen * 0.92), '#294666', [0, 0.72, 0]);
+        bakePart(parts, new THREE.BoxGeometry(1.78, 0.08, hullLen * 0.94), '#fff6e6', [0, 0.64, 0]);
+        // Brass runway dashes
+        for (let d = -3; d <= 3; d++) {
+          bakePart(parts, new THREE.BoxGeometry(0.12, 0.04, 0.45), '#eab84b', [-0.15, 0.8, d * 0.95]);
+        }
+        // Offset bridge island
+        bakePart(parts, new THREE.BoxGeometry(0.46, 0.86, 1.48), '#fff6e6', [0.56, 1.18, -0.35]);
+        bakePart(parts, new THREE.BoxGeometry(0.52, 0.18, 1.54), '#e8553a', [0.56, 1.66, -0.35]);
+        bakePart(parts, new THREE.CylinderGeometry(0.05, 0.07, 0.68, 8), '#eab84b', [0.56, 2.02, -0.45]);
+        // Two toy deck aircraft (coral & amber)
+        bakePart(parts, new THREE.ConeGeometry(0.22, 0.65, 6), '#e8553a', [-0.28, 0.94, 1.6], [Math.PI * 0.5, 0, 0]);
+        bakePart(parts, new THREE.BoxGeometry(0.7, 0.06, 0.22), '#e8553a', [-0.28, 0.92, 1.55]);
+        bakePart(parts, new THREE.ConeGeometry(0.22, 0.65, 6), '#f4a636', [-0.22, 0.94, -1.6], [Math.PI * 0.5, 0, 0]);
+        bakePart(parts, new THREE.BoxGeometry(0.7, 0.06, 0.22), '#f4a636', [-0.22, 0.92, -1.65]);
+      } else if (spec.id === 'suncrest-ironclad') {
+        // 4-cell Dreadnought Cruiser (Harbor Teal + Teak Deck + Dual Brass Turrets + Coral Funnel)
+        bakePart(parts, createTaperedHullGeom(hullLen, 1.38, 0.66), '#0d8799', [0, 0.05, 0]);
+        bakePart(parts, createTaperedHullGeom(hullLen * 0.86, 1.06, 0.14), '#cc8e55', [0, 0.64, 0]);
+        // Superstructure & striped coral funnel
+        bakePart(parts, new THREE.BoxGeometry(0.86, 0.62, 1.75), '#fff6e6', [0, 0.96, -0.1]);
+        bakePart(parts, new THREE.BoxGeometry(0.92, 0.16, 0.95), '#153a63', [0, 1.34, 0.22]);
+        bakePart(parts, new THREE.CylinderGeometry(0.26, 0.3, 0.95, 12), '#e8553a', [0, 1.52, -0.45]);
+        bakePart(parts, new THREE.CylinderGeometry(0.28, 0.28, 0.18, 12), '#eab84b', [0, 1.88, -0.45]);
+        // Fore & Aft stylized rounded turrets
+        for (const zPos of [1.75, -1.85]) {
+          bakePart(parts, new THREE.CylinderGeometry(0.36, 0.42, 0.34, 12), '#fff6e6', [0, 0.86, zPos]);
+          const dir = zPos > 0 ? 1 : -1;
+          bakePart(parts, new THREE.CylinderGeometry(0.06, 0.07, 0.85, 8), '#eab84b', [-0.13, 0.94, zPos + dir * 0.45], [Math.PI * 0.46 * dir, 0, 0]);
+          bakePart(parts, new THREE.CylinderGeometry(0.06, 0.07, 0.85, 8), '#eab84b', [0.13, 0.94, zPos + dir * 0.45], [Math.PI * 0.46 * dir, 0, 0]);
+        }
+      } else if (spec.id === 'reef-runner') {
+        // 3-cell Deep Explorer Submarine (Sunlit Golden Amber + Coral Sail + Glowing Dome)
+        bakePart(parts, new THREE.CapsuleGeometry(0.56, hullLen * 0.68, 8, 16), '#f4a636', [0, 0.42, 0], [Math.PI * 0.5, 0, 0]);
+        bakePart(parts, new THREE.BoxGeometry(0.54, 0.72, 1.25), '#e8553a', [0, 1.05, 0.15]);
+        bakePart(parts, new THREE.SphereGeometry(0.32, 12, 10), '#ffd875', [0, 0.52, hullLen * 0.38]);
+        bakePart(parts, new THREE.CylinderGeometry(0.06, 0.07, 0.75, 8), '#eab84b', [0, 1.65, 0.3]);
+        bakePart(parts, new THREE.BoxGeometry(1.48, 0.09, 0.45), '#153a63', [0, 0.56, 0.55]);
+        bakePart(parts, new THREE.CylinderGeometry(0.28, 0.08, 0.34, 10), '#eab84b', [0, 0.42, -hullLen * 0.46], [Math.PI * 0.5, 0, 0]);
+      } else if (spec.id === 'galehound') {
+        // 3-cell Swift Frigate (Sailcloth Cream over Navy Keel + Tall Mast & Billowing Coral Pennant)
+        bakePart(parts, createTaperedHullGeom(hullLen, 1.18, 0.56), '#153a63', [0, 0.04, 0]);
+        bakePart(parts, createTaperedHullGeom(hullLen * 0.94, 1.12, 0.32), '#fff6e6', [0, 0.44, 0]);
+        bakePart(parts, new THREE.BoxGeometry(0.68, 0.48, 1.25), '#0d8799', [0, 0.88, -0.35]);
+        bakePart(parts, new THREE.CylinderGeometry(0.06, 0.08, 2.25, 8), '#eab84b', [0, 1.72, 0.25]);
+        bakePart(parts, new THREE.BoxGeometry(1.18, 1.12, 0.09), '#fffbf2', [0, 1.68, 0.36]);
+        bakePart(parts, new THREE.ConeGeometry(0.24, 0.78, 4), '#e8553a', [0, 2.75, -0.05], [-Math.PI * 0.5, 0, 0]);
+      } else {
+        // 2-cell Skipjack Patrol Gunboat (Signal Coral Hull + Cream Cabin + Amber Life-Ring)
+        bakePart(parts, createTaperedHullGeom(hullLen, 1.16, 0.54), '#e8553a', [0, 0.04, 0]);
+        bakePart(parts, new THREE.BoxGeometry(0.76, 0.56, 1.05), '#fff6e6', [0, 0.78, -0.2]);
+        bakePart(parts, new THREE.BoxGeometry(0.84, 0.16, 1.12), '#153a63', [0, 1.12, -0.2]);
+        bakePart(parts, new THREE.TorusGeometry(0.24, 0.08, 8, 14), '#f4a636', [0, 0.78, -0.78]);
+        bakePart(parts, new THREE.CylinderGeometry(0.18, 0.24, 0.26, 10), '#eab84b', [0, 0.68, 0.78]);
+        bakePart(parts, new THREE.CylinderGeometry(0.06, 0.07, 0.55, 8), '#eab84b', [0, 0.78, 1.05], [Math.PI * 0.42, 0, 0]);
+      }
+
+      const merged = mergeGeometries(parts, false);
+      parts.forEach((p) => p.dispose());
+      const mesh = new THREE.Mesh(merged, sharedEnamelMat);
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+      return mesh;
+    }
+
+    function buildHarborIsland(sharedMat) {
+      const parts = [];
+      // Sunlit Sandbar base
+      bakePart(parts, new THREE.CylinderGeometry(5.8, 7.6, 1.25, 22), '#f2d49c', [0, -0.1, 0]);
+      // Terraced Sandstone Cliffs
+      bakePart(parts, new THREE.CylinderGeometry(4.2, 5.4, 1.4, 18), '#c7a47e', [-0.6, 0.9, -0.5]);
+      bakePart(parts, new THREE.CylinderGeometry(2.7, 3.8, 1.3, 14), '#8c7868', [-1.0, 2.0, -0.8]);
+      // Emerald coastal grass terrace
+      bakePart(parts, new THREE.CylinderGeometry(2.85, 2.95, 0.26, 14), '#2ca36e', [-1.0, 2.7, -0.8]);
+      bakePart(parts, new THREE.CylinderGeometry(4.1, 4.3, 0.22, 16), '#38b57c', [0.3, 1.6, 0.4]);
+
+      // Iconic Red & Cream Striped Lighthouse Tower
+      const lx = -1.1;
+      const lz = -0.9;
+      const stripeColors = ['#fff6e6', '#e8553a', '#fff6e6', '#e8553a', '#fff6e6'];
+      for (let i = 0; i < stripeColors.length; i++) {
+        const rBot = 1.05 - i * 0.09;
+        const rTop = 1.05 - (i + 1) * 0.09;
+        bakePart(parts, new THREE.CylinderGeometry(rTop, rBot, 0.92, 18), stripeColors[i], [lx, 3.22 + i * 0.92, lz]);
+      }
+      // Gallery deck, brass rail, conical coral cupola
+      bakePart(parts, new THREE.CylinderGeometry(0.95, 0.72, 0.24, 18), '#153a63', [lx, 7.42, lz]);
+      bakePart(parts, new THREE.ConeGeometry(0.84, 0.95, 18), '#e8553a', [lx, 8.75, lz]);
+      bakePart(parts, new THREE.SphereGeometry(0.18, 10, 8), '#eab84b', [lx, 9.28, lz]);
+
+      // Teak Harbor Pier jutting toward the 10x10 bay
+      bakePart(parts, new THREE.BoxGeometry(1.5, 0.22, 4.4), '#cc8e55', [3.2, 0.66, 4.0], [0, 0.62, 0]);
+      for (let p = 0; p < 3; p++) {
+        bakePart(parts, new THREE.CylinderGeometry(0.14, 0.16, 1.3, 8), '#7a4b25', [2.2 + p * 0.95, 0.12, 2.6 + p * 1.15]);
+        bakePart(parts, new THREE.CylinderGeometry(0.14, 0.16, 1.3, 8), '#7a4b25', [3.3 + p * 0.95, 0.12, 1.9 + p * 1.15]);
+      }
+
+      // Stylized Palm Trees (3 clusters)
+      const palms = [
+        [2.4, 1.65, 0.2, 0.22],
+        [1.4, 1.68, 2.2, -0.18],
+        [-3.2, 1.25, 1.6, 0.26],
+      ];
+      for (const [px, py, pz, tilt] of palms) {
+        bakePart(parts, new THREE.CylinderGeometry(0.12, 0.2, 2.2, 7), '#9e6b3b', [px, py + 1.0, pz], [tilt, 0, -tilt]);
+        for (let f = 0; f < 5; f++) {
+          const ang = (f / 5) * Math.PI * 2;
+          bakePart(
+            parts,
+            new THREE.ConeGeometry(0.45, 1.55, 5),
+            f % 2 === 0 ? '#2ca36e' : '#3ec786',
+            [px + Math.cos(ang) * 0.68, py + 2.1, pz + Math.sin(ang) * 0.68],
+            [Math.sin(ang) * 0.95, ang, -Math.cos(ang) * 0.95]
+          );
+        }
+      }
+
+      // Sculpted Rocky Sea Stacks framing outer bay
+      bakePart(parts, new THREE.DodecahedronGeometry(1.35, 0), '#7c8791', [5.6, 0.4, -3.5], [0.2, 0.6, 0.1], [1.2, 0.8, 1.0]);
+      bakePart(parts, new THREE.DodecahedronGeometry(1.05, 0), '#8f99a3', [-5.8, 0.35, 3.2], [0.1, 1.1, 0.3], [1.1, 0.9, 1.2]);
+
+      const merged = mergeGeometries(parts, false);
+      parts.forEach((p) => p.dispose());
+      const islandMesh = new THREE.Mesh(merged, sharedMat);
+      islandMesh.castShadow = true;
+      islandMesh.receiveShadow = true;
+
+      // Glowing Lighthouse Lantern Core + Rotating Light Cone
+      const lanternGeom = new THREE.CylinderGeometry(0.56, 0.56, 0.78, 16);
+      const lanternMat = new THREE.MeshStandardNodeMaterial({
+        color: '#ffe899',
+        emissive: '#ffcf6e',
+        emissiveIntensity: 2.2,
+        roughness: 0.15,
+      });
+      const lanternMesh = new THREE.Mesh(lanternGeom, lanternMat);
+      lanternMesh.position.set(lx, 7.9, lz);
+
+      const beamGeom = new THREE.ConeGeometry(2.8, 17.5, 24, 1, true);
+      beamGeom.translate(0, -8.75, 0);
+      beamGeom.rotateX(Math.PI * 0.5);
+      const uBeamOpacity = uniform(0.1);
+      const beamMat = new THREE.MeshBasicNodeMaterial({
+        color: '#ffe399',
+        transparent: true,
+        depthWrite: false,
+        side: THREE.DoubleSide,
+      });
+      // Smooth TSL axial fade so the lighthouse beam feathers cleanly into mist (zero hard circular cone cutoff!)
+      beamMat.opacityNode = Fn(() => {
+        const axial = clamp(positionLocal.z.div(-17.5), 0.0, 1.0);
+        const fade = pow(float(1.0).sub(axial), 1.85).mul(smoothstep(0.0, 0.08, axial));
+        return fade.mul(uBeamOpacity);
+      })();
+      const beamMesh = new THREE.Mesh(beamGeom, beamMat);
+      beamMesh.position.set(lx, 7.95, lz);
+
+      const group = new THREE.Group();
+      group.position.set(-13.6, 0, -12.4);
+      group.add(islandMesh, lanternMesh, beamMesh);
+      return { group, lanternMat, beamMesh, beamMat, uBeamOpacity };
+    }
+
+    // =========================================================================
+    // 5. Build Real-Time TSL Ocean Material (4-Octave Gerstner + Fresnel + Caustics + Foam + 10x10 Grid)
+    // =========================================================================
+    function createBroadsideOceanMaterial(initialAtmo, initialTier) {
+      const uTime = uniform(0);
+      const uMotionScale = uniform(reducedMotion ? 0.08 : 1.0);
+      const uOctaveMask3 = uniform(initialTier.octaves >= 3 ? 1.0 : 0.0);
+      const uOctaveMask4 = uniform(initialTier.octaves >= 4 ? 1.0 : 0.0);
+
+      const uWaterDeep = uniform(color(initialAtmo.waterDeep));
+      const uWaterMid = uniform(color(initialAtmo.waterMid));
+      const uWaterShallow = uniform(color(initialAtmo.waterShallow));
+      const uCausticsColor = uniform(color(initialAtmo.caustics));
+      const uFoamColor = uniform(color(initialAtmo.foam));
+      const uSkyHorizon = uniform(color(initialAtmo.skyHorizon));
+      const uSkyZenith = uniform(color(initialAtmo.skyZenith));
+      const uGridColor = uniform(color(initialAtmo.gridLine));
+      const uSunDir = uniform(initialAtmo.sunDir.clone());
+      const uSunColor = uniform(color(initialAtmo.sunColor));
+      const uSunGlint = uniform(initialAtmo.sunGlint);
+      const uCausticsStrength = uniform(initialTier.causticsStrength);
+      const uHoverCell = uniform(vec2(4, 4)); // E5 default (0-indexed col, row)
+
+      // Analytical 4-Octave Trochoidal Gerstner Displacement + Exact Analytical Tangent/Bitangent Normal
+      // Built as pure composable TSL node expressions (never returning a plain JS object from Fn(),
+      // which throws SubBuildNode.build TypeError in Three.js r188 TSL!)
+      function buildGerstnerNodes(pos) {
+        const px = pos.x;
+        const pz = pos.z;
+        const dist = length(vec2(px, pz));
+        const edgeAtten = float(1.0).sub(smoothstep(28.0, 58.0, dist)).mul(uMotionScale);
+
+        let dispX = float(0.0);
+        let dispY = float(0.0);
+        let dispZ = float(0.0);
+
+        let tx = float(1.0);
+        let ty = float(0.0);
+        let tz = float(0.0);
+
+        let bx = float(0.0);
+        let by = float(0.0);
+        let bz = float(1.0);
+
+        const waves = [
+          [GERSTNER_WAVES[0], float(1.0)],
+          [GERSTNER_WAVES[1], float(1.0)],
+          [GERSTNER_WAVES[2], uOctaveMask3],
+          [GERSTNER_WAVES[3], uOctaveMask4],
+        ];
+
+        for (const [w, weightNode] of waves) {
+          const amp = float(w.amp).mul(edgeAtten).mul(weightNode);
+          const k = float(w.k);
+          const q = float(w.q);
+          const dx = float(w.dx);
+          const dz = float(w.dz);
+          const phase = k.mul(dx.mul(px).add(dz.mul(pz))).sub(uTime.mul(w.speed));
+          const s = sin(phase);
+          const c = cos(phase);
+          const qa = q.mul(amp);
+          const ka = k.mul(amp);
+          const qkaS = q.mul(ka).mul(s);
+
+          dispX = dispX.add(qa.mul(dx).mul(c));
+          dispY = dispY.add(amp.mul(s));
+          dispZ = dispZ.add(qa.mul(dz).mul(c));
+
+          tx = tx.sub(qkaS.mul(dx).mul(dx));
+          ty = ty.add(ka.mul(dx).mul(c));
+          tz = tz.sub(qkaS.mul(dx).mul(dz));
+
+          bx = bx.sub(qkaS.mul(dx).mul(dz));
+          by = by.add(ka.mul(dz).mul(c));
+          bz = bz.sub(qkaS.mul(dz).mul(dz));
+        }
+
+        const tangent = vec3(tx, ty, tz);
+        const bitangent = vec3(bx, by, bz);
+        const normal = normalize(bitangent.cross(tangent));
+        return {
+          displaced: vec3(px.add(dispX), pos.y.add(dispY), pz.add(dispZ)),
+          normal,
+          height: dispY,
+        };
+      }
+
+      const gRes = buildGerstnerNodes(positionLocal);
+      const vWaveNormal = varying(gRes.normal, 'vWaveNormal');
+      const vWaveHeight = varying(gRes.height, 'vWaveHeight');
+      const vBaseXZ = varying(positionLocal.xz, 'vBaseXZ');
+
+      const oceanColorFn = Fn(() => {
+        const xz = vBaseXZ;
+        const N = normalize(vWaveNormal);
+        const V = normalize(cameraPosition.sub(positionWorld));
+        const t = uTime.mul(uMotionScale);
+
+        // 1. Bathymetry Depth Ramp (Turquoise Shallows around Harbor Island & 10x10 Bay -> Deep Sapphire Outer Sea)
+        const distIsland = length(xz.sub(vec2(-13.6, -12.4)));
+        const distBay = length(xz);
+        const islandShelf = float(1.0).sub(smoothstep(5.5, 16.5, distIsland));
+        const bayShelf = exp(distBay.mul(-0.042));
+        const shallowMask = clamp(max(islandShelf, bayShelf.mul(0.85)), 0.0, 1.0);
+        const midMask = smoothstep(0.08, 0.55, shallowMask);
+
+        const baseWater = mix(
+          mix(uWaterDeep, uWaterMid, midMask),
+          uWaterShallow,
+          smoothstep(0.45, 0.96, shallowMask)
+        );
+
+        // 2. Dual-Octave Procedural Warped Voronoi/Noise Caustics (Zero External Textures!)
+        const cCoord1 = vec3(xz.mul(0.36).add(vec2(t.mul(0.18), t.mul(0.11))), t.mul(0.14));
+        const cCoord2 = vec3(xz.mul(0.58).sub(vec2(t.mul(0.14), t.mul(-0.17))), t.mul(0.19).add(5.7));
+        const n1 = mx_noise_float(cCoord1, 1, 0);
+        const n2 = mx_noise_float(cCoord2, 1, 0);
+        const causticWeb = pow(clamp(float(1.0).sub(abs(n1.add(n2))), 0.0, 1.0), 4.2);
+        const causticTerm = causticWeb.mul(shallowMask).mul(0.36).mul(uCausticsStrength);
+
+        // 3. Schlick Fresnel Sky Shimmer + Crisp Sun Glint
+        const ndotv = max(dot(N, V), 0.0);
+        const fresnel = float(0.04).add(float(0.96).mul(pow(clamp(float(1.0).sub(ndotv), 0.0, 1.0), 3.6)));
+        const skyRefl = mix(uSkyHorizon, uSkyZenith, 0.34);
+
+        const halfVec = normalize(uSunDir.add(V));
+        const specCore = pow(max(dot(N, halfVec), 0.0), 92.0).mul(uSunGlint);
+        const specBroad = pow(max(dot(N, halfVec), 0.0), 18.0).mul(0.14).mul(uSunGlint);
+
+        // 4. Stepped Wind Waker Shoreline Foam Ring + Wave Crest Foam + 5-Ship Waterline Foam Collars
+        const shoreNoise = mx_noise_float(vec3(xz.mul(0.65), t.mul(0.28)), 1, 0).mul(0.55);
+        const shoreRingOuter = smoothstep(7.9, 6.2, distIsland.add(shoreNoise));
+        const shoreWaveBand = sin(distIsland.mul(3.1).sub(t.mul(2.1)).add(shoreNoise.mul(2.0)));
+        const steppedShoreFoam = step(0.42, shoreWaveBand).mul(smoothstep(9.2, 6.0, distIsland)).mul(0.75);
+        const contactShoreFoam = smoothstep(7.2, 6.15, distIsland.add(shoreNoise.mul(0.6)));
+        const crestFoam = smoothstep(0.16, 0.27, vWaveHeight.add(shoreNoise.mul(0.07))).mul(0.45);
+
+        // Waterline foam collars around our 5 stationed ships (analytic capsule/ellipse SDFs)
+        const hullCollar = (cx, cz, rx, rz) => {
+          const d = length(vec2(xz.x.sub(cx).div(rx), xz.y.sub(cz).div(rz)));
+          const ripple = sin(d.mul(10.0).sub(t.mul(2.6))).mul(0.07);
+          return smoothstep(1.34, 1.04, d.add(ripple)).mul(smoothstep(0.68, 0.92, d));
+        };
+        const shipFoam = max(
+          max(
+            max(hullCollar(-3.6, -2.7, 1.32, 4.45), hullCollar(2.7, -4.5, 3.65, 1.22)),
+            max(hullCollar(-0.9, 2.7, 1.15, 2.78), hullCollar(5.4, 2.7, 1.15, 2.78))
+          ),
+          hullCollar(-6.3, 5.4, 2.02, 1.08)
+        ).mul(0.68);
+
+        const foamMask = clamp(max(max(contactShoreFoam, steppedShoreFoam), max(crestFoam, shipFoam)), 0.0, 1.0);
+
+        // 5. Crisp Etched 10x10 Tactical Water Grid ([-9, +9] = 10 cells of 1.8m) + Live Hover Highlight
+        const inBoardX = step(abs(xz.x), 9.02);
+        const inBoardZ = step(abs(xz.y), 9.02);
+        const inBoard = inBoardX.mul(inBoardZ);
+
+        const cellU = xz.x.add(9.0).div(1.8);
+        const cellV = xz.y.add(9.0).div(1.8);
+        const lineX = smoothstep(0.042, 0.012, abs(fract(cellU.add(0.5)).sub(0.5)));
+        const lineZ = smoothstep(0.042, 0.012, abs(fract(cellV.add(0.5)).sub(0.5)));
+        const outerFrame = max(
+          smoothstep(0.14, 0.02, abs(abs(xz.x).sub(9.0))),
+          smoothstep(0.14, 0.02, abs(abs(xz.y).sub(9.0)))
+        );
+        const gridMask = max(max(lineX, lineZ).mul(0.32), outerFrame.mul(0.68)).mul(inBoard);
+
+        // Hover/Focused tactical cell reticle glow directly on the displaced water!
+        const hCenterX = uHoverCell.x.mul(1.8).sub(8.1);
+        const hCenterZ = uHoverCell.y.mul(1.8).sub(8.1);
+        const hx = abs(xz.x.sub(hCenterX));
+        const hz = abs(xz.y.sub(hCenterZ));
+        const inHoverCell = step(hx, 0.88).mul(step(hz, 0.88));
+        const hoverBorder = max(smoothstep(0.72, 0.86, hx), smoothstep(0.72, 0.86, hz)).mul(inHoverCell);
+        const hoverFill = inHoverCell.mul(0.20);
+
+        // Compose final water color cleanly + seamless radial horizon blend (zero square plane edge!)
+        let col = baseWater.add(uCausticsColor.mul(causticTerm));
+        col = mix(col, skyRefl, fresnel.mul(0.48));
+        col = col.add(uSunColor.mul(specCore.add(specBroad)));
+        col = mix(col, uGridColor, gridMask);
+        col = mix(col, color('#ffd875'), clamp(hoverFill.add(hoverBorder.mul(0.72)), 0.0, 0.85));
+        col = mix(col, uFoamColor, foamMask);
+
+        const horizonBlend = smoothstep(38.0, 74.0, distBay);
+        col = mix(col, mix(uWaterDeep, uSkyHorizon, 0.88), horizonBlend);
+
+        return col;
+      });
+
+      const material = new THREE.MeshStandardNodeMaterial({
+        roughness: 0.24,
+        metalness: 0.06,
+      });
+      material.positionNode = gRes.displaced;
+      material.normalNode = transformNormalToView(vWaveNormal);
+      material.colorNode = oceanColorFn();
+
+      return {
+        material,
+        uniforms: {
+          uTime,
+          uMotionScale,
+          uOctaveMask3,
+          uOctaveMask4,
+          uWaterDeep,
+          uWaterMid,
+          uWaterShallow,
+          uCausticsColor,
+          uFoamColor,
+          uSkyHorizon,
+          uSkyZenith,
+          uGridColor,
+          uSunDir,
+          uSunColor,
+          uSunGlint,
+          uCausticsStrength,
+          uHoverCell,
+        },
+      };
+    }
+
+    // =========================================================================
+    // 6. Procedural TSL Sky Dome (Zenith -> Mid -> Horizon + Sun Glow)
+    // =========================================================================
+    function createSkyDome(initialAtmo) {
+      const uZenith = uniform(color(initialAtmo.skyZenith));
+      const uMid = uniform(color(initialAtmo.skyMid));
+      const uHorizon = uniform(color(initialAtmo.skyHorizon));
+      const uSunDir = uniform(initialAtmo.sunDir.clone());
+      const uSunColor = uniform(color(initialAtmo.sunColor));
+
+      const skyMat = new THREE.MeshBasicNodeMaterial({ side: THREE.BackSide, depthWrite: false });
+      skyMat.colorNode = Fn(() => {
+        const dir = normalize(positionLocal);
+        const h = clamp(dir.y.mul(1.85).add(0.14), 0.0, 1.0);
+        // Jewel-Lagoon Golden-Hour Rule: warm horizon strictly below h=0.28, clean sapphire-teal reflection dome above!
+        const lowBlend = smoothstep(0.0, 0.28, h);
+        const highBlend = smoothstep(0.22, 0.85, h);
+        const grad = mix(mix(uHorizon, uMid, lowBlend), uZenith, highBlend);
+        const sunAmt = max(dot(dir, uSunDir), 0.0);
+        const sunHalo = pow(sunAmt, 20.0).mul(0.36).add(pow(sunAmt, 220.0).mul(1.15));
+        return grad.add(uSunColor.mul(sunHalo));
+      })();
+
+      const mesh = new THREE.Mesh(new THREE.SphereGeometry(130, 32, 18), skyMat);
+      return { mesh, uniforms: { uZenith, uMid, uHorizon, uSunDir, uSunColor } };
+    }
+
+    // =========================================================================
+    // 7. Main Application Initialization, Interactive Volley & Profiling Loop
+    // =========================================================================
+    const stageEl = document.getElementById('stage');
+    const liveRegionEl = document.getElementById('live-region');
+    const valBackendEl = document.getElementById('val-backend');
+    const chipBackendEl = document.getElementById('chip-backend');
+    const valFpsEl = document.getElementById('val-fps');
+    const valFrameMsEl = document.getElementById('val-framems');
+    const chipFrameMsEl = document.getElementById('chip-framems');
+    const valDrawsEl = document.getElementById('val-draws');
+    const chipDrawsEl = document.getElementById('chip-draws');
+    const valTrisEl = document.getElementById('val-tris');
+    const diagAdapterEl = document.getElementById('diag-adapter');
+    const diagTierEl = document.getElementById('diag-tier');
+    const diagGridEl = document.getElementById('diag-grid');
+    const diagOctavesEl = document.getElementById('diag-octaves');
+    const diagDprEl = document.getElementById('diag-dpr');
+    const diagTsEl = document.getElementById('diag-ts');
+    const valCoordEl = document.getElementById('val-coord');
+    const btnMotionEl = document.getElementById('btn-motion');
+
+    function announce(msg) {
+      liveRegionEl.textContent = msg;
+    }
+
+    function coordLabel(col, row) {
+      return `${String.fromCharCode(65 + col)}${row + 1}`;
+    }
+
+    function cellToWorld(col, row) {
+      return { x: col * 1.8 - 8.1, z: row * 1.8 - 8.1 };
+    }
+
+    let disposed = false;
+    let renderer = null;
+    let scene = null;
+    let camera = null;
+    let controls = null;
+    let resizeObserver = null;
+    let oceanMesh = null;
+    let oceanKit = null;
+    let skyKit = null;
+    let islandKit = null;
+    let sunLight = null;
+    let hemiLight = null;
+    let fillLight = null;
+    let activeTierKey = 'balanced';
+    let activeAtmoKey = ATMOSPHERES[requestedTheme] ? requestedTheme : 'day';
+    let activeBackend = 'initializing';
+    let hardwareCaps = null;
+    let currentHover = { col: 4, row: 4 };
+    let simTime = 0;
+
+    // Frame timing rolling buffer
+    const frameDeltas = [];
+    let lastFrameTime = performance.now();
+    let lastHudUpdate = 0;
+    let lastRenderStats = { drawCalls: 0, triangles: 0, fps: 0, meanFrameMs: 0, p50FrameMs: 0, p95FrameMs: 0 };
+
+    // Fleet layout matching our TSL hull foam collars!
+    const FLEET_SPECS = [
+      { id: 'skydeck-monarch', name: 'Skydeck Monarch', cells: 5, x: -3.6, z: -2.7, rotY: 0 },
+      { id: 'suncrest-ironclad', name: 'Suncrest Ironclad', cells: 4, x: 2.7, z: -4.5, rotY: Math.PI * 0.5 },
+      { id: 'reef-runner', name: 'Reef Runner', cells: 3, x: -0.9, z: 2.7, rotY: 0 },
+      { id: 'galehound', name: 'Galehound', cells: 3, x: 5.4, z: 2.7, rotY: 0 },
+      { id: 'skipjack', name: 'Skipjack', cells: 2, x: -6.3, z: 5.4, rotY: Math.PI * 0.5 },
+    ];
+    const fleetInstances = [];
+
+    // Instanced scene actors
+    let buoysInst = null;
+    const buoyCoords = [];
+    let cloudsInst = null;
+    const cloudSeeds = [];
+    let hitMarkersInst = null;
+    let missMarkersInst = null;
+    const hitSpots = [
+      { col: 2, row: 2 },
+      { col: 6, row: 2 },
+    ];
+    const missSpots = [
+      { col: 1, row: 6 },
+      { col: 4, row: 1 },
+      { col: 8, row: 4 },
+      { col: 5, row: 8 },
+    ];
+
+    // Interactive Volley State (<100ms anticipation -> 620ms ballistic arc -> volumetric splash/starburst)
+    let cannonballMesh = null;
+    let muzzleFlashMesh = null;
+    let splashInst = null;
+    const splashParticles = [];
+    let activeShot = null;
+    let cameraKick = 0;
+    const baseCameraTarget = new THREE.Vector3(-1.4, 1.45, -1.8);
+
+    function updateCameraForAspect(width, height) {
+      if (!camera) return;
+      const aspect = width / Math.max(1, height);
+      camera.aspect = aspect;
+      if (aspect < 0.75) {
+        // Portrait phone (360x800): elevated zoomed-back diorama framing showing full lighthouse cupola + all 5 ships cleanly
+        camera.fov = 50;
+        camera.position.set(22.4, 24.4, 35.2);
+      } else if (aspect < 1.15) {
+        // Tablet (768x1024)
+        camera.fov = 43;
+        camera.position.set(18.5, 18.8, 26.2);
+      } else {
+        // Desktop (1280x800+): Hero Harbor Golden-Angle Diorama (full lighthouse lantern + sky horizon + 5 ships)
+        camera.fov = 40;
+        camera.position.set(18.0, 14.8, 23.6);
+      }
+      camera.updateProjectionMatrix();
+      if (controls) {
+        controls.target.copy(baseCameraTarget);
+        controls.update();
+      }
+    }
+
+    function buildOceanGeometry(segments) {
+      const geom = new THREE.PlaneGeometry(164, 164, segments, segments);
+      geom.rotateX(-Math.PI * 0.5);
+      return geom;
+    }
+
+    function applyTier(tierKey) {
+      const tier = QUALITY_TIERS[tierKey] || QUALITY_TIERS.balanced;
+      activeTierKey = tier.id;
+
+      if (oceanMesh) {
+        const oldGeom = oceanMesh.geometry;
+        oceanMesh.geometry = buildOceanGeometry(tier.segments);
+        oldGeom.dispose();
+      }
+      if (oceanKit) {
+        oceanKit.uniforms.uOctaveMask3.value = tier.octaves >= 3 ? 1.0 : 0.0;
+        oceanKit.uniforms.uOctaveMask4.value = tier.octaves >= 4 ? 1.0 : 0.0;
+        oceanKit.uniforms.uCausticsStrength.value = tier.causticsStrength;
+      }
+      if (renderer) {
+        const dpr = Math.min(window.devicePixelRatio || 1, tier.maxDpr);
+        renderer.setPixelRatio(dpr);
+        renderer.shadowMap.enabled = tier.shadows;
+        if (sunLight && tier.shadows) {
+          sunLight.castShadow = true;
+          if (sunLight.shadow.mapSize.width !== tier.shadowMapSize) {
+            sunLight.shadow.mapSize.set(tier.shadowMapSize, tier.shadowMapSize);
+            if (sunLight.shadow.map) {
+              sunLight.shadow.map.dispose();
+              sunLight.shadow.map = null;
+            }
+          }
+        } else if (sunLight) {
+          sunLight.castShadow = false;
+        }
+        diagDprEl.textContent = `${dpr.toFixed(2)}x`;
+      }
+
+      diagTierEl.textContent = tier.label;
+      diagGridEl.textContent = `${tier.segments}×${tier.segments}`;
+      diagOctavesEl.textContent = `${tier.octaves} waves`;
+
+      document.querySelectorAll('[data-tier-btn]').forEach((btn) => {
+        const on = btn.getAttribute('data-tier-btn') === tier.id;
+        btn.classList.toggle('probe-btn--active', on);
+        btn.setAttribute('aria-pressed', String(on));
+      });
+      announce(`Quality tier set to ${tier.label}, ${tier.segments} by ${tier.segments} ocean mesh with ${tier.octaves} Gerstner wave octaves.`);
+    }
+
+    function applyAtmosphere(atmoKey) {
+      const atmo = ATMOSPHERES[atmoKey] || ATMOSPHERES.day;
+      activeAtmoKey = atmo.id;
+      document.documentElement.setAttribute('data-theme', atmo.id);
+
+      if (oceanKit) {
+        const u = oceanKit.uniforms;
+        u.uWaterDeep.value.set(atmo.waterDeep);
+        u.uWaterMid.value.set(atmo.waterMid);
+        u.uWaterShallow.value.set(atmo.waterShallow);
+        u.uCausticsColor.value.set(atmo.caustics);
+        u.uFoamColor.value.set(atmo.foam);
+        u.uSkyHorizon.value.set(atmo.skyHorizon);
+        u.uSkyZenith.value.set(atmo.skyZenith);
+        u.uGridColor.value.set(atmo.gridLine);
+        u.uSunDir.value.copy(atmo.sunDir);
+        u.uSunColor.value.set(atmo.sunColor);
+        u.uSunGlint.value = atmo.sunGlint;
+      }
+      if (skyKit) {
+        skyKit.uniforms.uZenith.value.set(atmo.skyZenith);
+        skyKit.uniforms.uMid.value.set(atmo.skyMid);
+        skyKit.uniforms.uHorizon.value.set(atmo.skyHorizon);
+        skyKit.uniforms.uSunDir.value.copy(atmo.sunDir);
+        skyKit.uniforms.uSunColor.value.set(atmo.sunColor);
+      }
+      if (sunLight) {
+        sunLight.color.set(atmo.sunColor);
+        sunLight.intensity = atmo.sunIntensity;
+        sunLight.position.copy(atmo.sunDir).multiplyScalar(32);
+      }
+      if (hemiLight) {
+        hemiLight.color.set(atmo.hemiSky);
+        hemiLight.groundColor.set(atmo.hemiGround);
+        hemiLight.intensity = atmo.hemiIntensity;
+      }
+      if (fillLight) {
+        fillLight.color.set(atmo.fillColor);
+        fillLight.intensity = atmo.fillIntensity;
+      }
+      if (islandKit) {
+        islandKit.lanternMat.emissiveIntensity = atmo.beaconIntensity;
+        islandKit.uBeamOpacity.value = atmo.beamOpacity;
+      }
+      if (scene) {
+        scene.background = new THREE.Color(atmo.skyHorizon);
+        scene.fog = new THREE.Fog(atmo.fogColor, atmo.fogNear, atmo.fogFar);
+      }
+      if (renderer) {
+        renderer.toneMappingExposure = atmo.exposure;
+      }
+
+      document.querySelectorAll('[data-theme-btn]').forEach((btn) => {
+        const on = btn.getAttribute('data-theme-btn') === atmo.id;
+        btn.classList.toggle('probe-btn--active', on);
+        btn.setAttribute('aria-pressed', String(on));
+      });
+      announce(`Atmosphere switched to ${atmo.id}.`);
+    }
+
+    function applyReducedMotion(enabled) {
+      reducedMotion = Boolean(enabled);
+      if (oceanKit) {
+        oceanKit.uniforms.uMotionScale.value = reducedMotion ? 0.08 : 1.0;
+      }
+      btnMotionEl.classList.toggle('probe-btn--active', reducedMotion);
+      btnMotionEl.setAttribute('aria-pressed', String(reducedMotion));
+      btnMotionEl.textContent = reducedMotion ? 'Reduced Motion: ON' : 'Reduce Motion';
+      announce(reducedMotion ? 'Reduced motion enabled: ocean calmed and ballistic arcs simplified.' : 'Full ocean motion restored.');
+    }
+
+    function setHoverCell(col, row) {
+      currentHover.col = Math.max(0, Math.min(9, col));
+      currentHover.row = Math.max(0, Math.min(9, row));
+      if (oceanKit) {
+        oceanKit.uniforms.uHoverCell.value.set(currentHover.col, currentHover.row);
+      }
+      valCoordEl.textContent = coordLabel(currentHover.col, currentHover.row);
+    }
+
+    function spawnSplashBurst(wx, wz, isHit) {
+      const count = QUALITY_TIERS[activeTierKey].splashCount;
+      const now = simTime;
+      for (let i = 0; i < splashParticles.length; i++) {
+        const p = splashParticles[i];
+        if (i >= count) {
+          p.active = false;
+          continue;
+        }
+        const angle = (i / count) * Math.PI * 2 + (Math.random() - 0.5) * 0.4;
+        const speed = (isHit ? 2.6 : 1.8) + Math.random() * (isHit ? 4.2 : 3.2);
+        p.active = true;
+        p.isHit = isHit;
+        p.born = now;
+        p.life = isHit ? 0.85 : 0.95;
+        p.x = wx + (Math.random() - 0.5) * 0.35;
+        p.y = 0.25;
+        p.z = wz + (Math.random() - 0.5) * 0.35;
+        p.vx = Math.cos(angle) * speed * 0.55;
+        p.vy = (isHit ? 5.2 : 6.4) + Math.random() * 3.8;
+        p.vz = Math.sin(angle) * speed * 0.55;
+        p.scale = (isHit ? 0.22 : 0.26) + Math.random() * 0.16;
+      }
+    }
+
+    function refreshTacticalMarkerInstances() {
+      if (!hitMarkersInst || !missMarkersInst) return;
+      const octaves = QUALITY_TIERS[activeTierKey].octaves;
+      const mScale = reducedMotion ? 0.08 : 1.0;
+
+      for (let i = 0; i < 32; i++) {
+        if (i < hitSpots.length) {
+          const { x, z } = cellToWorld(hitSpots[i].col, hitSpots[i].row);
+          const wave = sampleGerstnerCpu(x, z, simTime, octaves, mScale);
+          _tmpPos.set(x, wave.y + 1.18, z);
+          _tmpEuler.set(0, simTime * (reducedMotion ? 0 : 1.4) + i, 0);
+          _tmpQuat.setFromEuler(_tmpEuler);
+          _tmpScale.set(1.08, 1.08, 1.08);
+          _tmpMat.compose(_tmpPos, _tmpQuat, _tmpScale);
+        } else {
+          _tmpMat.makeScale(0, 0, 0);
+        }
+        hitMarkersInst.setMatrixAt(i, _tmpMat);
+      }
+      hitMarkersInst.instanceMatrix.needsUpdate = true;
+
+      for (let i = 0; i < 48; i++) {
+        if (i < missSpots.length) {
+          const { x, z } = cellToWorld(missSpots[i].col, missSpots[i].row);
+          const wave = sampleGerstnerCpu(x, z, simTime, octaves, mScale);
+          _tmpPos.set(x, wave.y + 0.12, z);
+          _tmpEuler.set(wave.pitch, 0, wave.roll);
+          _tmpQuat.setFromEuler(_tmpEuler);
+          _tmpScale.set(1, 1, 1);
+          _tmpMat.compose(_tmpPos, _tmpQuat, _tmpScale);
+        } else {
+          _tmpMat.makeScale(0, 0, 0);
+        }
+        missMarkersInst.setMatrixAt(i, _tmpMat);
+      }
+      missMarkersInst.instanceMatrix.needsUpdate = true;
+    }
+
+    function fireVolley(col = currentHover.col, row = currentHover.row) {
+      setHoverCell(col, row);
+      const target = cellToWorld(col, row);
+      // Determine hit vs miss against stationed toy fleet footprint
+      const isHit = FLEET_SPECS.some((s) => Math.abs(target.x - s.x) < 1.3 && Math.abs(target.z - s.z) < 2.2);
+
+      const recordSpot = () => {
+        if (isHit) {
+          if (!hitSpots.some((h) => h.col === col && h.row === row) && hitSpots.length < 32) {
+            hitSpots.push({ col, row });
+          }
+        } else if (!missSpots.some((m) => m.col === col && m.row === row) && missSpots.length < 48) {
+          missSpots.push({ col, row });
+        }
+        refreshTacticalMarkerInstances();
+      };
+
+      if (reducedMotion) {
+        recordSpot();
+        announce(`Broadside fired at ${coordLabel(col, row)}: ${isHit ? 'Direct hit!' : 'Ocean splash miss.'}`);
+        return;
+      }
+
+      // Sub-100ms optimistic anticipation + 620ms ballistic cannonball arc (<1s fire-to-splash)
+      const origin = new THREE.Vector3(-3.6, 1.4, -2.2);
+      activeShot = {
+        start: origin,
+        end: new THREE.Vector3(target.x, 0.2, target.z),
+        startTime: simTime,
+        duration: 0.62,
+        isHit,
+        resolved: false,
+        onImpact: () => {
+          spawnSplashBurst(target.x, target.z, isHit);
+          recordSpot();
+          cameraKick = isHit ? 0.24 : 0.1;
+        },
+      };
+      if (muzzleFlashMesh) {
+        muzzleFlashMesh.position.copy(origin);
+        muzzleFlashMesh.visible = true;
+        muzzleFlashMesh.scale.setScalar(1.3);
+      }
+      announce(`Firing broadside volley at ${coordLabel(col, row)}.`);
+    }
+
+    async function init() {
+      hardwareCaps = await probeHardwareCapabilities();
+      diagAdapterEl.textContent = hardwareCaps.adapterLabel;
+      diagTsEl.textContent = hardwareCaps.timestampQuery ? 'Supported' : 'Fallback (CPU)';
+
+      const forceWebGL = requestedBackend === 'webgl2';
+      renderer = new THREE.WebGPURenderer({
+        antialias: true,
+        powerPreference: 'high-performance',
+        forceWebGL,
+        trackTimestamp: hardwareCaps.timestampQuery && !forceWebGL,
+      });
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.setSize(stageEl.clientWidth || window.innerWidth, stageEl.clientHeight || window.innerHeight);
+
+      await renderer.init();
+
+      const isWebGPU = Boolean(renderer.backend?.isWebGPUBackend);
+      activeBackend = isWebGPU ? 'webgpu' : 'webgl2';
+      valBackendEl.textContent = isWebGPU ? 'WebGPU · WGSL' : 'WebGL2 Fallback · GLSL';
+      chipBackendEl.classList.toggle('probe-chip--webgpu', isWebGPU);
+      chipBackendEl.classList.toggle('probe-chip--webgl2', !isWebGPU);
+
+      stageEl.appendChild(renderer.domElement);
+
+      // Auto-select optimal quality tier unless overridden via URL
+      const isNarrow = window.innerWidth <= 480;
+      const isSoftware = /swiftshader/i.test(hardwareCaps.webgl2Renderer || '');
+      let initialTierKey = requestedTier;
+      if (!QUALITY_TIERS[initialTierKey]) {
+        if (isNarrow || (hardwareCaps.deviceMemory && hardwareCaps.deviceMemory <= 4) || isSoftware) {
+          initialTierKey = 'low-power';
+        } else if (isWebGPU && !hardwareCaps.isFallbackAdapter) {
+          initialTierKey = 'ultra';
+        } else {
+          initialTierKey = 'balanced';
+        }
+      }
+
+      scene = new THREE.Scene();
+      camera = new THREE.PerspectiveCamera(38, window.innerWidth / window.innerHeight, 0.5, 260);
+      controls = new OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.08;
+      controls.maxPolarAngle = Math.PI * 0.44;
+      controls.minPolarAngle = Math.PI * 0.14;
+      controls.minDistance = 12;
+      controls.maxDistance = 48;
+      updateCameraForAspect(stageEl.clientWidth || window.innerWidth, stageEl.clientHeight || window.innerHeight);
+
+      const initialAtmo = ATMOSPHERES[activeAtmoKey];
+      const initialTier = QUALITY_TIERS[initialTierKey];
+
+      // Lights (Elevated Shadow Floor Law: warm directional key + cyan hemisphere + studio bounce fill)
+      sunLight = new THREE.DirectionalLight(initialAtmo.sunColor, initialAtmo.sunIntensity);
+      sunLight.position.copy(initialAtmo.sunDir).multiplyScalar(32);
+      sunLight.castShadow = initialTier.shadows;
+      sunLight.shadow.camera.left = -22;
+      sunLight.shadow.camera.right = 22;
+      sunLight.shadow.camera.top = 22;
+      sunLight.shadow.camera.bottom = -22;
+      sunLight.shadow.camera.near = 4;
+      sunLight.shadow.camera.far = 75;
+      sunLight.shadow.bias = -0.0005;
+      scene.add(sunLight);
+
+      hemiLight = new THREE.HemisphereLight(initialAtmo.hemiSky, initialAtmo.hemiGround, initialAtmo.hemiIntensity);
+      scene.add(hemiLight);
+
+      fillLight = new THREE.DirectionalLight(initialAtmo.fillColor, initialAtmo.fillIntensity);
+      fillLight.position.set(-14, 12, 18);
+      scene.add(fillLight);
+
+      // 1. Sky Dome (1 draw call)
+      skyKit = createSkyDome(initialAtmo);
+      scene.add(skyKit.mesh);
+
+      // 2. Stylized TSL Gerstner Ocean (1 draw call)
+      oceanKit = createBroadsideOceanMaterial(initialAtmo, initialTier);
+      oceanMesh = new THREE.Mesh(buildOceanGeometry(initialTier.segments), oceanKit.material);
+      oceanMesh.receiveShadow = true;
+      scene.add(oceanMesh);
+
+      // 3. Shared Toybox-Cinema Enamel PBR Node Material for Fleet & Island
+      const toyboxMat = new THREE.MeshPhysicalNodeMaterial({
+        vertexColors: true,
+        roughness: 0.30,
+        metalness: 0.12,
+        clearcoat: 0.38,
+        clearcoatRoughness: 0.24,
+      });
+
+      // 4. Sculpted Harbor Lighthouse Island Diorama (3 draw calls incl. lantern & beam)
+      islandKit = buildHarborIsland(toyboxMat);
+      scene.add(islandKit.group);
+
+      // 5. Original 5-Ship Stylized Toy-Armada Fleet (5 draw calls total)
+      for (const spec of FLEET_SPECS) {
+        const mesh = buildShipMesh(spec, toyboxMat);
+        mesh.position.set(spec.x, 0.05, spec.z);
+        mesh.rotation.y = spec.rotY;
+        scene.add(mesh);
+        fleetInstances.push({ spec, mesh });
+      }
+
+      // 6. Instanced Channel Buoys framing the 10x10 bay perimeter (24 buoys = 1 draw call!)
+      const buoyParts = [];
+      bakePart(buoyParts, new THREE.CylinderGeometry(0.18, 0.26, 0.36, 10), '#e8553a', [0, 0.18, 0]);
+      bakePart(buoyParts, new THREE.CylinderGeometry(0.14, 0.18, 0.22, 10), '#fff6e6', [0, 0.44, 0]);
+      bakePart(buoyParts, new THREE.SphereGeometry(0.11, 8, 8), '#ffd875', [0, 0.62, 0]);
+      const buoyGeom = mergeGeometries(buoyParts, false);
+      buoyParts.forEach((p) => p.dispose());
+      buoysInst = new THREE.InstancedMesh(buoyGeom, toyboxMat, 24);
+      for (let i = 0; i < 6; i++) {
+        const t = -9.6 + (i + 0.5) * (19.2 / 6);
+        buoyCoords.push({ x: t, z: -9.8 }, { x: t, z: 9.8 }, { x: -9.8, z: t }, { x: 9.8, z: t });
+      }
+      scene.add(buoysInst);
+
+      // 7. Instanced Stylized Clouds (16 puffs = 1 draw call!)
+      const cloudGeom = new THREE.SphereGeometry(1.0, 10, 8);
+      const cloudMat = new THREE.MeshStandardNodeMaterial({ color: '#fffbf2', roughness: 0.92, metalness: 0.0 });
+      cloudsInst = new THREE.InstancedMesh(cloudGeom, cloudMat, 16);
+      for (let i = 0; i < 16; i++) {
+        const ang = (i / 16) * Math.PI * 2;
+        const rad = 34 + (i % 3) * 11;
+        cloudSeeds.push({
+          angle: ang,
+          radius: rad,
+          y: 12.5 + (i % 4) * 2.1,
+          sx: 2.2 + (i % 3) * 1.1,
+          sy: 0.9 + (i % 2) * 0.35,
+          sz: 1.7 + (i % 3) * 0.7,
+        });
+      }
+      scene.add(cloudsInst);
+
+      // 8. Instanced Colorblind-Safe Tactical Markers (Hits = Diamond Starburst, Misses = Concentric Ripple Ring)
+      const hitGeom = new THREE.OctahedronGeometry(0.46, 0);
+      const hitMat = new THREE.MeshStandardNodeMaterial({
+        color: '#ff6b4a',
+        emissive: '#ff9b3d',
+        emissiveIntensity: 0.85,
+        roughness: 0.25,
+      });
+      hitMarkersInst = new THREE.InstancedMesh(hitGeom, hitMat, 32);
+      scene.add(hitMarkersInst);
+
+      const missGeom = new THREE.TorusGeometry(0.46, 0.11, 8, 18);
+      missGeom.rotateX(Math.PI * 0.5);
+      const missMat = new THREE.MeshStandardNodeMaterial({
+        color: '#f4feff',
+        emissive: '#4ce3df',
+        emissiveIntensity: 0.35,
+        roughness: 0.3,
+      });
+      missMarkersInst = new THREE.InstancedMesh(missGeom, missMat, 48);
+      scene.add(missMarkersInst);
+
+      // 9. Ballistic Cannonball, Muzzle Flash & Instanced Splash Plume (112 droplets = 1 draw call!)
+      cannonballMesh = new THREE.Mesh(
+        new THREE.SphereGeometry(0.28, 12, 10),
+        new THREE.MeshStandardNodeMaterial({ color: '#ffcf6e', emissive: '#ff8a3d', emissiveIntensity: 1.5, roughness: 0.2 })
+      );
+      cannonballMesh.visible = false;
+      scene.add(cannonballMesh);
+
+      muzzleFlashMesh = new THREE.Mesh(
+        new THREE.IcosahedronGeometry(0.62, 0),
+        new THREE.MeshBasicNodeMaterial({ color: '#ffe899', transparent: true, opacity: 0.9 })
+      );
+      muzzleFlashMesh.visible = false;
+      scene.add(muzzleFlashMesh);
+
+      const dropGeom = new THREE.SphereGeometry(0.32, 7, 6);
+      const dropMat = new THREE.MeshStandardNodeMaterial({
+        color: '#e8ffff',
+        emissive: '#7cf0f0',
+        emissiveIntensity: 0.45,
+        roughness: 0.18,
+      });
+      splashInst = new THREE.InstancedMesh(dropGeom, dropMat, 112);
+      for (let i = 0; i < 112; i++) {
+        splashParticles.push({ active: false, born: 0, life: 1, x: 0, y: -10, z: 0, vx: 0, vy: 0, vz: 0, scale: 0.2, isHit: false });
+        _tmpMat.makeScale(0, 0, 0);
+        splashInst.setMatrixAt(i, _tmpMat);
+      }
+      splashInst.instanceMatrix.needsUpdate = true;
+      scene.add(splashInst);
+
+      // Apply initial tier, atmosphere & reduced motion cleanly
+      applyTier(initialTierKey);
+      applyAtmosphere(activeAtmoKey);
+      applyReducedMotion(reducedMotion);
+      refreshTacticalMarkerInstances();
+
+      // Raycasted 3D Pointer Picking Synchronized with 10x10 Tactical Water Coordinates
+      const raycaster = new THREE.Raycaster();
+      const pointer = new THREE.Vector2();
+      const waterPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+      const hitPt = new THREE.Vector3();
+      let pointerDownPos = null;
+
+      function pickCellFromEvent(ev) {
+        const rect = renderer.domElement.getBoundingClientRect();
+        pointer.x = ((ev.clientX - rect.left) / rect.width) * 2 - 1;
+        pointer.y = -((ev.clientY - rect.top) / rect.height) * 2 + 1;
+        raycaster.setFromCamera(pointer, camera);
+        if (raycaster.ray.intersectPlane(waterPlane, hitPt)) {
+          if (Math.abs(hitPt.x) <= 9.0 && Math.abs(hitPt.z) <= 9.0) {
+            return {
+              col: Math.max(0, Math.min(9, Math.floor((hitPt.x + 9.0) / 1.8))),
+              row: Math.max(0, Math.min(9, Math.floor((hitPt.z + 9.0) / 1.8))),
+            };
+          }
+        }
+        return null;
+      }
+
+      renderer.domElement.addEventListener('pointermove', (ev) => {
+        const cell = pickCellFromEvent(ev);
+        if (cell) setHoverCell(cell.col, cell.row);
+      });
+      renderer.domElement.addEventListener('pointerdown', (ev) => {
+        pointerDownPos = { x: ev.clientX, y: ev.clientY };
+      });
+      renderer.domElement.addEventListener('pointerup', (ev) => {
+        if (!pointerDownPos) return;
+        const moved = Math.hypot(ev.clientX - pointerDownPos.x, ev.clientY - pointerDownPos.y);
+        pointerDownPos = null;
+        if (moved < 8) {
+          const cell = pickCellFromEvent(ev);
+          if (cell) fireVolley(cell.col, cell.row);
+        }
+      });
+
+      // Responsive ResizeObserver
+      resizeObserver = new ResizeObserver(() => {
+        if (disposed || !renderer) return;
+        const w = stageEl.clientWidth || window.innerWidth;
+        const h = stageEl.clientHeight || window.innerHeight;
+        renderer.setSize(w, h);
+        updateCameraForAspect(w, h);
+      });
+      resizeObserver.observe(stageEl);
+
+      // Start Render Loop
+      renderer.setAnimationLoop(() => {
+        if (disposed) return;
+        const now = performance.now();
+        const dt = Math.min(0.05, (now - lastFrameTime) / 1000);
+        const frameDeltaMs = now - lastFrameTime;
+        lastFrameTime = now;
+        if (frameDeltaMs > 0.5 && frameDeltaMs < 500) {
+          frameDeltas.push(frameDeltaMs);
+          if (frameDeltas.length > 60) frameDeltas.shift();
+        }
+
+        simTime += dt;
+        const octaves = QUALITY_TIERS[activeTierKey].octaves;
+        const mScale = reducedMotion ? 0.08 : 1.0;
+
+        oceanKit.uniforms.uTime.value = simTime;
+
+        // 1. Buoyant Toy-Armada Fleet Bobbing (Exact CPU == GPU Gerstner Sync)
+        for (const { spec, mesh } of fleetInstances) {
+          const w = sampleGerstnerCpu(spec.x, spec.z, simTime, octaves, mScale);
+          mesh.position.y = w.y - 0.04;
+          mesh.rotation.x = w.pitch;
+          mesh.rotation.z = w.roll;
+        }
+
+        // 2. Buoyant Instanced Channel Buoys
+        for (let i = 0; i < buoyCoords.length; i++) {
+          const bc = buoyCoords[i];
+          const w = sampleGerstnerCpu(bc.x, bc.z, simTime, octaves, mScale);
+          _tmpPos.set(bc.x, w.y - 0.05, bc.z);
+          _tmpEuler.set(w.pitch * 1.4, 0, w.roll * 1.4);
+          _tmpQuat.setFromEuler(_tmpEuler);
+          _tmpScale.set(1, 1, 1);
+          _tmpMat.compose(_tmpPos, _tmpQuat, _tmpScale);
+          buoysInst.setMatrixAt(i, _tmpMat);
+        }
+        buoysInst.instanceMatrix.needsUpdate = true;
+
+        // 3. Drifting Stylized Clouds
+        for (let i = 0; i < cloudSeeds.length; i++) {
+          const cs = cloudSeeds[i];
+          const ang = cs.angle + simTime * (reducedMotion ? 0 : 0.015);
+          _tmpPos.set(Math.cos(ang) * cs.radius, cs.y, Math.sin(ang) * cs.radius);
+          _tmpQuat.identity();
+          _tmpScale.set(cs.sx, cs.sy, cs.sz);
+          _tmpMat.compose(_tmpPos, _tmpQuat, _tmpScale);
+          cloudsInst.setMatrixAt(i, _tmpMat);
+        }
+        cloudsInst.instanceMatrix.needsUpdate = true;
+
+        // 4. Lighthouse Beacon Sweep
+        if (islandKit && !reducedMotion) {
+          islandKit.beamMesh.rotation.y = simTime * 0.55;
+        }
+
+        // 5. Tactical Markers Bobbing
+        refreshTacticalMarkerInstances();
+
+        // 6. Active Broadside Ballistic Arc & Splash Plume Particles
+        if (activeShot) {
+          const p = (simTime - activeShot.startTime) / activeShot.duration;
+          if (muzzleFlashMesh.visible) {
+            const flashScale = Math.max(0, 1.3 - p * 8.0);
+            if (flashScale <= 0.01) muzzleFlashMesh.visible = false;
+            else muzzleFlashMesh.scale.setScalar(flashScale);
+          }
+          if (p < 1.0) {
+            cannonballMesh.visible = true;
+            cannonballMesh.position.lerpVectors(activeShot.start, activeShot.end, p);
+            cannonballMesh.position.y += Math.sin(p * Math.PI) * 5.6;
+          } else {
+            cannonballMesh.visible = false;
+            if (!activeShot.resolved) {
+              activeShot.resolved = true;
+              activeShot.onImpact();
+            }
+            activeShot = null;
+          }
+        }
+
+        let anySplash = false;
+        for (let i = 0; i < splashParticles.length; i++) {
+          const sp = splashParticles[i];
+          if (!sp.active) {
+            _tmpMat.makeScale(0, 0, 0);
+          } else {
+            const age = simTime - sp.born;
+            if (age >= sp.life) {
+              sp.active = false;
+              _tmpMat.makeScale(0, 0, 0);
+            } else {
+              anySplash = true;
+              const u = age / sp.life;
+              const px = sp.x + sp.vx * age;
+              const py = Math.max(-0.2, sp.y + sp.vy * age - 0.5 * 14.8 * age * age);
+              const pz = sp.z + sp.vz * age;
+              const sc = sp.scale * (1.0 - u * 0.72);
+              _tmpPos.set(px, py, pz);
+              _tmpQuat.identity();
+              _tmpScale.setScalar(sc);
+              _tmpMat.compose(_tmpPos, _tmpQuat, _tmpScale);
+            }
+          }
+          splashInst.setMatrixAt(i, _tmpMat);
+        }
+        if (anySplash || activeShot === null) {
+          splashInst.instanceMatrix.needsUpdate = true;
+        }
+
+        // Gentle camera anticipation kick decay (zero under reduced motion)
+        if (cameraKick > 0.001 && !reducedMotion) {
+          controls.target.set(
+            baseCameraTarget.x + (Math.random() - 0.5) * cameraKick,
+            baseCameraTarget.y + (Math.random() - 0.5) * cameraKick * 0.6,
+            baseCameraTarget.z
+          );
+          cameraKick *= 0.86;
+        } else {
+          controls.target.copy(baseCameraTarget);
+        }
+        controls.update();
+
+        renderer.render(scene, camera);
+
+        // Live HUD Telemetry Update (every 250ms to avoid DOM layout thrash)
+        if (now - lastHudUpdate > 250 && frameDeltas.length > 3) {
+          lastHudUpdate = now;
+          const sorted = [...frameDeltas].sort((a, b) => a - b);
+          const mean = frameDeltas.reduce((s, v) => s + v, 0) / frameDeltas.length;
+          const p50 = sorted[Math.floor(sorted.length * 0.5)];
+          const p95 = sorted[Math.floor(sorted.length * 0.95)];
+          const fps = 1000 / mean;
+          const rInfo = renderer.info?.render ?? {};
+          const drawCalls = rInfo.drawCalls ?? rInfo.calls ?? 0;
+          const triangles = rInfo.triangles ?? 0;
+
+          lastRenderStats = {
+            drawCalls,
+            triangles,
+            fps: Number(fps.toFixed(1)),
+            meanFrameMs: Number(mean.toFixed(2)),
+            p50FrameMs: Number(p50.toFixed(2)),
+            p95FrameMs: Number(p95.toFixed(2)),
+          };
+
+          valFpsEl.textContent = `${lastRenderStats.fps.toFixed(0)} FPS`;
+          valFrameMsEl.textContent = `${lastRenderStats.meanFrameMs.toFixed(1)} ms`;
+          valDrawsEl.textContent = `${drawCalls} draws`;
+          valTrisEl.textContent = `${(triangles / 1000).toFixed(1)}k tris`;
+
+          chipFrameMsEl.classList.toggle('probe-chip--warn', lastRenderStats.meanFrameMs > 34);
+          chipDrawsEl.classList.toggle('probe-chip--warn', drawCalls >= 100);
+        }
+      });
+
+      if (triggerDemoVolley) {
+        setTimeout(() => fireVolley(4, 4), 450);
+      }
+
+      return getTelemetry();
+    }
+
+    function getTelemetry() {
+      const rInfo = renderer?.info?.render ?? {};
+      const drawCalls = rInfo.drawCalls ?? rInfo.calls ?? lastRenderStats.drawCalls;
+      const triangles = rInfo.triangles ?? lastRenderStats.triangles;
+      return {
+        threeVersion: '0.188.0',
+        activeBackend,
+        isWebGPUBackend: Boolean(renderer?.backend?.isWebGPUBackend),
+        tier: activeTierKey,
+        atmosphere: activeAtmoKey,
+        reducedMotion,
+        hardwareCaps,
+        viewport: { width: window.innerWidth, height: window.innerHeight, dpr: renderer?.getPixelRatio?.() ?? 1 },
+        stats: { ...lastRenderStats, drawCalls, triangles },
+        budgets: {
+          frameMsBudget: activeTierKey === 'low-power' ? 33.3 : 16.7,
+          drawCallBudget: 100,
+          withinDrawCallBudget: drawCalls > 0 && drawCalls < 100,
+        },
+        hoverCell: coordLabel(currentHover.col, currentHover.row),
+        disposed,
+      };
+    }
+
+    function disposeAll() {
+      if (disposed) return true;
+      disposed = true;
+      if (renderer) renderer.setAnimationLoop(null);
+      if (resizeObserver) {
+        resizeObserver.disconnect();
+        resizeObserver = null;
+      }
+      if (controls) {
+        controls.dispose();
+        controls = null;
+      }
+      if (scene) {
+        scene.traverse((obj) => {
+          if (obj.geometry) obj.geometry.dispose();
+          if (obj.material) {
+            const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+            mats.forEach((m) => m.dispose());
+          }
+        });
+        scene.clear();
+      }
+      if (renderer) {
+        renderer.dispose();
+        renderer.domElement?.remove();
+        renderer = null;
+      }
+      return true;
+    }
+
+    // Wire UI Buttons & Full Keyboard Navigation (Arrows/WASD, Enter/Space, R, T)
+    document.querySelectorAll('[data-theme-btn]').forEach((btn) => {
+      btn.addEventListener('click', () => applyAtmosphere(btn.getAttribute('data-theme-btn')));
+    });
+    document.querySelectorAll('[data-tier-btn]').forEach((btn) => {
+      btn.addEventListener('click', () => applyTier(btn.getAttribute('data-tier-btn')));
+    });
+    document.getElementById('btn-fire').addEventListener('click', () => fireVolley());
+    btnMotionEl.addEventListener('click', () => applyReducedMotion(!reducedMotion));
+
+    const dockEl = document.getElementById('dock');
+    const toggleDockBtn = document.getElementById('btn-toggle-dock');
+    toggleDockBtn.addEventListener('click', () => {
+      const collapsed = dockEl.classList.toggle('probe-dock--collapsed');
+      toggleDockBtn.setAttribute('aria-expanded', String(!collapsed));
+    });
+
+    window.addEventListener('keydown', (ev) => {
+      if (ev.target && ev.target.tagName === 'BUTTON' && (ev.key === 'Enter' || ev.key === ' ')) return;
+      if (ev.key === 'ArrowRight' || ev.key === 'd' || ev.key === 'D') {
+        ev.preventDefault();
+        setHoverCell(currentHover.col + 1, currentHover.row);
+      } else if (ev.key === 'ArrowLeft' || ev.key === 'a' || ev.key === 'A') {
+        ev.preventDefault();
+        setHoverCell(currentHover.col - 1, currentHover.row);
+      } else if (ev.key === 'ArrowDown' || ev.key === 's' || ev.key === 'S') {
+        ev.preventDefault();
+        setHoverCell(currentHover.col, currentHover.row + 1);
+      } else if (ev.key === 'ArrowUp' || ev.key === 'w' || ev.key === 'W') {
+        ev.preventDefault();
+        setHoverCell(currentHover.col, currentHover.row - 1);
+      } else if (ev.key === 'Enter' || ev.key === ' ') {
+        ev.preventDefault();
+        fireVolley();
+      } else if (ev.key === 't' || ev.key === 'T') {
+        const order = ['day', 'golden-hour', 'storm'];
+        applyAtmosphere(order[(order.indexOf(activeAtmoKey) + 1) % order.length]);
+      }
+    });
+
+    mediaReducedMotion.addEventListener('change', (ev) => applyReducedMotion(ev.matches));
+    window.addEventListener('beforeunload', () => disposeAll());
+
+    const readyPromise = init();
+    window.__broadsideProbe = {
+      readyPromise,
+      getTelemetry,
+      setTier: applyTier,
+      setAtmosphere: applyAtmosphere,
+      setReducedMotion: applyReducedMotion,
+      setHoverCell,
+      fireVolley,
+      dispose: disposeAll,
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+{
+  "edition": "broadside-v1",
+  "slug": "r03-threejs-webgpu",
+  "events": [
+    {
+      "at": "2026-12-24T08:10:27.393Z",
+      "note": "Begin"
+    },
+    {
+      "at": "2026-12-24T08:14:22.030Z",
+      "note": "Resume",
+      "resumed": true
+    },
+    {
+      "at": "2026-12-24T08:17:05.355Z",
+      "note": "Captured 15 HTTP-200 WebGPU/TSL docs & official Three.js examples (254 WebGPU examples in files.json; caniuse 89.99% global). Proved webgpu_compute_water fails on non-WebGPU browsers with 'No WebGPU support' while non-compute TSL shaders (webgpu_ocean, webgpu_backdrop_water, webgpu_caustics, webgpu_mesh_batch, webgpu_tsl_vfx_flames) fall back transparently to WebGL2 with 0 console errors."
+    },
+    {
+      "at": "2026-12-24T08:19:53.023Z",
+      "note": "Verified secure-context Apple M5 Pro Metal-3 WebGPU (27 features incl. timestamp-query, 16384 maxTex) vs headless SwiftShader WebGL2 across 7 Three.js v0.188.0 examples: Metal-3 WebGPU locks 60.0 FPS (16.66ms, P95 16.8ms, 0 errs) on all 7 including compute water; default headless CI gets navigator.gpu=true yet requestAdapter()=null, falling back to SwiftShader WebGL2 (11.3-38.6 FPS, 0 errs on non-compute TSL, fatal 'No WebGPU support' on compute water)."
+    },
+    {
+      "at": "2026-12-24T08:25:46.431Z",
+      "note": "Built & verified probe-webgpu-ocean.html on Three.js v0.188.0: fixed TSL Fn() plain-object SubBuildNode error with composable buildGerstnerNodes; passed all 8 matrix cases (0 errs, 0px overflow): Metal-3 WebGPU Ultra 60 FPS (16.67ms, 23 draws, 94.8k tris), Forced Metal WebGL2 Balanced 60 FPS (16.66ms, 23 draws, 68.7k tris), CI SwiftShader Auto-Fallback Low-Power 19.5 FPS (51.39ms, 17 draws, 45.0k tris), Mobile 360@2x 60 FPS (17 draws), plus verified keyboard Arrow/Enter volley & dispose() cleanup."
+    },
+    {
+      "at": "2026-12-24T08:28:22.793Z",
+      "note": "Completed visual hill-climb pass on probe-webgpu-ocean.html (seamless TSL horizon blend, 3/4 golden-hour sunlight, feathered volumetric TSL lighthouse beam fade, wider 360px framing showing all 5 ships with 0px overflow & 0 sub-44px controls) and documented full shader equations, 3 quality tiers, reduced-motion contract, and Angular 20+ battle-board-3d blueprint in report.md."
+    },
+    {
+      "at": "2026-12-24T08:29:33.559Z",
+      "note": "End"
+    }
+  ],
+  "target": 15,
+  "finished": "2026-12-24T08:29:33.559Z"
+}

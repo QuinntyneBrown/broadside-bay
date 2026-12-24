@@ -1,0 +1,717 @@
+{
+  "generatedAt": "2026-12-24T08:16:34.307Z",
+  "gpuModes": [
+    {
+      "label": "default-headless",
+      "launchArgs": [],
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
+      "hasNavigatorGpu": false,
+      "webgpuAdapter": null,
+      "webgpuFeatures": [],
+      "webgpuLimits": null,
+      "webgl2Vendor": "Google Inc. (Google)",
+      "webgl2Renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+      "webgl2MaxTextureSize": 8192
+    },
+    {
+      "label": "metal-webgpu-flags",
+      "launchArgs": [
+        "--enable-unsafe-webgpu",
+        "--use-angle=metal",
+        "--enable-features=Vulkan,UseSkiaRenderer"
+      ],
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
+      "hasNavigatorGpu": false,
+      "webgpuAdapter": null,
+      "webgpuFeatures": [],
+      "webgpuLimits": null,
+      "webgl2Vendor": "Google Inc. (Apple)",
+      "webgl2Renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)",
+      "webgl2MaxTextureSize": 16384
+    },
+    {
+      "label": "headless-new-metal-webgpu",
+      "launchArgs": [
+        "--headless=new",
+        "--enable-unsafe-webgpu",
+        "--use-angle=metal"
+      ],
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
+      "hasNavigatorGpu": false,
+      "webgpuAdapter": null,
+      "webgpuFeatures": [],
+      "webgpuLimits": null,
+      "webgl2Vendor": "Google Inc. (Apple)",
+      "webgl2Renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)",
+      "webgl2MaxTextureSize": 16384
+    }
+  ],
+  "selectedModeForCaptures": "default-headless",
+  "discovery": {
+    "manifestStatus": 200,
+    "threeVersion": null,
+    "totalWebgpuExamples": 254,
+    "waterAndPerfExamples": [
+      {
+        "category": "webgpu",
+        "name": "webgpu_backdrop_water"
+      },
+      {
+        "category": "webgpu",
+        "name": "webgpu_caustics"
+      },
+      {
+        "category": "webgpu",
+        "name": "webgpu_compute_audio"
+      },
+      {
+        "category": "webgpu",
+        "name": "webgpu_compute_birds"
+      },
+      {
+        "category": "webgpu",
+        "name": "webgpu_compute_cloth"
+      },
+      {
+        "category": "webgpu",
+        "name": "webgpu_compute_geometry"
+      },
+      {
+        "category": "webgpu",
+        "name": "webgpu_compute_particles"
+      },
+      {
+        "category": "webgpu",
+        "name": "webgpu_compute_particles_fluid"
+      },
+      {
+        "category": "webgpu",
+        "name": "webgpu_compute_particles_rain"
+      },
+      {
+        "category": "webgpu",
+        "name": "webgpu_compute_particles_snow"
+      },
+      {
+        "category": "webgpu",
+        "name": "webgpu_compute_points"
+      },
+      {
+        "category": "webgpu",
+        "name": "webgpu_compute_prefix_sum"
+      },
+      {
+        "category": "webgpu",
+        "name": "webgpu_compute_reduce"
+      },
+      {
+        "category": "webgpu",
+        "name": "webgpu_compute_sort_bitonic"
+      },
+      {
+        "category": "webgpu",
+        "name": "webgpu_compute_texture"
+      },
+      {
+        "category": "webgpu",
+        "name": "webgpu_compute_texture_3d"
+      },
+      {
+        "category": "webgpu",
+        "name": "webgpu_compute_texture_pingpong"
+      },
+      {
+        "category": "webgpu",
+        "name": "webgpu_compute_water"
+      },
+      {
+        "category": "webgpu",
+        "name": "webgpu_instance_mesh"
+      },
+      {
+        "category": "webgpu",
+        "name": "webgpu_instance_path"
+      },
+      {
+        "category": "webgpu",
+        "name": "webgpu_instance_points"
+      },
+      {
+        "category": "webgpu",
+        "name": "webgpu_instance_sprites"
+      },
+      {
+        "category": "webgpu",
+        "name": "webgpu_instance_uniform"
+      },
+      {
+        "category": "webgpu",
+        "name": "webgpu_instancing_morph"
+      },
+      {
+        "category": "webgpu",
+        "name": "webgpu_materials_node_instance"
+      },
+      {
+        "category": "webgpu",
+        "name": "webgpu_materials_toon"
+      },
+      {
+        "category": "webgpu",
+        "name": "webgpu_mesh_batch"
+      },
+      {
+        "category": "webgpu",
+        "name": "webgpu_meshlets_instanced"
+      },
+      {
+        "category": "webgpu",
+        "name": "webgpu_ocean"
+      },
+      {
+        "category": "webgpu",
+        "name": "webgpu_performance"
+      },
+      {
+        "category": "webgpu",
+        "name": "webgpu_performance_renderbundle"
+      },
+      {
+        "category": "webgpu",
+        "name": "webgpu_skinning_instancing"
+      },
+      {
+        "category": "webgpu",
+        "name": "webgpu_skinning_instancing_individual"
+      },
+      {
+        "category": "webgpu",
+        "name": "webgpu_sky"
+      },
+      {
+        "category": "webgpu",
+        "name": "webgpu_tsl_angular_slicing"
+      },
+      {
+        "category": "webgpu",
+        "name": "webgpu_tsl_compute_attractors_particles"
+      },
+      {
+        "category": "webgpu",
+        "name": "webgpu_tsl_earth"
+      },
+      {
+        "category": "webgpu",
+        "name": "webgpu_tsl_editor"
+      },
+      {
+        "category": "webgpu",
+        "name": "webgpu_tsl_galaxy"
+      },
+      {
+        "category": "webgpu",
+        "name": "webgpu_tsl_graph"
+      },
+      {
+        "category": "webgpu",
+        "name": "webgpu_tsl_halftone"
+      },
+      {
+        "category": "webgpu",
+        "name": "webgpu_tsl_interoperability"
+      },
+      {
+        "category": "webgpu",
+        "name": "webgpu_tsl_noise_smoothing"
+      },
+      {
+        "category": "webgpu",
+        "name": "webgpu_tsl_occlusion_dither"
+      },
+      {
+        "category": "webgpu",
+        "name": "webgpu_tsl_procedural_terrain"
+      },
+      {
+        "category": "webgpu",
+        "name": "webgpu_tsl_raging_sea"
+      },
+      {
+        "category": "webgpu",
+        "name": "webgpu_tsl_test"
+      },
+      {
+        "category": "webgpu",
+        "name": "webgpu_tsl_transpiler"
+      },
+      {
+        "category": "webgpu",
+        "name": "webgpu_tsl_vfx_flames"
+      },
+      {
+        "category": "webgpu",
+        "name": "webgpu_tsl_vfx_linkedparticles"
+      },
+      {
+        "category": "webgpu",
+        "name": "webgpu_tsl_vfx_tornado"
+      },
+      {
+        "category": "webgpu",
+        "name": "webgpu_tsl_wood"
+      },
+      {
+        "category": "webgpu",
+        "name": "webgpu_volume_caustics"
+      },
+      {
+        "category": "webgpu",
+        "name": "webgpu_water"
+      }
+    ]
+  },
+  "captures": [
+    {
+      "slug": "docs-threejs-webgpu-renderer",
+      "name": "Three.js Official Docs — WebGPURenderer API",
+      "category": "official-docs",
+      "url": "https://threejs.org/docs/pages/WebGPURenderer.html",
+      "finalUrl": "https://threejs.org/docs/#WebGPURenderer",
+      "status": 200,
+      "gateDetected": false,
+      "capturedAt": "2026-12-24T08:15:00.704Z",
+      "viewport": "1280x800",
+      "is3d": false,
+      "screenshotFile": "screenshots/docs-threejs-webgpu-renderer.png",
+      "telemetry": {
+        "title": "WebGPURenderer – three.js docs",
+        "h1": "three.js",
+        "canvas": null,
+        "framesSampled": 6,
+        "meanFrameMs": 16.67,
+        "p50FrameMs": 16.7,
+        "p95FrameMs": 16.7,
+        "estFps": 60
+      },
+      "consoleErrorCount": 0,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "slug": "docs-threejs-tsl-wiki",
+      "name": "Three.js Official GitHub Wiki — Three.js Shading Language (TSL)",
+      "category": "official-docs",
+      "url": "https://github.com/mrdoob/three.js/wiki/Three.js-Shading-Language",
+      "finalUrl": "https://github.com/mrdoob/three.js/wiki/Three.js-Shading-Language",
+      "status": 200,
+      "gateDetected": false,
+      "capturedAt": "2026-12-24T08:15:03.909Z",
+      "viewport": "1280x800",
+      "is3d": false,
+      "screenshotFile": "screenshots/docs-threejs-tsl-wiki.png",
+      "telemetry": {
+        "title": "Three.js Shading Language · mrdoob/three.js Wiki · GitHub",
+        "h1": "Three.js Shading Language",
+        "canvas": null,
+        "framesSampled": 6,
+        "meanFrameMs": 16.67,
+        "p50FrameMs": 16.7,
+        "p95FrameMs": 16.7,
+        "estFps": 60
+      },
+      "consoleErrorCount": 0,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "slug": "docs-mdn-webgpu-api",
+      "name": "MDN Web Docs — WebGPU API Reference & Compatibility",
+      "category": "official-docs",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebGPU_API",
+      "finalUrl": "https://developer.mozilla.org/en-US/docs/Web/API/WebGPU_API",
+      "status": 200,
+      "gateDetected": false,
+      "capturedAt": "2026-12-24T08:15:08.393Z",
+      "viewport": "1280x800",
+      "is3d": false,
+      "screenshotFile": "screenshots/docs-mdn-webgpu-api.png",
+      "telemetry": {
+        "title": "WebGPU API - Web APIs | MDN",
+        "h1": "WebGPU API",
+        "canvas": null,
+        "framesSampled": 6,
+        "meanFrameMs": 16.67,
+        "p50FrameMs": 16.7,
+        "p95FrameMs": 16.8,
+        "estFps": 60
+      },
+      "consoleErrorCount": 0,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "slug": "docs-caniuse-webgpu",
+      "name": "Can I Use — WebGPU Browser Support Matrix",
+      "category": "browser-support",
+      "url": "https://caniuse.com/webgpu",
+      "finalUrl": "https://caniuse.com/webgpu",
+      "status": 200,
+      "gateDetected": false,
+      "capturedAt": "2026-12-24T08:15:11.494Z",
+      "viewport": "1280x800",
+      "is3d": false,
+      "screenshotFile": "screenshots/docs-caniuse-webgpu.png",
+      "telemetry": {
+        "title": "WebGPU | Can I use... Support tables for HTML5, CSS3, etc",
+        "h1": null,
+        "canvas": null,
+        "framesSampled": 6,
+        "meanFrameMs": 16.66,
+        "p50FrameMs": 16.7,
+        "p95FrameMs": 16.7,
+        "estFps": 60
+      },
+      "consoleErrorCount": 0,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "slug": "example-webgpu_ocean",
+      "name": "Three.js WebGPU — Realistic Ocean (TSL)",
+      "category": "threejs-webgpu-example",
+      "url": "https://threejs.org/examples/webgpu_ocean.html",
+      "finalUrl": "https://threejs.org/examples/webgpu_ocean.html",
+      "status": 200,
+      "gateDetected": false,
+      "capturedAt": "2026-12-24T08:15:15.556Z",
+      "viewport": "1280x800",
+      "is3d": true,
+      "screenshotFile": "screenshots/example-webgpu_ocean.png",
+      "telemetry": {
+        "title": "three.js webgpu - ocean",
+        "h1": null,
+        "canvas": {
+          "width": 1280,
+          "height": 800,
+          "clientWidth": 1280,
+          "clientHeight": 800
+        },
+        "framesSampled": 20,
+        "meanFrameMs": 64.17,
+        "p50FrameMs": 66.7,
+        "p95FrameMs": 66.7,
+        "estFps": 15.6
+      },
+      "consoleErrorCount": 0,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "slug": "example-webgpu_water",
+      "name": "Three.js WebGPU — Water Flow Map (WaterMesh)",
+      "category": "threejs-webgpu-example",
+      "url": "https://threejs.org/examples/webgpu_water.html",
+      "finalUrl": "https://threejs.org/examples/webgpu_water.html",
+      "status": 200,
+      "gateDetected": false,
+      "capturedAt": "2026-12-24T08:15:21.483Z",
+      "viewport": "1280x800",
+      "is3d": true,
+      "screenshotFile": "screenshots/example-webgpu_water.png",
+      "telemetry": {
+        "title": "three.js webgpu - water",
+        "h1": null,
+        "canvas": {
+          "width": 1280,
+          "height": 800,
+          "clientWidth": 1280,
+          "clientHeight": 800
+        },
+        "framesSampled": 20,
+        "meanFrameMs": 127.5,
+        "p50FrameMs": 133.3,
+        "p95FrameMs": 133.4,
+        "estFps": 7.8
+      },
+      "consoleErrorCount": 0,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "slug": "example-webgpu_backdrop_water",
+      "name": "Three.js WebGPU — Backdrop Refraction Water (TSL)",
+      "category": "threejs-webgpu-example",
+      "url": "https://threejs.org/examples/webgpu_backdrop_water.html",
+      "finalUrl": "https://threejs.org/examples/webgpu_backdrop_water.html",
+      "status": 200,
+      "gateDetected": false,
+      "capturedAt": "2026-12-24T08:15:29.106Z",
+      "viewport": "1280x800",
+      "is3d": true,
+      "screenshotFile": "screenshots/example-webgpu_backdrop_water.png",
+      "telemetry": {
+        "title": "three.js webgpu - backdrop water",
+        "h1": null,
+        "canvas": {
+          "width": 1280,
+          "height": 800,
+          "clientWidth": 1280,
+          "clientHeight": 800
+        },
+        "framesSampled": 20,
+        "meanFrameMs": 76.66,
+        "p50FrameMs": 83.3,
+        "p95FrameMs": 100,
+        "estFps": 13
+      },
+      "consoleErrorCount": 0,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "slug": "example-webgpu_caustics",
+      "name": "Three.js WebGPU — Real-Time Caustics (TSL)",
+      "category": "threejs-webgpu-example",
+      "url": "https://threejs.org/examples/webgpu_caustics.html",
+      "finalUrl": "https://threejs.org/examples/webgpu_caustics.html",
+      "status": 200,
+      "gateDetected": false,
+      "capturedAt": "2026-12-24T08:15:35.316Z",
+      "viewport": "1280x800",
+      "is3d": true,
+      "screenshotFile": "screenshots/example-webgpu_caustics.png",
+      "telemetry": {
+        "title": "three.js webgpu - caustics",
+        "h1": null,
+        "canvas": {
+          "width": 1280,
+          "height": 800,
+          "clientWidth": 1280,
+          "clientHeight": 800
+        },
+        "framesSampled": 20,
+        "meanFrameMs": 81.67,
+        "p50FrameMs": 83.3,
+        "p95FrameMs": 83.4,
+        "estFps": 12.2
+      },
+      "consoleErrorCount": 0,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "slug": "example-webgpu_compute_water",
+      "name": "Three.js WebGPU — Compute Shader Water Simulation",
+      "category": "threejs-webgpu-example",
+      "url": "https://threejs.org/examples/webgpu_compute_water.html",
+      "finalUrl": "https://threejs.org/examples/webgpu_compute_water.html",
+      "status": 200,
+      "gateDetected": false,
+      "capturedAt": "2026-12-24T08:15:41.731Z",
+      "viewport": "1280x800",
+      "is3d": true,
+      "screenshotFile": "screenshots/example-webgpu_compute_water.png",
+      "telemetry": {
+        "title": "three.js webgpu - compute water",
+        "h1": null,
+        "canvas": null,
+        "framesSampled": 20,
+        "meanFrameMs": 16.66,
+        "p50FrameMs": 16.7,
+        "p95FrameMs": 16.8,
+        "estFps": 60
+      },
+      "consoleErrorCount": 0,
+      "consoleErrors": [],
+      "pageErrors": [
+        "Error: No WebGPU support"
+      ]
+    },
+    {
+      "slug": "example-webgpu_instance_mesh",
+      "name": "Three.js WebGPU — InstancedMesh Performance",
+      "category": "threejs-webgpu-example",
+      "url": "https://threejs.org/examples/webgpu_instance_mesh.html",
+      "finalUrl": "https://threejs.org/examples/webgpu_instance_mesh.html",
+      "status": 200,
+      "gateDetected": false,
+      "capturedAt": "2026-12-24T08:15:45.829Z",
+      "viewport": "1280x800",
+      "is3d": true,
+      "screenshotFile": "screenshots/example-webgpu_instance_mesh.png",
+      "telemetry": {
+        "title": "three.js webgpu - instance mesh",
+        "h1": null,
+        "canvas": {
+          "width": 1280,
+          "height": 800,
+          "clientWidth": 1280,
+          "clientHeight": 800
+        },
+        "framesSampled": 20,
+        "meanFrameMs": 439.15,
+        "p50FrameMs": 433.3,
+        "p95FrameMs": 450,
+        "estFps": 2.3
+      },
+      "consoleErrorCount": 0,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "slug": "example-webgpu_mesh_batch",
+      "name": "Three.js WebGPU — BatchedMesh Multi-Draw",
+      "category": "threejs-webgpu-example",
+      "url": "https://threejs.org/examples/webgpu_mesh_batch.html",
+      "finalUrl": "https://threejs.org/examples/webgpu_mesh_batch.html",
+      "status": 200,
+      "gateDetected": false,
+      "capturedAt": "2026-12-24T08:16:03.034Z",
+      "viewport": "1280x800",
+      "is3d": true,
+      "screenshotFile": "screenshots/example-webgpu_mesh_batch.png",
+      "telemetry": {
+        "title": "three.js webgpu - batch mesh",
+        "h1": null,
+        "canvas": {
+          "width": 1280,
+          "height": 800,
+          "clientWidth": 1280,
+          "clientHeight": 800
+        },
+        "framesSampled": 20,
+        "meanFrameMs": 41.67,
+        "p50FrameMs": 49.9,
+        "p95FrameMs": 50.1,
+        "estFps": 24
+      },
+      "consoleErrorCount": 0,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "slug": "example-webgpu_tsl_vfx_flames",
+      "name": "Three.js WebGPU — TSL VFX Flames",
+      "category": "threejs-webgpu-example",
+      "url": "https://threejs.org/examples/webgpu_tsl_vfx_flames.html",
+      "finalUrl": "https://threejs.org/examples/webgpu_tsl_vfx_flames.html",
+      "status": 200,
+      "gateDetected": false,
+      "capturedAt": "2026-12-24T08:16:08.127Z",
+      "viewport": "1280x800",
+      "is3d": true,
+      "screenshotFile": "screenshots/example-webgpu_tsl_vfx_flames.png",
+      "telemetry": {
+        "title": "three.js webgpu - vfx flames",
+        "h1": null,
+        "canvas": {
+          "width": 1280,
+          "height": 800,
+          "clientWidth": 1280,
+          "clientHeight": 800
+        },
+        "framesSampled": 20,
+        "meanFrameMs": 25.83,
+        "p50FrameMs": 33.3,
+        "p95FrameMs": 33.4,
+        "estFps": 38.7
+      },
+      "consoleErrorCount": 0,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "slug": "example-webgpu_materials_toon",
+      "name": "Three.js WebGPU — Stylized Toon Materials",
+      "category": "threejs-webgpu-example",
+      "url": "https://threejs.org/examples/webgpu_materials_toon.html",
+      "finalUrl": "https://threejs.org/examples/webgpu_materials_toon.html",
+      "status": 200,
+      "gateDetected": false,
+      "capturedAt": "2026-12-24T08:16:12.618Z",
+      "viewport": "1280x800",
+      "is3d": true,
+      "screenshotFile": "screenshots/example-webgpu_materials_toon.png",
+      "telemetry": {
+        "title": "three.js webgpu - toon material",
+        "h1": null,
+        "canvas": {
+          "width": 1280,
+          "height": 800,
+          "clientWidth": 1280,
+          "clientHeight": 800
+        },
+        "framesSampled": 20,
+        "meanFrameMs": 183.32,
+        "p50FrameMs": 183.3,
+        "p95FrameMs": 200,
+        "estFps": 5.5
+      },
+      "consoleErrorCount": 0,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "slug": "example-webgpu_ocean-mobile-360",
+      "name": "Three.js WebGPU — webgpu_ocean (Mobile 360x800)",
+      "category": "threejs-mobile-example",
+      "url": "https://threejs.org/examples/webgpu_ocean.html",
+      "finalUrl": "https://threejs.org/examples/webgpu_ocean.html",
+      "status": 200,
+      "gateDetected": false,
+      "capturedAt": "2026-12-24T08:16:21.932Z",
+      "viewport": "360x800@2x",
+      "is3d": true,
+      "screenshotFile": "screenshots/example-webgpu_ocean-mobile-360.png",
+      "telemetry": {
+        "title": "three.js webgpu - ocean",
+        "h1": null,
+        "canvas": {
+          "width": 720,
+          "height": 1600,
+          "clientWidth": 360,
+          "clientHeight": 800
+        },
+        "framesSampled": 20,
+        "meanFrameMs": 75.83,
+        "p50FrameMs": 83.3,
+        "p95FrameMs": 83.4,
+        "estFps": 13.2
+      },
+      "consoleErrorCount": 0,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "slug": "example-webgpu_ocean-webgl2-fallback",
+      "name": "Three.js WebGPU — webgpu_ocean (Automatic WebGL2 Fallback)",
+      "category": "threejs-fallback-example",
+      "url": "https://threejs.org/examples/webgpu_ocean.html",
+      "finalUrl": "https://threejs.org/examples/webgpu_ocean.html",
+      "status": 200,
+      "gateDetected": false,
+      "capturedAt": "2026-12-24T08:16:28.359Z",
+      "viewport": "1280x800 (WebGL2 fallback)",
+      "is3d": true,
+      "screenshotFile": "screenshots/example-webgpu_ocean-webgl2-fallback.png",
+      "telemetry": {
+        "title": "three.js webgpu - ocean",
+        "h1": null,
+        "canvas": {
+          "width": 1280,
+          "height": 800,
+          "clientWidth": 1280,
+          "clientHeight": 800
+        },
+        "framesSampled": 20,
+        "meanFrameMs": 64.99,
+        "p50FrameMs": 66.7,
+        "p95FrameMs": 83.3,
+        "estFps": 15.4
+      },
+      "consoleErrorCount": 0,
+      "consoleErrors": [],
+      "pageErrors": []
+    }
+  ]
+}
